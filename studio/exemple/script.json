@@ -1,0 +1,11 @@
+[
+ {"scene":"hook","say":"Tu vas supprimer une base de données ?","show":"Tu vas supprimer une base de données ?"},
+ {"scene":"hook","say":"Stop. Fais ça avant.","show":"Stop. Fais ça AVANT."},
+ {"scene":"drop","say":"Un drope data-baise, et tout disparaît : les tables, les données, les procédures.","show":"Un DROP DATABASE, et tout disparaît : les tables, les données, les procédures."},
+ {"scene":"drop","say":"Aucun retour en arrière.","show":"Aucun retour en arrière."},
+ {"scene":"backup","say":"Le réflexe pro : une sauvegarde complète, en une seule commande.","show":"Le réflexe pro : une sauvegarde complète, en une seule commande."},
+ {"scene":"backup","say":"Avec tchèque-somme, pour vérifier qu'elle est lisible.","show":"Avec CHECKSUM, pour vérifier qu'elle est lisible."},
+ {"scene":"restore","say":"Tu supprimes. Et si on te la redemande demain, tu la restaures en une minute.","show":"Tu supprimes. Et si on te la redemande demain, tu la restaures en une minute."},
+ {"scene":"cta","say":"Sauvegardes, restaurations, plans de reprise : je t'apprends tout, pas à pas.","show":"Sauvegardes, restaurations, plans de reprise : je t'apprends tout, pas à pas."},
+ {"scene":"cta","say":"Rejoins Éloa Formation, sur cours point éloa formation point com. Le lien est dans ma bio !","show":"Rejoins ELOA Formation sur cours.eloaformation.com. Le lien est dans ma bio !"}
+]
