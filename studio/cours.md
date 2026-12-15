@@ -21,3 +21,8 @@ Règle d'Olivier : si la vidéo parle d'un sujet couvert par un cours précis, m
 | Python + SQL | Python et SQL | https://cours.eloaformation.com/d8c220f9-0eb7-4a42-8424-18cfc338f92d |
 | PowerShell | PowerShell pour les (grands) débutants | https://cours.eloaformation.com/adff7114-b09c-4186-bbc6-0c4c1c63d835 |
 | Tout le catalogue | Pack Ultime | https://cours.eloaformation.com/d52c0ee8-507e-454f-b2e2-d5a60a9200e1 |
+
+## RÈGLE LIENS (obligatoire)
+- Toujours écrire le lien COMPLET et cliquable : https://cours.eloaformation.com/<id-du-cours> (jamais "cours.eloaformation" sans https://, jamais tronqué).
+- Facebook et YouTube : lien complet https:// dans le texte.
+- Instagram et TikTok : les liens dans la légende ne sont pas cliquables → écrire "👉 Lien en bio" ET le lien complet https:// en clair.
