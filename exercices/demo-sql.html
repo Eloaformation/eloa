@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang=fr><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>ELOA Exercices SQL</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:#F6F1EA;color:#1B2550}
+header{background:#1B2550;color:#fff;padding:14px 24px;display:flex;justify-content:space-between;align-items:center}
+header b{font-size:22px}header b i{color:#E4572E;font-style:normal}
+.hud{display:flex;gap:16px;font-weight:700}.hud span{background:#ffffff18;padding:6px 12px;border-radius:20px}
+main{max-width:900px;margin:24px auto;padding:0 16px}
+.lvl{display:flex;gap:8px;margin-bottom:16px}.lvl div{flex:1;height:10px;border-radius:5px;background:#ddd}.lvl .ok{background:#2fbf71}.lvl .cur{background:#E4572E}
+.card{background:#fff;border-radius:16px;padding:24px;box-shadow:0 6px 20px #1b255015}
+.tag{font-family:monospace;color:#E4572E;font-size:13px}
+h2{margin:6px 0 10px}
+textarea{width:100%;height:90px;font:15px monospace;border:2px solid #1B2550;border-radius:10px;padding:10px;box-sizing:border-box;background:#14172d;color:#9ef}
+button{background:#E4572E;color:#fff;border:0;border-radius:10px;padding:12px 22px;font-weight:700;font-size:15px;cursor:pointer;margin:10px 8px 0 0}
+button.g{background:#1B2550}
+#msg{margin-top:14px;font-weight:700;font-size:17px}
+table{border-collapse:collapse;margin-top:12px;font-size:14px}td,th{border:1px solid #ddd;padding:5px 10px}th{background:#1B2550;color:#fff}
+.schema{font:13px monospace;background:#F6F1EA;padding:10px;border-radius:8px;margin:10px 0}
+.cta{display:none;margin-top:16px;background:#1B2550;color:#fff;padding:16px;border-radius:12px}.cta a{color:#E4572E;font-weight:700}
+</style></head><body>
+<header><b>ELOA<i>.</i> Exercices SQL</b><div class=hud><span id=xp>⭐ 0 XP</span><span id=st>🔥 0</span></div></header>
+<main><div class=lvl id=lvl></div><div class=card>
+<div class=tag id=tag></div><h2 id=t></h2><p id=d></p>
+<div class=schema>Table <b>eleves</b>(id, nom, ville, age) — Table <b>notes</b>(eleve_id, matiere, note)</div>
+<textarea id=q spellcheck=false></textarea>
+<button onclick=run()>▶ Exécuter</button><button class=g onclick=hint()>💡 Indice</button><button class=g onclick=nxt()>Suivant →</button>
+<div id=msg></div><div id=res></div>
+<div class=cta id=cta>🎓 Bravo ! Tu veux aller plus loin ? <a href="https://cours.eloaformation.com/ff50cec1-35d9-4b39-b22b-98b8b310eecf">Le cours SQL pour débutants</a></div>
+</div></main>
+<script>
+const EX=[
+{t:"Tous les élèves de Paris",d:"Affiche le nom des élèves qui habitent à Paris.",h:"WHERE ville = 'Paris'",s:"SELECT nom FROM eleves WHERE ville='Paris'",lv:"NIVEAU 1 · SELECT"},
+{t:"Les plus de 25 ans, triés",d:"Affiche nom et âge des élèves de plus de 25 ans, du plus âgé au plus jeune.",h:"ORDER BY age DESC",s:"SELECT nom,age FROM eleves WHERE age>25 ORDER BY age DESC",lv:"NIVEAU 2 · ORDER BY"},
+{t:"Moyenne par élève",d:"Affiche le nom de chaque élève et sa moyenne (colonne moyenne).",h:"JOIN notes ON ... GROUP BY nom",s:"SELECT e.nom,AVG(n.note) moyenne FROM eleves e JOIN notes n ON n.eleve_id=e.id GROUP BY e.nom",lv:"NIVEAU 3 · JOIN + GROUP BY"}];
+let db,i=0,xp=0,st=0,done=[];
+initSqlJs({locateFile:f=>"https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/"+f}).then(S=>{db=new S.Database();db.run(`CREATE TABLE eleves(id,nom,ville,age);INSERT INTO eleves VALUES(1,'Alice','Paris',22),(2,'Karim','Lyon',31),(3,'Léa','Paris',27),(4,'Tom','Nantes',19),(5,'Inès','Lyon',35);
+CREATE TABLE notes(eleve_id,matiere,note);INSERT INTO notes VALUES(1,'SQL',15),(1,'Python',12),(2,'SQL',9),(2,'Python',14),(3,'SQL',18),(4,'SQL',11),(5,'Python',16),(5,'SQL',13);`);show()});
+function show(){const e=EX[i];tag.textContent=e.lv;t.textContent=e.t;d.textContent=e.d;q.value="SELECT ";msg.textContent="";res.innerHTML="";cta.style.display="none";
+lvl.innerHTML=EX.map((_,k)=>`<div class="${done[k]?'ok':k==i?'cur':''}"></div>`).join("")}
+const norm=r=>JSON.stringify(r.length?r[0].values.map(x=>x.map(v=>typeof v=="number"?Math.round(v*100)/100:v)):[]);
+function tab(r){if(!r.length)return"<i>Aucun résultat</i>";return"<table><tr>"+r[0].columns.map(c=>`<th>${c}</th>`).join("")+"</tr>"+r[0].values.map(v=>"<tr>"+v.map(x=>`<td>${x}</td>`).join("")+"</tr>").join("")+"</table>"}
+function run(){try{const r=db.exec(q.value);res.innerHTML=tab(r);if(norm(r)==norm(db.exec(EX[i].s))){if(!done[i]){xp+=50*(i+1);st++}done[i]=1;msg.innerHTML="✅ Parfait ! +"+50*(i+1)+" XP";msg.style.color="#2fbf71";if(i==EX.length-1)cta.style.display="block"}else{st=0;msg.textContent="❌ Pas encore… regarde le résultat attendu.";msg.style.color="#E4572E"}}catch(e){st=0;msg.textContent="⚠️ Erreur : "+e.message;msg.style.color="#E4572E"}
+document.getElementById('xp').textContent="⭐ "+xp+" XP";document.getElementById('st').textContent="🔥 "+st;show2()}
+function show2(){lvl.innerHTML=EX.map((_,k)=>`<div class="${done[k]?'ok':k==i?'cur':''}"></div>`).join("")}
+function hint(){msg.textContent="💡 "+EX[i].h;msg.style.color="#1B2550"}
+function nxt(){i=(i+1)%EX.length;show()}
+</script></body></html>

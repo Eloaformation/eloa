@@ -1,0 +1,42 @@
+<html><head><meta charset=utf-8><style>
+body{margin:0;font-family:system-ui,sans-serif;color:#1B2550;background:#F6F1EA;width:1200px}
+.nav{background:#14172d;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:18px 50px}
+.nav b{font-size:24px}.nav b i{color:#E4572E;font-style:normal}.nav span{margin-left:26px;opacity:.85}
+.btn{background:#E4572E;color:#fff;padding:13px 24px;border-radius:10px;font-weight:700;display:inline-block}
+.g{background:transparent;border:2px solid #fff}
+.hero{background:linear-gradient(160deg,#14172d,#1B2550);color:#fff;padding:60px 50px;display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+.hero h1{font-size:50px;margin:10px 0;line-height:1.1}.hero h1 em{color:#E4572E;font-style:normal}
+.k{font-family:monospace;color:#E4572E;letter-spacing:.1em;font-size:13px}
+.hero p{color:#cfd3e6;font-size:19px}
+.ed{background:#0d1020;border-radius:14px;padding:18px;font-family:monospace;font-size:15px;box-shadow:0 20px 40px #0006}
+.ed .t{color:#9ef}.ok{color:#2fbf71;font-weight:700;margin-top:10px;font-family:system-ui}
+.hud{display:flex;gap:10px;margin-bottom:12px}.hud span{background:#ffffff18;padding:5px 12px;border-radius:20px;font-family:system-ui;font-weight:700}
+.sec{padding:46px 50px}.sec h2{font-size:32px;margin:0 0 20px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.c{background:#fff;border-radius:14px;padding:22px;box-shadow:0 6px 18px #1b255012}
+.c h3{margin:6px 0}.c .lv{font-size:12px;font-weight:700;color:#E4572E}
+.lock{opacity:.55}
+.band{background:#1B2550;color:#fff;display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.band .c{background:#ffffff12;box-shadow:none;color:#fff}
+.price{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:800px}
+.p{background:#fff;border-radius:16px;padding:26px;border:2px solid #ddd}.p.hl{background:#1B2550;color:#fff;border-color:#E4572E}
+.p .n{font-size:40px;font-weight:800}
+</style></head><body>
+<div class=nav><b>ELOA<i>.</i> Exercices</b><div><span>Exercices</span><span>Entretiens</span><span>Défi 30 jours</span><span>Cours</span></div><div class=btn>Commencer gratuitement</div></div>
+<div class=hero><div><div class=k>// SQL · PYTHON · POWERSHELL</div><h1>Apprends en <em>tapant</em><br>du vrai code.</h1>
+<p>Des exercices corrigés en direct, des vraies questions d'entretien, et un DBA de 20 ans d'expérience (Canal+, TF1) derrière chaque exercice.</p>
+<div class=btn>Faire mon 1er exercice →</div> <div class="btn g">Défi 30 jours</div></div>
+<div class=ed><div class=hud><span>⭐ 350 XP</span><span>🔥 7 jours</span><span>Niveau 3</span></div>
+<div style="color:#aab0d0;font-family:system-ui;margin-bottom:8px">Exercice 12 · Les 3 meilleurs clients par CA</div>
+<div class=t>SELECT TOP 3 c.nom, SUM(v.montant) AS ca<br>FROM clients c JOIN ventes v ON v.client_id = c.id<br>GROUP BY c.nom ORDER BY ca DESC;</div>
+<div class=ok>✅ Parfait ! +75 XP</div></div></div>
+<div class=sec><h2>Des exercices par niveau</h2><div style="display:flex;gap:10px;margin-bottom:20px"><span style="background:#1B2550;color:#fff;padding:9px 20px;border-radius:22px;font-weight:700">🗄️ SQL</span><span style="background:#fff;padding:9px 20px;border-radius:22px;font-weight:700;border:2px solid #ddd">🐍 Python</span><span style="background:#fff;padding:9px 20px;border-radius:22px;font-weight:700;border:2px solid #ddd">⚡ PowerShell</span></div><div class=cards>
+<div class=c><div class=lv>NIVEAU 1 · GRATUIT</div><h3>SELECT, WHERE, ORDER BY</h3>10 exercices pour démarrer</div>
+<div class=c><div class=lv>NIVEAU 2 · GRATUIT</div><h3>JOIN et GROUP BY</h3>Relier les tables, compter, agréger</div>
+<div class="c lock"><div class=lv>NIVEAU 3 · 🔒 MEMBRES</div><h3>Index et performance</h3>Rendre une requête 800× plus rapide</div></div></div>
+<div class="sec band"><div class=c><h2 style="margin:0 0 8px">🎯 Prépa entretiens SQL</h2>Les vraies questions posées en entretien DBA et data, avec la solution expliquée par Olivier.</div>
+<div class=c><h2 style="margin:0 0 8px">🔥 Défi SQL 30 jours</h2>Une vidéo + un exercice par jour, gratuit. Au bout de 30 jours, tu écris des requêtes de pro.</div></div>
+<div class=sec><h2>Tarifs</h2><div class=price>
+<div class=p><div>Découverte</div><div class=n>0 €</div>20 exercices · Défi 30 jours</div>
+<div class="p hl"><div>Membre</div><div class=n>9 $/mois</div>Tous les exercices · Prépa entretiens · Tous les cours vidéo</div></div></div>
+</body></html>
