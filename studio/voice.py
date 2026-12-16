@@ -23,8 +23,9 @@ t=0.35; lines=[]; parts=[]
 for i,l in enumerate(S):
     p=f'{O}/l{i}.wav'
     synth(l['say'],p)
+    subprocess.run(['ffmpeg','-y','-loglevel','error','-i',p,'-af','atempo=1.12,volume=1.1',p+'.f.wav'],check=True); os.replace(p+'.f.wav',p)
     d=float(subprocess.check_output(['ffprobe','-v','0','-show_entries','format=duration','-of','csv=p=0',p]))
-    gap=S[i].get('gap_after') or (0.45 if i+1<len(S) and S[i+1]['scene']!=l['scene'] else 0.2)
+    gap=S[i].get('gap_after') or (0.35 if i+1<len(S) and S[i+1]['scene']!=l['scene'] else 0.12)
     lines.append({**l,'start':round(t,3),'end':round(t+d,3)}); parts.append((p,t)); t+=d+gap
 total=round(t+3.0,2)
 json.dump({'total':total,'lines':lines},open(f'{O}/timeline.json','w'),ensure_ascii=False,indent=1)
