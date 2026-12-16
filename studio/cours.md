@@ -29,5 +29,5 @@ Règle d'Olivier : si la vidéo parle d'un sujet couvert par un cours précis, m
 
 ## PRONONCIATION (Tom)
 - SQL → « esse-ku-elle » (jamais « S Q L »)
-- Mots anglais prononcés à l anglaise : JOIN → « djoïne », INNER → « inneur », LEFT → « lèfte », RIGHT → « raïte », CROSS → « crosse », NULL → « nol »
+- Mots anglais (JOIN, INNER, LEFT, RIGHT, CROSS, NULL, GROUP BY…) : les entourer de [en]...[/en] dans « say » → lus par la voix anglaise Ryan (voice.py gère le mélange). Ex. « B : [en]left join[/en]. »
 - COUNT → « ka-ounte » ; WHERE → « ouère » ; GROUP BY → « group bail ».
