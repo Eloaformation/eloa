@@ -14,3 +14,6 @@ Change le fond et les couleurs à CHAQUE vidéo (ne jamais reprendre le style de
 4. Rouge et anthracite (fond #1a1a1a, rouge #ef4444, crème)
 5. Bleu océan (dégradé #0c4a6e → #082f49, jaune #facc15)
 Tourne dans l'ordre 1→5. Modèle de QUIZ (4 réponses, chrono 5 s) : studio/themes/quiz_exemple_render.py.
+
+## FIN DE VIDÉO (règle d'Olivier)
+Tom dit TOUJOURS le NOM du cours à la fin, ex. « La réponse complète est dans ma Masterclass SQL Server 2022, trente heures de formation. Le lien est en description ! »
