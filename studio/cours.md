@@ -28,4 +28,5 @@ Règle d'Olivier : si la vidéo parle d'un sujet couvert par un cours précis, m
 - Instagram et TikTok : les liens dans la légende ne sont pas cliquables → écrire "👉 Lien en bio" ET le lien complet https:// en clair.
 
 ## PRONONCIATION (Tom)
+- SQL → « esse-ku-elle » (jamais « S Q L »)
 - COUNT → « ka-ounte » ; WHERE → « ouère » ; GROUP BY → « group bail ».
