@@ -26,3 +26,6 @@ Règle d'Olivier : si la vidéo parle d'un sujet couvert par un cours précis, m
 - Toujours écrire le lien COMPLET et cliquable : https://cours.eloaformation.com/<id-du-cours> (jamais "cours.eloaformation" sans https://, jamais tronqué).
 - Facebook et YouTube : lien complet https:// dans le texte.
 - Instagram et TikTok : les liens dans la légende ne sont pas cliquables → écrire "👉 Lien en bio" ET le lien complet https:// en clair.
+
+## PRONONCIATION (Tom)
+- COUNT → « ka-ounte » ; WHERE → « ouère » ; GROUP BY → « group bail ».
