@@ -31,4 +31,4 @@ Règle d'Olivier : si la vidéo parle d'un sujet couvert par un cours précis, m
 - Règle d'Olivier (18/12) : TOUT en voix française Tom, du début à la fin. Ne plus utiliser la voix anglaise Ryan ni les balises [en]...[/en] — ça fait "trop anglais" quand ça bascule en plein milieu d'une phrase.
 - SQL → « esse-ku-elle » (jamais « S Q L »)
 - Mots anglais (JOIN, INNER, LEFT, RIGHT, CROSS, NULL, GROUP BY…) : les dire normalement, avec l'accent français de Tom — pas de découpage, pas de changement de voix.
-- COUNT → « ka-ounte » ; WHERE → « ouère » ; GROUP BY → « group bail » ; DATABASE → écrire « data base » (deux mots) dans « say ».
+- COUNT → « ka-ounte » ; WHERE → « ouère » ; GROUP BY → « group bail » ; DATABASE → écrire « database » (un seul mot, jamais découpé) ; PostgreSQL → dire « Postgresse » (jamais « Postgre esse-ku-elle »).
