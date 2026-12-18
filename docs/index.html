@@ -1,0 +1,86 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exercices SQL corrigés en ligne – ELOA Formation</title>
+<meta name="description" content="10 exercices SQL gratuits corrigés en direct dans le navigateur : SELECT, WHERE, ORDER BY, JOIN, GROUP BY. Par Olivier Thuillier, DBA 20 ans (Canal+, TF1).">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#1B2550;background:#F6F1EA}
+a{color:inherit}.nav{background:#14172d;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:16px 5vw;flex-wrap:wrap;gap:10px}
+.nav b{font-size:22px}.nav b i{color:#E4572E;font-style:normal}.nav nav a{margin-left:20px;opacity:.85;text-decoration:none}
+.btn{background:#E4572E;color:#fff;padding:12px 22px;border-radius:10px;font-weight:700;display:inline-block;text-decoration:none;border:0;cursor:pointer;font-size:15px}
+.btn.g{background:transparent;border:2px solid #fff}.btn.n{background:#1B2550}
+.hero{background:linear-gradient(160deg,#14172d,#1B2550);color:#fff;padding:56px 5vw}
+.k{font-family:monospace;color:#E4572E;letter-spacing:.1em;font-size:13px}
+.hero h1{font-size:clamp(34px,5vw,52px);margin:10px 0;line-height:1.1}.hero h1 em{color:#E4572E;font-style:normal}
+.hero p{color:#cfd3e6;font-size:18px;max-width:640px}
+.sec{padding:40px 5vw;max-width:1100px;margin:auto}.sec h2{font-size:30px;margin:0 0 16px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}.chips span{background:#fff;border:2px solid #ddd;padding:8px 18px;border-radius:22px;font-weight:700}.chips .on{background:#1B2550;color:#fff;border-color:#1B2550}.chips .soon{opacity:.5}
+.app{display:grid;grid-template-columns:260px 1fr;gap:20px}
+.list{background:#fff;border-radius:14px;padding:10px;box-shadow:0 6px 18px #1b255012;max-height:620px;overflow:auto}
+.list div{padding:10px 12px;border-radius:10px;cursor:pointer;font-size:14px;display:flex;justify-content:space-between;gap:8px}
+.list div:hover{background:#f3f1ec}.list .cur{background:#1B2550;color:#fff}.list .lock{opacity:.5;cursor:default}
+.card{background:#fff;border-radius:16px;padding:22px;box-shadow:0 6px 18px #1b255012;min-width:0}
+.hud{display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap}.hud span{background:#1B2550;color:#fff;padding:6px 14px;border-radius:20px;font-weight:700;font-size:14px}
+.tag{color:#E4572E;font-size:12px;font-weight:800;letter-spacing:.05em}
+.schema{font:13px monospace;background:#F6F1EA;padding:10px;border-radius:8px;margin:10px 0;overflow:auto}
+textarea{width:100%;height:110px;font:15px monospace;border:2px solid #1B2550;border-radius:10px;padding:10px;background:#14172d;color:#9ef}
+#msg{margin-top:12px;font-weight:700;font-size:16px}
+table{border-collapse:collapse;margin-top:12px;font-size:14px;display:block;overflow:auto}td,th{border:1px solid #ddd;padding:5px 10px}th{background:#1B2550;color:#fff}
+.cta{display:none;margin-top:16px;background:#1B2550;color:#fff;padding:16px;border-radius:12px}
+.band{background:#1B2550;color:#fff}.band .sec{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.box{background:#ffffff12;border-radius:14px;padding:22px}
+.price{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:800px}
+.p{background:#fff;border-radius:16px;padding:24px;border:2px solid #ddd}.p.hl{background:#1B2550;color:#fff;border-color:#E4572E}.p .n{font-size:38px;font-weight:800}
+footer{text-align:center;padding:30px;color:#666;font-size:14px}
+@media(max-width:800px){.app,.band .sec,.price{grid-template-columns:1fr}.nav nav{display:none}}
+</style></head><body>
+<div class="nav"><b>ELOA<i>.</i> Exercices</b><nav><a href="#exos">Exercices</a><a href="#offre">Tarifs</a><a href="https://cours.eloaformation.com/353465bd-7eff-4f7d-ad0d-9a6ea0e5d4aa">Cours</a></nav><a class="btn" href="#exos">Commencer gratuitement</a></div>
+<div class="hero"><div class="k">// SQL · PYTHON · POWERSHELL</div><h1>Apprends en <em>tapant</em><br>du vrai code.</h1>
+<p>10 exercices SQL gratuits, corrigés en direct dans ton navigateur. Conçus par Olivier Thuillier, DBA depuis 20 ans (Canal+, TF1).</p>
+<a class="btn" href="#exos">Faire mon 1er exercice →</a> <a class="btn g" href="https://cours.eloaformation.com/353465bd-7eff-4f7d-ad0d-9a6ea0e5d4aa">Voir les cours</a></div>
+<div class="sec" id="exos"><h2>Exercices SQL</h2>
+<div class="chips"><span class="on">🗄️ SQL</span><span class="soon">🐍 Python – bientôt</span><span class="soon">⚡ PowerShell – bientôt</span></div>
+<div class="app"><div class="list" id="list"></div>
+<div class="card"><div class="hud"><span id="xp">⭐ 0 XP</span><span id="st">🔥 0</span><span id="done">✅ 0/10</span></div>
+<div class="tag" id="tag"></div><h3 id="t" style="margin:6px 0"></h3><p id="d"></p>
+<div class="schema">Table <b>eleves</b>(id, nom, ville, age) · Table <b>notes</b>(eleve_id, matiere, note) · Table <b>cours</b>(id, titre, prix)</div>
+<textarea id="q" spellcheck="false"></textarea><br>
+<button class="btn" onclick="run()">▶ Exécuter</button> <button class="btn n" onclick="hint()">💡 Indice</button> <button class="btn n" onclick="nxt()">Suivant →</button>
+<div id="msg"></div><div id="res"></div>
+<div class="cta" id="cta">🎓 Bravo, tu as fini les 10 exercices gratuits ! La suite (index, procédures, performance…) est dans la <a href="https://cours.eloaformation.com/7b4e4f66-24c2-4b7c-93da-18dff662b4c4" style="color:#E4572E;font-weight:700">Masterclass SQL Server 2022 (30 h)</a>.</div>
+</div></div></div>
+<div class="band"><div class="sec"><div class="box"><h2 style="margin:0 0 8px">🎯 Prépa entretiens SQL</h2>Les vraies questions posées en entretien DBA et data, avec la solution expliquée. <a href="https://cours.eloaformation.com/eda0ae74-80f0-441c-b0d6-2c16261b0672" style="color:#E4572E;font-weight:700">Les 50 questions →</a></div>
+<div class="box"><h2 style="margin:0 0 8px">🔒 Niveau 3 et plus</h2>Index, jointures avancées, sous-requêtes, procédures stockées, performance : réservés aux membres.</div></div></div>
+<div class="sec" id="offre"><h2>Tarifs</h2><div class="price">
+<div class="p"><div>Découverte</div><div class="n">0 €</div>10 exercices SQL corrigés</div>
+<div class="p hl"><div>Membre</div><div class="n">9 $/mois</div>Tous les cours vidéo + exercices avancés<br><br><a class="btn" href="https://cours.eloaformation.com/p/join">Devenir membre</a></div></div></div>
+<footer>© ELOA Formation · <a href="https://cours.eloaformation.com">cours.eloaformation.com</a> · contact@eloaformation.com</footer>
+<script>
+const EX=[
+{t:"Tous les élèves",d:"Affiche toutes les colonnes de la table eleves.",h:"SELECT * FROM ...",s:"SELECT * FROM eleves",lv:"NIVEAU 1 · SELECT"},
+{t:"Noms et villes",d:"Affiche seulement le nom et la ville des élèves.",h:"SELECT col1, col2 FROM ...",s:"SELECT nom,ville FROM eleves",lv:"NIVEAU 1 · SELECT"},
+{t:"Les élèves de Paris",d:"Affiche le nom des élèves qui habitent à Paris.",h:"WHERE ville = 'Paris'",s:"SELECT nom FROM eleves WHERE ville='Paris'",lv:"NIVEAU 1 · WHERE"},
+{t:"Plus de 25 ans",d:"Affiche nom et âge des élèves de plus de 25 ans.",h:"WHERE age > 25",s:"SELECT nom,age FROM eleves WHERE age>25",lv:"NIVEAU 1 · WHERE"},
+{t:"Du plus âgé au plus jeune",d:"Affiche nom et âge de tous les élèves, triés du plus âgé au plus jeune.",h:"ORDER BY age DESC",s:"SELECT nom,age FROM eleves ORDER BY age DESC",lv:"NIVEAU 1 · ORDER BY",ord:1},
+{t:"Combien d'élèves ?",d:"Compte le nombre total d'élèves (une seule valeur).",h:"SELECT COUNT(*) FROM ...",s:"SELECT COUNT(*) FROM eleves",lv:"NIVEAU 2 · COUNT"},
+{t:"Élèves par ville",d:"Affiche chaque ville et son nombre d'élèves.",h:"GROUP BY ville",s:"SELECT ville,COUNT(*) FROM eleves GROUP BY ville",lv:"NIVEAU 2 · GROUP BY"},
+{t:"Le cours le plus cher",d:"Affiche le titre et le prix du cours le plus cher (une seule ligne).",h:"ORDER BY prix DESC LIMIT 1",s:"SELECT titre,prix FROM cours ORDER BY prix DESC LIMIT 1",lv:"NIVEAU 2 · LIMIT"},
+{t:"Notes avec les noms",d:"Affiche le nom de l'élève, la matière et la note (relie eleves et notes).",h:"JOIN notes n ON n.eleve_id = e.id",s:"SELECT e.nom,n.matiere,n.note FROM eleves e JOIN notes n ON n.eleve_id=e.id",lv:"NIVEAU 2 · JOIN"},
+{t:"Moyenne par élève",d:"Affiche le nom de chaque élève et sa moyenne.",h:"JOIN + GROUP BY e.nom + AVG(note)",s:"SELECT e.nom,AVG(n.note) FROM eleves e JOIN notes n ON n.eleve_id=e.id GROUP BY e.nom",lv:"NIVEAU 2 · JOIN + GROUP BY"}];
+const LOCK=["Sous-requêtes","LEFT JOIN avancé","HAVING","Index et performance","Fonctions de fenêtrage","Procédures stockées"];
+let db,i=0,xp=0,st=0,done=[];
+try{const s=JSON.parse(localStorage.getItem('eloa_exos')||'{}');xp=s.xp||0;done=s.done||[]}catch(e){}
+const save=()=>{try{localStorage.setItem('eloa_exos',JSON.stringify({xp,done}))}catch(e){}};
+initSqlJs({locateFile:f=>"https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/"+f}).then(S=>{db=new S.Database();db.run(`CREATE TABLE eleves(id,nom,ville,age);INSERT INTO eleves VALUES(1,'Alice','Paris',22),(2,'Karim','Lyon',31),(3,'Léa','Paris',27),(4,'Tom','Nantes',19),(5,'Inès','Lyon',35),(6,'Hugo','Lille',24);
+CREATE TABLE notes(eleve_id,matiere,note);INSERT INTO notes VALUES(1,'SQL',15),(1,'Python',12),(2,'SQL',9),(2,'Python',14),(3,'SQL',18),(4,'SQL',11),(5,'Python',16),(5,'SQL',13),(6,'SQL',14);
+CREATE TABLE cours(id,titre,prix);INSERT INTO cours VALUES(1,'SQL débutants',19),(2,'Masterclass SQL Server',49),(3,'Python',29),(4,'PowerShell',29);`);show()});
+function hud(){document.getElementById('xp').textContent="⭐ "+xp+" XP";document.getElementById('st').textContent="🔥 "+st;document.getElementById('done').textContent="✅ "+done.filter(Boolean).length+"/10"}
+function list(){document.getElementById('list').innerHTML=EX.map((e,k)=>`<div class="${k==i?'cur':''}" onclick="go(${k})"><span>${k+1}. ${e.t}</span><span>${done[k]?'✅':''}</span></div>`).join("")+LOCK.map(l=>`<div class="lock"><span>🔒 ${l}</span></div>`).join("")}
+function show(){const e=EX[i];tag.textContent=e.lv;t.textContent=(i+1)+". "+e.t;d.textContent=e.d;q.value="SELECT ";msg.textContent="";res.innerHTML="";cta.style.display=done.filter(Boolean).length==10?"block":"none";list();hud()}
+function go(k){i=k;show()}
+const norm=(r,o)=>{if(!r.length)return"[]";let v=r[0].values.map(x=>JSON.stringify(x.map(y=>typeof y=="number"?Math.round(y*100)/100:y)));if(!o)v.sort();return v.join("|")};
+function tab(r){if(!r.length)return"<i>Aucun résultat</i>";return"<table><tr>"+r[0].columns.map(c=>`<th>${c}</th>`).join("")+"</tr>"+r[0].values.map(v=>"<tr>"+v.map(x=>`<td>${x}</td>`).join("")+"</tr>").join("")+"</table>"}
+function run(){if(!db)return;try{const r=db.exec(q.value);res.innerHTML=tab(r);const e=EX[i];if(norm(r,e.ord)==norm(db.exec(e.s),e.ord)){if(!done[i]){xp+=i<5?50:75;st++}done[i]=1;save();msg.innerHTML="✅ Parfait !";msg.style.color="#1f9d55"}else{st=0;msg.textContent="❌ Pas encore… compare avec ce qui est demandé.";msg.style.color="#E4572E"}}catch(err){st=0;msg.textContent="⚠️ Erreur : "+err.message;msg.style.color="#E4572E"}show2()}
+function show2(){list();hud();cta.style.display=done.filter(Boolean).length==10?"block":"none"}
+function hint(){msg.textContent="💡 "+EX[i].h;msg.style.color="#1B2550"}
+function nxt(){i=(i+1)%EX.length;show()}
+</script></body></html>
