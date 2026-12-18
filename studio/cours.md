@@ -28,6 +28,7 @@ Règle d'Olivier : si la vidéo parle d'un sujet couvert par un cours précis, m
 - Instagram et TikTok : les liens dans la légende ne sont pas cliquables → écrire "👉 Lien en bio" ET le lien complet https:// en clair.
 
 ## PRONONCIATION (Tom)
+- Règle d'Olivier (18/12) : TOUT en voix française Tom, du début à la fin. Ne plus utiliser la voix anglaise Ryan ni les balises [en]...[/en] — ça fait "trop anglais" quand ça bascule en plein milieu d'une phrase.
 - SQL → « esse-ku-elle » (jamais « S Q L »)
-- Mots anglais (JOIN, INNER, LEFT, RIGHT, CROSS, NULL, GROUP BY…) : les entourer de [en]...[/en] dans « say » → lus par la voix anglaise Ryan (voice.py gère le mélange). Ex. « B : [en]left join[/en]. »
+- Mots anglais (JOIN, INNER, LEFT, RIGHT, CROSS, NULL, GROUP BY…) : les dire normalement, avec l'accent français de Tom — pas de découpage, pas de changement de voix.
 - COUNT → « ka-ounte » ; WHERE → « ouère » ; GROUP BY → « group bail ».
