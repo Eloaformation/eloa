@@ -45,8 +45,8 @@ footer{text-align:center;padding:30px;color:#666;font-size:14px}
 <div class="chips"><span class="on">🗄️ SQL</span><span class="soon">🐍 Python – bientôt</span><span class="soon">⚡ PowerShell – bientôt</span></div>
 <div class="app"><div class="list" id="list"></div>
 <div class="card"><div class="hud"><span id="xp">⭐ 0 XP</span><span id="st">🔥 0</span><span id="done">✅ 0/10</span></div>
-<div class="tag" id="tag"></div><h3 id="t" style="margin:6px 0"></h3><p id="d"></p>
-<details class="schema" open><summary>📋 Voir les données des tables (eleves, notes, cours)</summary><div class="tbls" id="schemaTables">Chargement…</div></details>
+<div class="tag" id="tag"></div><h3 id="t" style="margin:6px 0"></h3><p id="ctx" style="font-style:italic;color:#555;margin:0 0 6px"></p><p id="d" style="font-weight:700;margin:0 0 10px"></p>
+<details class="schema" open><summary>📋 Voir les données des tables utilisées</summary><div class="tbls" id="schemaTables">Chargement…</div></details>
 <textarea id="q" spellcheck="false"></textarea><br>
 <button class="btn" onclick="run()">▶ Exécuter</button> <button class="btn n" onclick="hint()">💡 Indice</button> <button class="btn n" onclick="nxt()">Suivant →</button>
 <div id="msg"></div><div id="res"></div>
@@ -60,26 +60,27 @@ footer{text-align:center;padding:30px;color:#666;font-size:14px}
 <footer>© ELOA Formation · <a href="https://cours.eloaformation.com">cours.eloaformation.com</a> · contact@eloaformation.com</footer>
 <script>
 const EX=[
-{t:"Tous les élèves",d:"Affiche toutes les colonnes de la table eleves.",h:"SELECT * FROM ...",s:"SELECT * FROM eleves",lv:"NIVEAU 1 · SELECT"},
-{t:"Noms et villes",d:"Affiche seulement le nom et la ville des élèves.",h:"SELECT col1, col2 FROM ...",s:"SELECT nom,ville FROM eleves",lv:"NIVEAU 1 · SELECT"},
-{t:"Les élèves de Paris",d:"Affiche le nom des élèves qui habitent à Paris.",h:"WHERE ville = 'Paris'",s:"SELECT nom FROM eleves WHERE ville='Paris'",lv:"NIVEAU 1 · WHERE"},
-{t:"Plus de 25 ans",d:"Affiche nom et âge des élèves de plus de 25 ans.",h:"WHERE age > 25",s:"SELECT nom,age FROM eleves WHERE age>25",lv:"NIVEAU 1 · WHERE"},
-{t:"Du plus âgé au plus jeune",d:"Affiche nom et âge de tous les élèves, triés du plus âgé au plus jeune.",h:"ORDER BY age DESC",s:"SELECT nom,age FROM eleves ORDER BY age DESC",lv:"NIVEAU 1 · ORDER BY",ord:1},
-{t:"Combien d'élèves ?",d:"Compte le nombre total d'élèves (une seule valeur).",h:"SELECT COUNT(*) FROM ...",s:"SELECT COUNT(*) FROM eleves",lv:"NIVEAU 2 · COUNT"},
-{t:"Élèves par ville",d:"Affiche chaque ville et son nombre d'élèves.",h:"GROUP BY ville",s:"SELECT ville,COUNT(*) FROM eleves GROUP BY ville",lv:"NIVEAU 2 · GROUP BY"},
-{t:"Le cours le plus cher",d:"Affiche le titre et le prix du cours le plus cher (une seule ligne).",h:"ORDER BY prix DESC LIMIT 1",s:"SELECT titre,prix FROM cours ORDER BY prix DESC LIMIT 1",lv:"NIVEAU 2 · LIMIT"},
-{t:"Notes avec les noms",d:"Affiche le nom de l'élève, la matière et la note (relie eleves et notes).",h:"JOIN notes n ON n.eleve_id = e.id",s:"SELECT e.nom,n.matiere,n.note FROM eleves e JOIN notes n ON n.eleve_id=e.id",lv:"NIVEAU 2 · JOIN"},
-{t:"Moyenne par élève",d:"Affiche le nom de chaque élève et sa moyenne.",h:"JOIN + GROUP BY e.nom + AVG(note)",s:"SELECT e.nom,AVG(n.note) FROM eleves e JOIN notes n ON n.eleve_id=e.id GROUP BY e.nom",lv:"NIVEAU 2 · JOIN + GROUP BY"}];
+{t:"Tous les élèves",c:"Tu es DBA dans un centre de formation. Le secrétariat te demande la liste complète des élèves inscrits.",d:"Affiche toutes les colonnes de la table eleves.",h:"SELECT * FROM ...",s:"SELECT * FROM eleves",lv:"NIVEAU 1 · SELECT",tbls:["eleves"]},
+{t:"Noms et villes",c:"Pour un mailing postal, on n'a besoin que du nom et de la ville de chaque élève.",d:"Affiche seulement le nom et la ville des élèves.",h:"SELECT col1, col2 FROM ...",s:"SELECT nom,ville FROM eleves",lv:"NIVEAU 1 · SELECT",tbls:["eleves"]},
+{t:"Les élèves de Paris",c:"Un intervenant vient donner un cours en présentiel à Paris : qui peut-il convoquer ?",d:"Affiche le nom des élèves qui habitent à Paris.",h:"WHERE ville = 'Paris'",s:"SELECT nom FROM eleves WHERE ville='Paris'",lv:"NIVEAU 1 · WHERE",tbls:["eleves"]},
+{t:"Plus de 25 ans",c:"Une offre « pro expérimenté » ne s'adresse qu'aux élèves de plus de 25 ans.",d:"Affiche nom et âge des élèves de plus de 25 ans.",h:"WHERE age > 25",s:"SELECT nom,age FROM eleves WHERE age>25",lv:"NIVEAU 1 · WHERE",tbls:["eleves"]},
+{t:"Du plus âgé au plus jeune",c:"Pour une photo de promo, on veut ranger les élèves du plus âgé au plus jeune.",d:"Affiche nom et âge de tous les élèves, triés du plus âgé au plus jeune.",h:"ORDER BY age DESC",s:"SELECT nom,age FROM eleves ORDER BY age DESC",lv:"NIVEAU 1 · ORDER BY",ord:1,tbls:["eleves"]},
+{t:"Combien d'élèves ?",c:"La direction veut un seul chiffre pour son rapport mensuel : le nombre total d'élèves.",d:"Compte le nombre total d'élèves (une seule valeur).",h:"SELECT COUNT(*) FROM ...",s:"SELECT COUNT(*) FROM eleves",lv:"NIVEAU 2 · COUNT",tbls:["eleves"]},
+{t:"Élèves par ville",c:"On veut savoir où ouvrir la prochaine session en présentiel : combien d'élèves par ville ?",d:"Affiche chaque ville et son nombre d'élèves.",h:"GROUP BY ville",s:"SELECT ville,COUNT(*) FROM eleves GROUP BY ville",lv:"NIVEAU 2 · GROUP BY",tbls:["eleves"]},
+{t:"Le cours le plus cher",c:"Pour la page « nos tarifs », il faut mettre en avant le cours le plus cher du catalogue.",d:"Affiche le titre et le prix du cours le plus cher (une seule ligne).",h:"ORDER BY prix DESC LIMIT 1",s:"SELECT titre,prix FROM cours ORDER BY prix DESC LIMIT 1",lv:"NIVEAU 2 · LIMIT",tbls:["cours"]},
+{t:"Notes avec les noms",c:"Les notes sont dans une table à part : il faut les relier aux élèves pour que ce soit lisible.",d:"Affiche le nom de l'élève, la matière et la note (relie eleves et notes).",h:"JOIN notes n ON n.eleve_id = e.id",s:"SELECT e.nom,n.matiere,n.note FROM eleves e JOIN notes n ON n.eleve_id=e.id",lv:"NIVEAU 2 · JOIN",tbls:["eleves","notes"]},
+{t:"Moyenne par élève",c:"Pour le bulletin de fin de formation, chaque élève doit avoir sa moyenne générale.",d:"Affiche le nom de chaque élève et sa moyenne.",h:"JOIN + GROUP BY e.nom + AVG(note)",s:"SELECT e.nom,AVG(n.note) FROM eleves e JOIN notes n ON n.eleve_id=e.id GROUP BY e.nom",lv:"NIVEAU 2 · JOIN + GROUP BY",tbls:["eleves","notes"]}];
 const LOCK=["Sous-requêtes","LEFT JOIN avancé","HAVING","Index et performance","Fonctions de fenêtrage","Procédures stockées"];
 let db,i=0,xp=0,st=0,done=[];
 try{const s=JSON.parse(localStorage.getItem('eloa_exos')||'{}');xp=s.xp||0;done=s.done||[]}catch(e){}
 const save=()=>{try{localStorage.setItem('eloa_exos',JSON.stringify({xp,done}))}catch(e){}};
+let TBL={};
 initSqlJs({locateFile:f=>"https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/"+f}).then(S=>{db=new S.Database();db.run(`CREATE TABLE eleves(id,nom,ville,age);INSERT INTO eleves VALUES(1,'Alice','Paris',22),(2,'Karim','Lyon',31),(3,'Léa','Paris',27),(4,'Tom','Nantes',19),(5,'Inès','Lyon',35),(6,'Hugo','Lille',24);
 CREATE TABLE notes(eleve_id,matiere,note);INSERT INTO notes VALUES(1,'SQL',15),(1,'Python',12),(2,'SQL',9),(2,'Python',14),(3,'SQL',18),(4,'SQL',11),(5,'Python',16),(5,'SQL',13),(6,'SQL',14);
-CREATE TABLE cours(id,titre,prix);INSERT INTO cours VALUES(1,'SQL débutants',19),(2,'Masterclass SQL Server',49),(3,'Python',29),(4,'PowerShell',29);`);schemaTables.innerHTML=['eleves','notes','cours'].map(n=>`<div class="tbl"><h4>${n}</h4>${tab(db.exec('SELECT * FROM '+n))}</div>`).join("");show()});
+CREATE TABLE cours(id,titre,prix);INSERT INTO cours VALUES(1,'SQL débutants',19),(2,'Masterclass SQL Server',49),(3,'Python',29),(4,'PowerShell',29);`);['eleves','notes','cours'].forEach(n=>TBL[n]=tab(db.exec('SELECT * FROM '+n)));show()});
 function hud(){document.getElementById('xp').textContent="⭐ "+xp+" XP";document.getElementById('st').textContent="🔥 "+st;document.getElementById('done').textContent="✅ "+done.filter(Boolean).length+"/10"}
 function list(){document.getElementById('list').innerHTML=EX.map((e,k)=>`<div class="${k==i?'cur':''}" onclick="go(${k})"><span>${k+1}. ${e.t}</span><span>${done[k]?'✅':''}</span></div>`).join("")+LOCK.map(l=>`<div class="lock"><span>🔒 ${l}</span></div>`).join("")}
-function show(){const e=EX[i];tag.textContent=e.lv;t.textContent=(i+1)+". "+e.t;d.textContent=e.d;q.value="SELECT ";msg.textContent="";res.innerHTML="";cta.style.display=done.filter(Boolean).length==10?"block":"none";list();hud()}
+function show(){const e=EX[i];tag.textContent=e.lv;t.textContent=(i+1)+". "+e.t;ctx.textContent=e.c||"";d.textContent=e.d;schemaTables.innerHTML=db?e.tbls.map(n=>`<div class="tbl"><h4>${n}</h4>${TBL[n]}</div>`).join(""):"Chargement…";q.value="SELECT ";msg.textContent="";res.innerHTML="";cta.style.display=done.filter(Boolean).length==10?"block":"none";list();hud()}
 function go(k){i=k;show()}
 const norm=(r,o)=>{if(!r.length)return"[]";let v=r[0].values.map(x=>JSON.stringify(x.map(y=>typeof y=="number"?Math.round(y*100)/100:y)));if(!o)v.sort();return v.join("|")};
 function tab(r){if(!r.length)return"<i>Aucun résultat</i>";return"<table><tr>"+r[0].columns.map(c=>`<th>${c}</th>`).join("")+"</tr>"+r[0].values.map(v=>"<tr>"+v.map(x=>`<td>${x}</td>`).join("")+"</tr>").join("")+"</table>"}
