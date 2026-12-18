@@ -21,7 +21,11 @@ a{color:inherit}.nav{background:#14172d;color:#fff;display:flex;justify-content:
 .card{background:#fff;border-radius:16px;padding:22px;box-shadow:0 6px 18px #1b255012;min-width:0}
 .hud{display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap}.hud span{background:#1B2550;color:#fff;padding:6px 14px;border-radius:20px;font-weight:700;font-size:14px}
 .tag{color:#E4572E;font-size:12px;font-weight:800;letter-spacing:.05em}
-.schema{font:13px monospace;background:#F6F1EA;padding:10px;border-radius:8px;margin:10px 0;overflow:auto}
+.schema{background:#F6F1EA;padding:12px;border-radius:8px;margin:10px 0;overflow:auto}
+.schema summary{font:13px monospace;cursor:pointer;font-weight:700;color:#1B2550}
+.schema .tbls{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px}
+.schema .tbl h4{margin:0 0 6px;font-size:13px;font-family:monospace;color:#E4572E}
+.schema table{margin-top:0;font-size:12px}
 textarea{width:100%;height:110px;font:15px monospace;border:2px solid #1B2550;border-radius:10px;padding:10px;background:#14172d;color:#9ef}
 #msg{margin-top:12px;font-weight:700;font-size:16px}
 table{border-collapse:collapse;margin-top:12px;font-size:14px;display:block;overflow:auto}td,th{border:1px solid #ddd;padding:5px 10px}th{background:#1B2550;color:#fff}
@@ -42,7 +46,7 @@ footer{text-align:center;padding:30px;color:#666;font-size:14px}
 <div class="app"><div class="list" id="list"></div>
 <div class="card"><div class="hud"><span id="xp">⭐ 0 XP</span><span id="st">🔥 0</span><span id="done">✅ 0/10</span></div>
 <div class="tag" id="tag"></div><h3 id="t" style="margin:6px 0"></h3><p id="d"></p>
-<div class="schema">Table <b>eleves</b>(id, nom, ville, age) · Table <b>notes</b>(eleve_id, matiere, note) · Table <b>cours</b>(id, titre, prix)</div>
+<details class="schema" open><summary>📋 Voir les données des tables (eleves, notes, cours)</summary><div class="tbls" id="schemaTables">Chargement…</div></details>
 <textarea id="q" spellcheck="false"></textarea><br>
 <button class="btn" onclick="run()">▶ Exécuter</button> <button class="btn n" onclick="hint()">💡 Indice</button> <button class="btn n" onclick="nxt()">Suivant →</button>
 <div id="msg"></div><div id="res"></div>
@@ -72,7 +76,7 @@ try{const s=JSON.parse(localStorage.getItem('eloa_exos')||'{}');xp=s.xp||0;done=
 const save=()=>{try{localStorage.setItem('eloa_exos',JSON.stringify({xp,done}))}catch(e){}};
 initSqlJs({locateFile:f=>"https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/"+f}).then(S=>{db=new S.Database();db.run(`CREATE TABLE eleves(id,nom,ville,age);INSERT INTO eleves VALUES(1,'Alice','Paris',22),(2,'Karim','Lyon',31),(3,'Léa','Paris',27),(4,'Tom','Nantes',19),(5,'Inès','Lyon',35),(6,'Hugo','Lille',24);
 CREATE TABLE notes(eleve_id,matiere,note);INSERT INTO notes VALUES(1,'SQL',15),(1,'Python',12),(2,'SQL',9),(2,'Python',14),(3,'SQL',18),(4,'SQL',11),(5,'Python',16),(5,'SQL',13),(6,'SQL',14);
-CREATE TABLE cours(id,titre,prix);INSERT INTO cours VALUES(1,'SQL débutants',19),(2,'Masterclass SQL Server',49),(3,'Python',29),(4,'PowerShell',29);`);show()});
+CREATE TABLE cours(id,titre,prix);INSERT INTO cours VALUES(1,'SQL débutants',19),(2,'Masterclass SQL Server',49),(3,'Python',29),(4,'PowerShell',29);`);schemaTables.innerHTML=['eleves','notes','cours'].map(n=>`<div class="tbl"><h4>${n}</h4>${tab(db.exec('SELECT * FROM '+n))}</div>`).join("");show()});
 function hud(){document.getElementById('xp').textContent="⭐ "+xp+" XP";document.getElementById('st').textContent="🔥 "+st;document.getElementById('done').textContent="✅ "+done.filter(Boolean).length+"/10"}
 function list(){document.getElementById('list').innerHTML=EX.map((e,k)=>`<div class="${k==i?'cur':''}" onclick="go(${k})"><span>${k+1}. ${e.t}</span><span>${done[k]?'✅':''}</span></div>`).join("")+LOCK.map(l=>`<div class="lock"><span>🔒 ${l}</span></div>`).join("")}
 function show(){const e=EX[i];tag.textContent=e.lv;t.textContent=(i+1)+". "+e.t;d.textContent=e.d;q.value="SELECT ";msg.textContent="";res.innerHTML="";cta.style.display=done.filter(Boolean).length==10?"block":"none";list();hud()}
