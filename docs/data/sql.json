@@ -1,0 +1,502 @@
+[
+ {
+  "id": "sql-0001",
+  "niveau": 1,
+  "theme": "SELECT",
+  "titre": "Liste des cours",
+  "enonce": "Le catalogue doit être affiché en entier sur la page d'accueil. Affiche toutes les colonnes de la table cours.",
+  "indice": "SELECT * FROM ...",
+  "solution": "SELECT * FROM cours",
+  "ordre": false
+ },
+ {
+  "id": "sql-0002",
+  "niveau": 1,
+  "theme": "SELECT",
+  "titre": "Titres du catalogue",
+  "enonce": "Le community manager veut copier les titres des cours dans un post. Affiche uniquement la colonne titre de cours.",
+  "indice": "Une seule colonne après SELECT",
+  "solution": "SELECT titre FROM cours",
+  "ordre": false
+ },
+ {
+  "id": "sql-0003",
+  "niveau": 1,
+  "theme": "SELECT",
+  "titre": "Toutes les notes",
+  "enonce": "L'enseignant veut relire la table des notes brute. Affiche toutes les colonnes de la table notes.",
+  "indice": "SELECT * FROM notes",
+  "solution": "SELECT * FROM notes",
+  "ordre": false
+ },
+ {
+  "id": "sql-0004",
+  "niveau": 1,
+  "theme": "SELECT",
+  "titre": "Matières et notes",
+  "enonce": "Pour un export rapide, affiche seulement les colonnes matiere et note de la table notes.",
+  "indice": "Sépare les colonnes par une virgule",
+  "solution": "SELECT matiere,note FROM notes",
+  "ordre": false
+ },
+ {
+  "id": "sql-0005",
+  "niveau": 1,
+  "theme": "SELECT",
+  "titre": "Identifiants et noms",
+  "enonce": "Le service informatique veut une correspondance id/nom des élèves. Affiche id et nom de la table eleves.",
+  "indice": "SELECT col1, col2 FROM eleves",
+  "solution": "SELECT id,nom FROM eleves",
+  "ordre": false
+ },
+ {
+  "id": "sql-0006",
+  "niveau": 1,
+  "theme": "DISTINCT",
+  "titre": "Villes sans doublon",
+  "enonce": "Pour la carte des inscrits, liste chaque ville une seule fois.",
+  "indice": "DISTINCT supprime les doublons",
+  "solution": "SELECT DISTINCT ville FROM eleves",
+  "ordre": false
+ },
+ {
+  "id": "sql-0007",
+  "niveau": 1,
+  "theme": "DISTINCT",
+  "titre": "Matières enseignées",
+  "enonce": "Quelles matières apparaissent dans les notes ? Affiche chaque matière une seule fois.",
+  "indice": "SELECT DISTINCT ... FROM notes",
+  "solution": "SELECT DISTINCT matiere FROM notes",
+  "ordre": false
+ },
+ {
+  "id": "sql-0008",
+  "niveau": 1,
+  "theme": "DISTINCT",
+  "titre": "Âges différents",
+  "enonce": "Pour une étude démographique, affiche chaque âge présent chez les élèves une seule fois.",
+  "indice": "DISTINCT sur la colonne age",
+  "solution": "SELECT DISTINCT age FROM eleves",
+  "ordre": false
+ },
+ {
+  "id": "sql-0009",
+  "niveau": 1,
+  "theme": "DISTINCT",
+  "titre": "Prix distincts",
+  "enonce": "Combien de niveaux de prix existe-t-il ? Affiche chaque prix du catalogue une seule fois.",
+  "indice": "DISTINCT sur prix",
+  "solution": "SELECT DISTINCT prix FROM cours",
+  "ordre": false
+ },
+ {
+  "id": "sql-0010",
+  "niveau": 1,
+  "theme": "WHERE",
+  "titre": "Les élèves de Lyon",
+  "enonce": "Un atelier a lieu à Lyon. Affiche le nom des élèves qui habitent à Lyon.",
+  "indice": "WHERE ville = 'Lyon'",
+  "solution": "SELECT nom FROM eleves WHERE ville='Lyon'",
+  "ordre": false
+ },
+ {
+  "id": "sql-0011",
+  "niveau": 1,
+  "theme": "WHERE",
+  "titre": "Les élèves de Nantes",
+  "enonce": "Une visite d'entreprise est prévue à Nantes. Affiche nom et ville des élèves de Nantes.",
+  "indice": "Les textes se mettent entre apostrophes",
+  "solution": "SELECT nom,ville FROM eleves WHERE ville='Nantes'",
+  "ordre": false
+ },
+ {
+  "id": "sql-0012",
+  "niveau": 1,
+  "theme": "WHERE",
+  "titre": "Moins de 25 ans",
+  "enonce": "Un tarif jeune est proposé aux moins de 25 ans. Affiche le nom et l'âge des élèves de moins de 25 ans.",
+  "indice": "WHERE age < 25",
+  "solution": "SELECT nom,age FROM eleves WHERE age<25",
+  "ordre": false
+ },
+ {
+  "id": "sql-0013",
+  "niveau": 1,
+  "theme": "WHERE",
+  "titre": "Exactement 22 ans",
+  "enonce": "Une élève fête ses 22 ans. Affiche le nom des élèves qui ont exactement 22 ans.",
+  "indice": "WHERE age = 22",
+  "solution": "SELECT nom FROM eleves WHERE age=22",
+  "ordre": false
+ },
+ {
+  "id": "sql-0014",
+  "niveau": 1,
+  "theme": "WHERE",
+  "titre": "Au moins 30 ans",
+  "enonce": "Pour un groupe de reconversion, affiche nom et âge des élèves ayant 30 ans ou plus.",
+  "indice": "Utilise >=",
+  "solution": "SELECT nom,age FROM eleves WHERE age>=30",
+  "ordre": false
+ },
+ {
+  "id": "sql-0015",
+  "niveau": 1,
+  "theme": "WHERE",
+  "titre": "Pas à Paris",
+  "enonce": "Le centre ouvre une session hors de Paris. Affiche le nom des élèves qui n'habitent pas à Paris.",
+  "indice": "Opérateur <> ou !=",
+  "solution": "SELECT nom FROM eleves WHERE ville<>'Paris'",
+  "ordre": false
+ },
+ {
+  "id": "sql-0016",
+  "niveau": 1,
+  "theme": "WHERE",
+  "titre": "Cours à 29 euros",
+  "enonce": "Une promo concerne les cours à 29 euros. Affiche le titre des cours dont le prix est 29.",
+  "indice": "WHERE prix = 29",
+  "solution": "SELECT titre FROM cours WHERE prix=29",
+  "ordre": false
+ },
+ {
+  "id": "sql-0017",
+  "niveau": 1,
+  "theme": "WHERE",
+  "titre": "Cours abordables",
+  "enonce": "Affiche titre et prix des cours dont le prix est inférieur à 30.",
+  "indice": "WHERE prix < 30",
+  "solution": "SELECT titre,prix FROM cours WHERE prix<30",
+  "ordre": false
+ },
+ {
+  "id": "sql-0018",
+  "niveau": 1,
+  "theme": "WHERE",
+  "titre": "Cours haut de gamme",
+  "enonce": "Affiche le titre des cours dont le prix dépasse 40.",
+  "indice": "WHERE prix > 40",
+  "solution": "SELECT titre FROM cours WHERE prix>40",
+  "ordre": false
+ },
+ {
+  "id": "sql-0019",
+  "niveau": 1,
+  "theme": "WHERE",
+  "titre": "Excellentes notes",
+  "enonce": "Le jury félicite les notes d'au moins 16. Affiche matiere et note des notes supérieures ou égales à 16.",
+  "indice": "WHERE note >= 16",
+  "solution": "SELECT matiere,note FROM notes WHERE note>=16",
+  "ordre": false
+ },
+ {
+  "id": "sql-0020",
+  "niveau": 1,
+  "theme": "WHERE",
+  "titre": "Notes en SQL",
+  "enonce": "L'enseignant SQL veut ses résultats. Affiche toutes les notes de la matière SQL (eleve_id et note).",
+  "indice": "WHERE matiere = 'SQL'",
+  "solution": "SELECT eleve_id,note FROM notes WHERE matiere='SQL'",
+  "ordre": false
+ },
+ {
+  "id": "sql-0021",
+  "niveau": 1,
+  "theme": "WHERE",
+  "titre": "Notes sous la moyenne",
+  "enonce": "Affiche eleve_id, matiere et note pour les notes strictement inférieures à 10.",
+  "indice": "WHERE note < 10",
+  "solution": "SELECT eleve_id,matiere,note FROM notes WHERE note<10",
+  "ordre": false
+ },
+ {
+  "id": "sql-0022",
+  "niveau": 1,
+  "theme": "AND",
+  "titre": "Parisiens majeurs de 25 ans et plus",
+  "enonce": "Affiche le nom des élèves de Paris qui ont plus de 25 ans.",
+  "indice": "Combine deux conditions avec AND",
+  "solution": "SELECT nom FROM eleves WHERE ville='Paris' AND age>25",
+  "ordre": false
+ },
+ {
+  "id": "sql-0023",
+  "niveau": 1,
+  "theme": "AND",
+  "titre": "Lyonnais de moins de 33 ans",
+  "enonce": "Affiche le nom des élèves de Lyon qui ont moins de 33 ans.",
+  "indice": "ville = 'Lyon' AND age < 33",
+  "solution": "SELECT nom FROM eleves WHERE ville='Lyon' AND age<33",
+  "ordre": false
+ },
+ {
+  "id": "sql-0024",
+  "niveau": 1,
+  "theme": "AND",
+  "titre": "Bonnes notes en Python",
+  "enonce": "Affiche eleve_id et note des notes en Python supérieures à 13.",
+  "indice": "matiere = 'Python' AND note > 13",
+  "solution": "SELECT eleve_id,note FROM notes WHERE matiere='Python' AND note>13",
+  "ordre": false
+ },
+ {
+  "id": "sql-0025",
+  "niveau": 1,
+  "theme": "OR",
+  "titre": "Paris ou Lille",
+  "enonce": "Une enquête concerne les élèves de Paris ou de Lille. Affiche nom et ville de ces élèves.",
+  "indice": "Combine avec OR",
+  "solution": "SELECT nom,ville FROM eleves WHERE ville='Paris' OR ville='Lille'",
+  "ordre": false
+ },
+ {
+  "id": "sql-0026",
+  "niveau": 1,
+  "theme": "OR",
+  "titre": "Très jeunes ou seniors",
+  "enonce": "Affiche le nom des élèves de moins de 20 ans ou de plus de 34 ans.",
+  "indice": "age < 20 OR age > 34",
+  "solution": "SELECT nom FROM eleves WHERE age<20 OR age>34",
+  "ordre": false
+ },
+ {
+  "id": "sql-0027",
+  "niveau": 1,
+  "theme": "OR",
+  "titre": "Cours Python ou PowerShell",
+  "enonce": "Affiche le prix des cours dont le titre est Python ou PowerShell.",
+  "indice": "Deux égalités reliées par OR",
+  "solution": "SELECT prix FROM cours WHERE titre='Python' OR titre='PowerShell'",
+  "ordre": false
+ },
+ {
+  "id": "sql-0028",
+  "niveau": 1,
+  "theme": "IN",
+  "titre": "Villes ciblées avec IN",
+  "enonce": "Une campagne vise Lyon, Nantes et Lille. Affiche le nom des élèves de ces trois villes avec IN.",
+  "indice": "WHERE ville IN ('a','b','c')",
+  "solution": "SELECT nom FROM eleves WHERE ville IN ('Lyon','Nantes','Lille')",
+  "ordre": false
+ },
+ {
+  "id": "sql-0029",
+  "niveau": 1,
+  "theme": "IN",
+  "titre": "Élèves par identifiants",
+  "enonce": "Affiche le nom des élèves dont l'id vaut 2, 4 ou 6.",
+  "indice": "IN (2,4,6)",
+  "solution": "SELECT nom FROM eleves WHERE id IN (2,4,6)",
+  "ordre": false
+ },
+ {
+  "id": "sql-0030",
+  "niveau": 1,
+  "theme": "NOT IN",
+  "titre": "Hors Paris et Lyon",
+  "enonce": "Affiche le nom des élèves qui n'habitent ni à Paris ni à Lyon.",
+  "indice": "NOT IN (...)",
+  "solution": "SELECT nom FROM eleves WHERE ville NOT IN ('Paris','Lyon')",
+  "ordre": false
+ },
+ {
+  "id": "sql-0031",
+  "niveau": 1,
+  "theme": "BETWEEN",
+  "titre": "Tranche 20-30 ans",
+  "enonce": "Pour une offre ciblée, affiche nom et âge des élèves ayant entre 20 et 30 ans inclus.",
+  "indice": "BETWEEN 20 AND 30 (bornes incluses)",
+  "solution": "SELECT nom,age FROM eleves WHERE age BETWEEN 20 AND 30",
+  "ordre": false
+ },
+ {
+  "id": "sql-0032",
+  "niveau": 1,
+  "theme": "BETWEEN",
+  "titre": "Notes moyennes",
+  "enonce": "Affiche matiere et note des notes comprises entre 12 et 15 inclus.",
+  "indice": "BETWEEN 12 AND 15",
+  "solution": "SELECT matiere,note FROM notes WHERE note BETWEEN 12 AND 15",
+  "ordre": false
+ },
+ {
+  "id": "sql-0033",
+  "niveau": 1,
+  "theme": "BETWEEN",
+  "titre": "Prix intermédiaires",
+  "enonce": "Affiche le titre des cours dont le prix est entre 20 et 50 inclus.",
+  "indice": "BETWEEN 20 AND 50",
+  "solution": "SELECT titre FROM cours WHERE prix BETWEEN 20 AND 50",
+  "ordre": false
+ },
+ {
+  "id": "sql-0034",
+  "niveau": 1,
+  "theme": "LIKE",
+  "titre": "Prénoms commençant par A",
+  "enonce": "Affiche les noms d'élèves qui commencent par la lettre A.",
+  "indice": "LIKE 'A%'",
+  "solution": "SELECT nom FROM eleves WHERE nom LIKE 'A%'",
+  "ordre": false
+ },
+ {
+  "id": "sql-0035",
+  "niveau": 1,
+  "theme": "LIKE",
+  "titre": "Villes finissant par s",
+  "enonce": "Affiche nom et ville des élèves dont la ville se termine par la lettre s.",
+  "indice": "LIKE '%s'",
+  "solution": "SELECT nom,ville FROM eleves WHERE ville LIKE '%s'",
+  "ordre": false
+ },
+ {
+  "id": "sql-0036",
+  "niveau": 1,
+  "theme": "LIKE",
+  "titre": "Cours contenant SQL",
+  "enonce": "Affiche le titre des cours dont le titre contient SQL.",
+  "indice": "LIKE '%SQL%'",
+  "solution": "SELECT titre FROM cours WHERE titre LIKE '%SQL%'",
+  "ordre": false
+ },
+ {
+  "id": "sql-0037",
+  "niveau": 1,
+  "theme": "LIKE",
+  "titre": "Noms de trois lettres",
+  "enonce": "Affiche les noms d'élèves composés d'exactement 3 lettres.",
+  "indice": "_ remplace un caractère : LIKE '___'",
+  "solution": "SELECT nom FROM eleves WHERE nom LIKE '___'",
+  "ordre": false
+ },
+ {
+  "id": "sql-0038",
+  "niveau": 1,
+  "theme": "ORDER BY",
+  "titre": "Noms par ordre alphabétique",
+  "enonce": "Pour la liste d'appel, affiche les noms des élèves triés de A à Z.",
+  "indice": "ORDER BY nom",
+  "solution": "SELECT nom FROM eleves ORDER BY nom",
+  "ordre": true
+ },
+ {
+  "id": "sql-0039",
+  "niveau": 1,
+  "theme": "ORDER BY",
+  "titre": "Cours du moins cher au plus cher",
+  "enonce": "Affiche titre et prix des cours triés par prix croissant, puis par titre.",
+  "indice": "ORDER BY prix, titre",
+  "solution": "SELECT titre,prix FROM cours ORDER BY prix,titre",
+  "ordre": true
+ },
+ {
+  "id": "sql-0040",
+  "niveau": 1,
+  "theme": "ORDER BY",
+  "titre": "Cours du plus cher au moins cher",
+  "enonce": "Affiche titre et prix des cours triés par prix décroissant, puis par titre.",
+  "indice": "ORDER BY prix DESC, titre",
+  "solution": "SELECT titre,prix FROM cours ORDER BY prix DESC,titre",
+  "ordre": true
+ },
+ {
+  "id": "sql-0041",
+  "niveau": 1,
+  "theme": "ORDER BY",
+  "titre": "Palmarès des notes",
+  "enonce": "Affiche eleve_id, matiere et note, de la meilleure à la moins bonne note (puis eleve_id, puis matiere).",
+  "indice": "ORDER BY note DESC, eleve_id, matiere",
+  "solution": "SELECT eleve_id,matiere,note FROM notes ORDER BY note DESC,eleve_id,matiere",
+  "ordre": true
+ },
+ {
+  "id": "sql-0042",
+  "niveau": 1,
+  "theme": "ORDER BY",
+  "titre": "Élèves par ville puis âge",
+  "enonce": "Affiche ville, nom et âge triés par ville, puis par âge croissant.",
+  "indice": "ORDER BY ville, age",
+  "solution": "SELECT ville,nom,age FROM eleves ORDER BY ville,age",
+  "ordre": true
+ },
+ {
+  "id": "sql-0043",
+  "niveau": 1,
+  "theme": "LIMIT",
+  "titre": "Le plus jeune élève",
+  "enonce": "Affiche le nom et l'âge de l'élève le plus jeune (une seule ligne).",
+  "indice": "ORDER BY age LIMIT 1",
+  "solution": "SELECT nom,age FROM eleves ORDER BY age LIMIT 1",
+  "ordre": true
+ },
+ {
+  "id": "sql-0044",
+  "niveau": 1,
+  "theme": "LIMIT",
+  "titre": "Les 3 plus âgés",
+  "enonce": "Affiche le nom et l'âge des 3 élèves les plus âgés, du plus âgé au plus jeune.",
+  "indice": "ORDER BY age DESC LIMIT 3",
+  "solution": "SELECT nom,age FROM eleves ORDER BY age DESC LIMIT 3",
+  "ordre": true
+ },
+ {
+  "id": "sql-0045",
+  "niveau": 1,
+  "theme": "LIMIT",
+  "titre": "Meilleure note",
+  "enonce": "Affiche la meilleure note enregistrée, avec sa matière et l'eleve_id (une seule ligne).",
+  "indice": "ORDER BY note DESC LIMIT 1",
+  "solution": "SELECT eleve_id,matiere,note FROM notes ORDER BY note DESC LIMIT 1",
+  "ordre": true
+ },
+ {
+  "id": "sql-0046",
+  "niveau": 1,
+  "theme": "LIMIT",
+  "titre": "Deux cours les moins chers",
+  "enonce": "Affiche titre et prix des deux cours les moins chers (départage par titre).",
+  "indice": "ORDER BY prix, titre LIMIT 2",
+  "solution": "SELECT titre,prix FROM cours ORDER BY prix,titre LIMIT 2",
+  "ordre": true
+ },
+ {
+  "id": "sql-0047",
+  "niveau": 1,
+  "theme": "Alias",
+  "titre": "Renommer une colonne",
+  "enonce": "Affiche le titre des cours sous le nom de colonne formation.",
+  "indice": "AS formation",
+  "solution": "SELECT titre AS formation FROM cours",
+  "ordre": false
+ },
+ {
+  "id": "sql-0048",
+  "niveau": 1,
+  "theme": "Expressions",
+  "titre": "Prix avec TVA",
+  "enonce": "Affiche le titre et le prix TTC (prix * 1.2) de chaque cours, la colonne s'appelant prix_ttc.",
+  "indice": "prix*1.2 AS prix_ttc",
+  "solution": "SELECT titre,prix*1.2 AS prix_ttc FROM cours",
+  "ordre": false
+ },
+ {
+  "id": "sql-0049",
+  "niveau": 1,
+  "theme": "Expressions",
+  "titre": "Âge dans 10 ans",
+  "enonce": "Affiche le nom de chaque élève et son âge dans 10 ans (colonne age_dans_10_ans).",
+  "indice": "age+10 AS age_dans_10_ans",
+  "solution": "SELECT nom,age+10 AS age_dans_10_ans FROM eleves",
+  "ordre": false
+ },
+ {
+  "id": "sql-0050",
+  "niveau": 1,
+  "theme": "Fonctions",
+  "titre": "Noms en majuscules",
+  "enonce": "Pour une étiquette de badge, affiche le nom de chaque élève en majuscules (colonne nom_badge).",
+  "indice": "UPPER(nom)",
+  "solution": "SELECT UPPER(nom) AS nom_badge FROM eleves",
+  "ordre": false
+ }
+]
