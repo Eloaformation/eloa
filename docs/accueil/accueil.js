@@ -31,7 +31,7 @@ trace();const ro=new ResizeObserver(trace);ro.observe($('src'));document.fonts?.
 for(const b of $('choix').children)b.setAttribute('aria-pressed',b.dataset.j==='LEFT');$('dit').textContent=DIT.LEFT;
 setTimeout(()=>joint('LEFT'),450);
 // --- Tarifs
-const F=[['Mensuel','9 $ par mois, les 28 cours',n=>9*n,'Je m’abonne',U+'p/join'],['Annuel','79 $ par an, les 28 cours',n=>79*Math.ceil(n/12),'Je m’abonne',U+'p/join'],['Pack Ultime','149 $ une seule fois, à vie. 510 leçons, 250+ exercices, 30 quiz',()=>149,'Acheter le pack',U+'d52c0ee8-507e-454f-b2e2-d5a60a9200e1']];
+const F=[['Mensuel','9 $ par mois, les 28 cours',n=>9*n,'Je m’abonne',U+'p/join'],['Annuel','79 $ par an, les 28 cours',n=>79*Math.ceil(n/12),'Je m’abonne',U+'p/join'],['Pack Ultime','149 $ une seule fois, à vie. 769 leçons, 250+ exercices, 30 quiz',()=>149,'Acheter le pack',U+'d52c0ee8-507e-454f-b2e2-d5a60a9200e1']];
 $('formules').innerHTML=F.map(f=>`<div class="f"><div><h3>${f[0]}</h3><small>${f[1]}</small></div><div class="bar"><i></i><b><span></span><em>le moins cher</em></b></div><a class="b" href="${f[4]}">${f[3]}</a></div>`).join('');
 const tarif=()=>{const n=+$('mois').value,v=F.map(f=>f[2](n)),m=Math.min(...v);$('nb').textContent=n+' mois';
  [...$('formules').children].forEach((e,i)=>{e.classList.toggle('top',v[i]===m);e.querySelector('i').style.width=v[i]/324*100+'%';e.querySelector('b span').textContent=v[i]+' $'})};
