@@ -25,6 +25,7 @@ Règle d'Olivier : si la vidéo parle d'un sujet couvert par un cours précis, m
 ## RÈGLE LIENS (obligatoire)
 - Toujours écrire le lien COMPLET et cliquable : https://cours.eloaformation.com/<id-du-cours> (jamais "cours.eloaformation" sans https://, jamais tronqué).
 - Facebook et YouTube : lien complet https:// dans le texte.
+- **OBLIGATOIRE dans CHAQUE légende (Instagram, TikTok, Facebook, YouTube)**, juste sous la ligne du lien du cours, une nouvelle ligne : « 🏋️ Exercices : https://exercices.eloaformation.com/ » (demande d'Olivier du 22/12/2026).
 - Instagram et TikTok : les liens dans la légende ne sont pas cliquables → écrire "👉 Lien en bio" ET le lien complet https:// en clair.
 
 ## PRONONCIATION (Tom)
