@@ -6,11 +6,9 @@
 <div class="qui"><img src="olivier.jpg" alt=""><div><b>Olivier Thuillier</b>DBA depuis 20 ans (Canal+, TF1)</div></div></div>
 <svg class="j" id="join" viewBox="0 0 620 470" role="img" aria-label="Trois tables reliées, clients, commandes et produits, donnent une ligne de résultat : Léa a acheté un écran à 200 euros."></svg></div></section>
 
-<section class="l" id="exos"><div class="tete"><div><h2>Choisis ton niveau</h2></div><button type="button" class="tous" id="tous" onclick="choix(niv)" hidden>Voir tous les niveaux</button></div><div class="niveaux" id="niveaux"></div>
-<div class="tete" id="sql"><div><h2>SQL Server</h2></div><div class="av" id="done"></div></div><div id="mSQL"></div></section>
-
-<section class="l" id="python"><div class="tete"><div><h2>Python</h2><p>Une fonction à écrire, testée sur plusieurs cas.</p></div><div class="av" id="doneP"></div></div><div id="mPY"></div></section>
-
+<section class="l" id="exos"><div class="lang" role="group" aria-label="Langage"><a href="#sql" id="lSQL">SQL Server</a><a href="#python" id="lPY">Python</a></div>
+<div class="tete"><div><h2>Choisis ton niveau</h2><p id="phr"></p></div><button type="button" class="tous" id="tous" onclick="choix(niv)" hidden>Voir tous les niveaux</button></div><div class="niveaux" id="niveaux"></div>
+<div class="av" id="done"></div><div id="mSQL"></div><div id="mPY" hidden></div></section>
 
 <section class="l" id="offre"><div class="tete"><h2>Tarifs</h2></div><div class="prix">
 <div><h3>Découverte</h3><strong>Gratuit</strong><ul><li>%OK%61 exercices SQL, du débutant à l'expert</li><li>%OK%3 exercices Python</li><li>%OK%Les corrections expliquées</li></ul><a class="b n" href="#exercice-1">Commencer l'exercice 1</a></div>
