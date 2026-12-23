@@ -1,24 +1,23 @@
 <main id="vaccueil">
 <section class="une"><div class="l"><div><h1>Des exercices SQL et Python, corrigés tout de suite.</h1>
 <p>Regarde l'énoncé en vidéo, écris ta requête ici, et vois aussitôt si elle est juste. Il n'y a rien à installer.</p>
-<div class="bs"><a class="b" href="#exercice-1">Commencer l'exercice 1</a><a class="b c" href="#exos">Voir tous les exercices</a></div>
+<div class="bs"><a class="b" href="#exercice-1">Commencer l'exercice 1</a><a class="b c" href="#exos">Choisir mon niveau</a></div>
 <div class="qui"><img src="olivier.jpg" alt=""><div><b>Olivier Thuillier</b>DBA depuis 20 ans (Canal+, TF1)</div></div></div>
 <svg class="j" id="join" viewBox="0 0 620 470" role="img" aria-label="Trois tables reliées, clients, commandes et produits, donnent une ligne de résultat : Léa a acheté un écran à 200 euros."></svg></div></section>
 
-<section class="l" id="exos"><div class="tete"><div><h2>SQL Server</h2><p>Des cas concrets, comme ceux qu'on te donne en entretien. Les trois premiers sont gratuits.</p></div><div class="av" id="done"></div></div><div class="mur" id="mSQL"></div>
-<div class="petit"><div><h3>Défis des vidéos</h3><p>Ceux que tu as vus sur les réseaux.</p><div class="lg" id="lDEF"></div></div><div><h3>Pour s'échauffer</h3><p>Dix exercices courts, si tu débutes.</p><div class="lg d" id="lDEB"></div></div></div></section>
+<section class="l" id="exos"><div class="tete"><div><h2>Choisis ton niveau</h2></div><button type="button" class="tous" id="tous" onclick="choix(niv)" hidden>Voir tous les niveaux</button></div><div class="niveaux" id="niveaux"></div>
+<div class="tete" id="sql"><div><h2>SQL Server</h2></div><div class="av" id="done"></div></div><div id="mSQL"></div></section>
 
-<section class="l" id="python"><div class="tete"><div><h2>Python</h2><p>Une fonction à écrire, testée sur plusieurs cas. Les trois premiers sont gratuits.</p></div><div class="av" id="doneP"></div></div><div class="mur" id="mPY"></div></section>
+<section class="l" id="python"><div class="tete"><div><h2>Python</h2><p>Une fonction à écrire, testée sur plusieurs cas.</p></div><div class="av" id="doneP"></div></div><div id="mPY"></div></section>
 
-<section class="pro"><div class="l"><div><h2>Tu prépares un entretien SQL ?</h2><p>Les vraies questions posées en entretien DBA et data, avec la solution expliquée.</p></div><a class="b" href="https://cours.eloaformation.com/eda0ae74-80f0-441c-b0d6-2c16261b0672">Voir les 50 questions</a></div></section>
 
 <section class="l" id="offre"><div class="tete"><h2>Tarifs</h2></div><div class="prix">
-<div><h3>Découverte</h3><strong>Gratuit</strong><ul><li>%OK%16 exercices SQL</li><li>%OK%3 exercices Python</li><li>%OK%Les corrections expliquées</li></ul><a class="b n" href="#exercice-1">Commencer l'exercice 1</a></div>
+<div><h3>Découverte</h3><strong>Gratuit</strong><ul><li>%OK%16 exercices SQL, dont 3 de niveau Expert</li><li>%OK%3 exercices Python</li><li>%OK%Les corrections expliquées</li></ul><a class="b n" href="#exercice-1">Commencer l'exercice 1</a></div>
 <div><h3>Membre</h3><strong>9 $ <small>par mois</small></strong><ul><li>%OK%Tous les cours vidéo</li><li>%OK%Les exercices avancés, SQL et Python</li><li>%OK%Les corrections expliquées</li></ul><a class="b" href="https://cours.eloaformation.com/p/join">Devenir membre</a></div></div></section>
 </main>
 
 <main id="vex" hidden>
-<div class="bande"><div class="l"><nav aria-label="Exercices"><a href="#exos" id="retour">%G%Tous les exercices</a><button type="button" onclick="nxt()">Exercice suivant%D%</button></nav><h1 id="t"></h1><p id="tag"></p></div></div>
+<div class="bande"><div class="l"><nav aria-label="Exercices"><a href="#exos" id="retour">%G%Tous les exercices</a><button type="button" onclick="nxt()">Exercice suivant%D%</button></nav><h1 id="t"></h1><div class="ss"><span id="bad"></span><p id="tag"></p></div></div></div>
 <div class="l etabli">
 <div class="g"><p id="ctx"></p>
 <div class="dem" id="dem"><h2>Ce qu'on te demande</h2><p id="d"></p></div>

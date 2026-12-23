@@ -5,7 +5,7 @@ let corps=fs.readFileSync('corps.html','utf8').replaceAll('%OK%',a('M9.2 16.6 4.
 const app=fs.readFileSync('app.js','utf8'),py=fs.readFileSync('py.js','utf8');
 const sql=L.slice(119,128).join('\n').match(/db\.run\(`([\s\S]*?)`\)/)[1];
 const data=[...L.slice(77,111)].join('\n');deb(99,'const X4=');deb(144,'const DESC=');
-const reste=[deb(113,'const DEFI').replace("return x?+x[1]+21:location.hash=='#python'?22:-1","if(x)return +x[1]+21;x=location.hash.match(/^#echauffement-(\\d+)$/);return x&&x[1]>0&&x[1]<11?+x[1]+5:-1"),"const OS=[0,1,2,16,17,18,19,20,21,3,4,5,6,7,8,9,10,11,12,13,14,15],OP=[22,23,24,25,26],isPy=k=>k>=22;",
+const reste=[deb(113,'const DEFI').replace("return x?+x[1]+21:location.hash=='#python'?22:-1","if(x)return +x[1]+21;x=location.hash.match(/^#echauffement-(\\d+)$/);return x&&x[1]>0&&x[1]<11?+x[1]+5:-1"),"const OS=[6,7,8,9,10,11,12,13,14,15,0,1,2,17,19,3,4,5,16,18,20,21],OP=[22,23,24,25,26],isPy=k=>k>=22;",
 deb(115,'let db').replace(',st=0',''),deb(116,'try{'),'let pay=0,P4=0,TBL={};',deb(118,'const save'),deb(134,'const norm'),deb(136,'// syntaxe'),deb(137,'const TSQL'),deb(144,'const DESC'),deb(146,'const DDL')].join('\n');
 const mot=[deb(156,'// Python'),deb(157,'let W'),deb(158,'const WSRC'),...L.slice(158,188)].join('\n');
 let tete=fs.readFileSync('tete.html','utf8').replace('<!--GA-->',L.slice(2,5).join('\n'));
