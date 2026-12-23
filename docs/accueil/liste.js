@@ -15,7 +15,7 @@ const C=[['Masterclass SQL Server 2022','SQL Server',482,30,49,'7b4e4f66-24c2-4b
 ['MongoDB : guide complet','MongoDB',25,0,50,'1c1da21d-74b4-4ffd-ae73-996aeecabe50','Créez et gérez vos bases NoSQL.'],
 ['PowerShell pour grands débutants','PowerShell',28,0,50,'adff7114-b09c-4186-bbc6-0c4c1c63d835','Automatisez vos tâches sous Windows, Linux et macOS.'],
 ['MySQL pour grands débutants','MySQL',47,3,20,'aaf6c8ed-06ff-4f11-b0e9-8145e83277ea','Vos premières requêtes MySQL en 3 heures.'],
-['Préparer son entretien SQL Server','SQL Server',23,0,50,'eda0ae74-80f0-441c-b0d6-2c16261b0672','22 exercices corrigés tout de suite, du classique à l’expert.'],
+['50 exercices pour réussir votre entretien SQL Server','SQL Server',51,0,50,'eda0ae74-80f0-441c-b0d6-2c16261b0672','50 exercices corrigés tout de suite, du classique à l’expert.'],
 ['Le métier de développeur SQL','SQL Server',192,11,20,'a15f9e23-344c-451e-926a-7219dd888054','11 heures de pratique, puis 40 questions d’entretien.'],
 ['PostgreSQL, SQL Server et MySQL','3 bases',221,20,50,'450094e8-8972-4947-a9e0-d7fc986fe842','Trois bases dans un seul cours, avec 150 exercices.'],
 ['Python et SQL pour grands débutants','Python',205,0,20,'d8c220f9-0eb7-4a42-8424-18cfc338f92d','Deux langages pour le prix d’un.'],
