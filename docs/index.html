@@ -288,8 +288,10 @@ const hud=()=>{},show2=list;
 // ————— un exercice —————
 const BR={};let vu=-1;
 function cadre(k){const e=E(k);if(vu>=0&&!pay&&EX[vu])BR[vu]=q.value;$('vaccueil').hidden=true;$('vex').hidden=false;$('vex').style.setProperty('--k',NIV[LV(k)][1]);$('t').textContent=NOM(k);$('bad').innerHTML=BAD(k);document.title=e.t+' – ELOA Exercices';$('retour').href=isPy(k)?"#python":"#sql";$('ctx').textContent=e.c||'';$('film').innerHTML=e.v?FILM(e):''}
+// chaque exercice repart de ses propres tables, même si un autre a utilisé les mêmes noms
+function tables(e){for(const [n] of db.exec("SELECT name FROM sqlite_master WHERE type='table'")[0]?.values||[])db.run('DROP TABLE "'+n+'"');db.run(e.sql||BASE);for(const n of e.tbls)TBL[n]=tab(db.exec('SELECT * FROM '+n))}
 function show(){const e=EX[i],P=e.py;cadre(i);pay=0;vu=i;$('payb').hidden=true;['exo','dem','donnees','attd'].forEach(x=>$(x).hidden=false);
-if(e.sql&&db){for(const n of e.tbls)db.run('DROP TABLE IF EXISTS '+n);db.run(e.sql);for(const n of e.tbls)TBL[n]=tab(db.exec('SELECT * FROM '+n))}
+if(!P&&db)tables(e);
 exq.textContent=P?'print('+e.data.split(' ')[0]+')':'SELECT * FROM '+e.tbls[0];aide1.textContent=P?'Pour regarder les données, ajoute par exemple':'Pour regarder une table, tape par exemple';
 titT.textContent=P?'Les données':e.tbls.length>1?'Les tables':'La table';edT.textContent=P?'Ton code Python':'Ta requête SQL';$('hl').parentNode.style.setProperty('--h',P?'270px':'190px');
 attd.open=false;att_.innerHTML='';creer.hidden=!!P||!(e.v||e.sql);creer.open=false;if((e.v||e.sql)&&!P)ddl.textContent=DDL(e.tbls);
@@ -387,5 +389,5 @@ const F='#ff8a5c';$('join').innerHTML=`<g font-family="Jost,sans-serif" font-siz
 // ————— départ —————
 try{const m=self.MB||localStorage.getItem('eloa_code');if(m){code.value=m;unlock(1)}}catch(e){}
 route();
-initSqlJs(SQLCFG).then(S=>{db=new S.Database();for(const [f,a,z] of [['YEAR',0,4],['MONTH',5,7],['DAY',8,10]])db.create_function(f,d=>d===null?null:+String(d).slice(a,z));db.create_function('LEFT',(t,n)=>t===null?null:String(t).slice(0,n));db.create_function('RIGHT',(t,n)=>t===null?null:n>0?String(t).slice(-n):'');db.create_function('UPPER',t=>t===null?null:String(t).toUpperCase());db.create_function('LOWER',t=>t===null?null:String(t).toLowerCase());db.run(BASE);['clients','commandes','produits','eleves','notes','cours','factures','jours','boutiques'].forEach(n=>TBL[n]=tab(db.exec('SELECT * FROM '+n)));if(!$('vex').hidden&&!pay)show()});
+initSqlJs(SQLCFG).then(S=>{db=new S.Database();for(const [f,a,z] of [['YEAR',0,4],['MONTH',5,7],['DAY',8,10]])db.create_function(f,d=>d===null?null:+String(d).slice(a,z));db.create_function('LEFT',(t,n)=>t===null?null:String(t).slice(0,n));db.create_function('RIGHT',(t,n)=>t===null?null:n>0?String(t).slice(-n):'');db.create_function('UPPER',t=>t===null?null:String(t).toUpperCase());db.create_function('LOWER',t=>t===null?null:String(t).toLowerCase());db.run(BASE);if(!$('vex').hidden&&!pay)show()});
 </script></body></html>
