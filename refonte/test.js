@@ -5,7 +5,7 @@ await p.goto('http://localhost/');await p.waitForTimeout(1500);
 const T=()=>p.evaluate(()=>document.getElementById('t').textContent+' | '+msg.textContent.slice(0,60));
 console.log(await p.evaluate(()=>{const o=[];for(let k=0;k<16;k++){go(k);q.value=EX[k].s;run();o.push(msg.textContent[0])}return o.join('')+done.length}));
 await p.evaluate(()=>{go(2);lock(16)});console.log('verrou',await p.textContent('#t'),await p.textContent('#payH'));await p.evaluate(()=>lock(17));console.log(await p.textContent('#t'),await p.isVisible('#film video'));await p.screenshot({path:'/tmp/w1.png',fullPage:true});
-await p.fill('#code','ELOA-MAUVAIS');await p.click('button:has-text("Ouvrir les exercices")');await p.waitForTimeout(1200);console.log(await p.textContent('#cmsg'));
+await p.click('text=un code');await p.fill('#code','ELOA-MAUVAIS');await p.click('button:has-text("Ouvrir les exercices")');await p.waitForTimeout(1200);console.log(await p.textContent('#cmsg'));
 await p.fill('#code',code);await p.click('button:has-text("Ouvrir les exercices")');await p.waitForTimeout(1500);console.log('ouvert',await T());
 for(const k of [16,17,18,19,20,21]){console.log(k,await p.evaluate(k=>{go(k);q.value='SELECT * FROM '+EX[k].tbls[0];run();const a=msg.textContent.slice(0,2);q.value=EX[k].s;run();return document.getElementById('t').textContent+a+msg.textContent.slice(0,10)+(vid.innerHTML?'V':'')+document.querySelectorAll('.tbl').length},k))}
 await p.evaluate(()=>{go(19);creer.open=true});console.log((await p.textContent('#ddl')).slice(0,260));
