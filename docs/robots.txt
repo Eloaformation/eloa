@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /entretien/
+Sitemap: https://exercices.eloaformation.com/sitemap.xml
