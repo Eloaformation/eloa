@@ -28,7 +28,7 @@ const hud=()=>{},show2=list;
 
 // ————— un exercice —————
 const BR={};let vu=-1;
-function cadre(k){const e=E(k);if(vu>=0&&!pay&&EX[vu])BR[vu]=q.value;$('vaccueil').hidden=true;$('vex').hidden=false;$('vex').style.setProperty('--k',NIV[LV(k)][1]);$('t').textContent=NOM(k);$('bad').innerHTML=BAD(k);document.title=e.t+' – ELOA Exercices';$('retour').href=isPy(k)?"#python":"#sql";if(COURS&&!isPy(k)){$('retour').href='entretien/';$('retour').lastChild.textContent='Mon cours'}$('ctx').textContent=e.c||'';$('film').innerHTML=e.v?FILM(e):''}
+function cadre(k){const e=E(k);if(vu>=0&&!pay&&EX[vu])BR[vu]=q.value;$('vaccueil').hidden=true;$('vex').hidden=false;$('vex').style.setProperty('--k',NIV[LV(k)][1]);$('t').textContent=NOM(k);$('bad').innerHTML=BAD(k);document.title=e.t+' – ELOA Exercices';$('retour').href=isPy(k)?"#python":"#sql";if(COURS&&!isPy(k)){$('retour').href=COURS+'/';$('retour').lastChild.textContent='Mon cours'}$('ctx').textContent=e.c||'';$('film').innerHTML=e.v?FILM(e):''}
 // chaque exercice repart de ses propres tables, même si un autre a utilisé les mêmes noms
 function tables(e){for(const [n] of db.exec("SELECT name FROM sqlite_master WHERE type='table'")[0]?.values||[])db.run('DROP TABLE "'+n+'"');db.run(e.sql||BASE);for(const n of e.tbls)TBL[n]=tab(db.exec('SELECT * FROM '+n))}
 function show(){const e=EX[i],P=e.py;cadre(i);pay=0;vu=i;$('payb').hidden=true;['exo','dem','donnees','attd'].forEach(x=>$(x).hidden=false);

@@ -4,7 +4,7 @@ ns={}
 exec(src[:src.index("CSS='''")],ns);E,X=ns['E'],ns['X']
 N28=ns['N28'];n1=[z[5] for z in N28 if z[0]==1];n2=[z[5] for z in N28 if z[0]==2]
 L=['exercice-1','exercice-2','exercice-3','exercice-5','exercice-7','exercice-10','exercice-11','exercice-12','exercice-13','exercice-14']+[f'exercice-{n}' for n in n1]+['defi-1','defi-2','defi-3','exercice-4','exercice-6','exercice-8','exercice-9','exercice-15','exercice-16','exercice-17','exercice-18','exercice-19']+[f'exercice-{n}' for n in n2]
-VID={0,1,2,3,4,25,26,27,29,30,31}
+VID={i for i,n in enumerate(L) if __import__('os').path.exists(f'/home/claude/eloa10/docs/video/{n}.mp4')}
 K=[0,1,2,17,19,200,201,202,203,204]+[n+190 for n in n1]+[3,4,5,16,18,20,21,205,206,207,208,209]+[n+190 for n in n2]
 G={0,1,5,6,9,25,26,27,32,34}
 A=[dict(g=int(i in G),i=K[i],n=i+1 if i<25 else i-24,t=x[0],q=x[1],c=x[2],tb=x[4],l=L[i],v=int(i in VID),k=1 if i<25 else 2) for i,x in enumerate(E+X)]
@@ -38,3 +38,12 @@ const g=$('hm').getContext('2d'),dr=t=>{g.setTransform(1,0,0,1,0,0);g.clearRect(
 GA='\n'.join(open('/home/claude/eloa10/refonte/base.html').read().split('\n')[2:5]);GA=''.join(x for x in GA.split('\n') if 'gtag' in x)
 import os;os.makedirs('/home/claude/eloa10/docs/entretien',exist_ok=True)
 open('/home/claude/eloa10/docs/entretien/index.html','w').write(H.replace('@GA@',GA).replace('@HM@',open('/home/claude/cours/homme.js').read()).replace('@A@',json.dumps(A,ensure_ascii=False)))
+
+# deuxième cours : les 50 nouveaux (exercice-48 à exercice-97)
+P2=[p for p in json.load(open('/home/claude/eloa10/refonte/membres-public.json')) if 238<=p['k']<=287];P2.sort(key=lambda p:(p['niv'],p['k']));assert len(P2)==50
+A2=[dict(g=0,i=p['k'],n=i%25+1,t=p['t'].replace("'",'’'),q=p['q'].replace("'",'’'),c='',tb=p['tu'],l=f"exercice-{p['k']-190}",v=int('v' in p),k=p['niv']) for i,p in enumerate(P2)]
+H2=H.replace("setItem('eloa_cours','entretien')","setItem('eloa_cours','entretien-2')").replace('<h1>Ton entretien SQL Server</h1><p class="so">','<h1>Ton entretien SQL Server, la suite</h1><p class="so">50 nouveaux exercices. ').replace('p/products/eda0ae74-80f0-441c-b0d6-2c16261b0672','p/products/50-nouveaux-exercices-pour-reussir-votre-entretien-sql-server')
+assert H2.count('entretien-2')==1 and 'la suite' in H2
+os.makedirs('/home/claude/eloa10/docs/entretien-2',exist_ok=True)
+open('/home/claude/eloa10/docs/entretien-2/index.html','w').write(H2.replace('@GA@',GA).replace('@HM@',open('/home/claude/cours/homme.js').read()).replace('@A@',json.dumps(A2,ensure_ascii=False)))
+json.dump([[p['t'],p['c'],f"exercice-{p['k']-190}",p['niv']] for p in P2],open('/home/claude/eloa10/docs/entretien-2/liste.json','w'),ensure_ascii=False)
