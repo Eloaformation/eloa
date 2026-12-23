@@ -1,0 +1,37 @@
+<main id="vaccueil">
+<section class="une"><div class="l"><div><h1>Des exercices SQL et Python, corrigés tout de suite.</h1>
+<p>Regarde l'énoncé en vidéo, écris ta requête ici, et vois aussitôt si elle est juste. Il n'y a rien à installer.</p>
+<div class="bs"><a class="b" href="#exercice-1">Commencer l'exercice 1</a><a class="b c" href="#exos">Voir tous les exercices</a></div>
+<div class="qui"><img src="olivier.jpg" alt=""><div><b>Olivier Thuillier</b>DBA depuis 20 ans (Canal+, TF1)</div></div></div>
+<svg class="j" id="join" viewBox="0 0 620 470" role="img" aria-label="Trois tables reliées, clients, commandes et produits, donnent une ligne de résultat : Léa a acheté un écran à 200 euros."></svg></div></section>
+
+<section class="l" id="exos"><div class="tete"><div><h2>SQL Server</h2><p>Des cas concrets, comme ceux qu'on te donne en entretien. Les trois premiers sont gratuits.</p></div><div class="av" id="done"></div></div><div class="mur" id="mSQL"></div>
+<div class="petit"><div><h3>Défis des vidéos</h3><p>Ceux que tu as vus sur les réseaux.</p><div class="lg" id="lDEF"></div></div><div><h3>Pour s'échauffer</h3><p>Dix exercices courts, si tu débutes.</p><div class="lg d" id="lDEB"></div></div></div></section>
+
+<section class="l" id="python"><div class="tete"><div><h2>Python</h2><p>Une fonction à écrire, testée sur plusieurs cas. Les trois premiers sont gratuits.</p></div><div class="av" id="doneP"></div></div><div class="mur" id="mPY"></div></section>
+
+<section class="pro"><div class="l"><div><h2>Tu prépares un entretien SQL ?</h2><p>Les vraies questions posées en entretien DBA et data, avec la solution expliquée.</p></div><a class="b" href="https://cours.eloaformation.com/eda0ae74-80f0-441c-b0d6-2c16261b0672">Voir les 50 questions</a></div></section>
+
+<section class="l" id="offre"><div class="tete"><h2>Tarifs</h2></div><div class="prix">
+<div><h3>Découverte</h3><strong>Gratuit</strong><ul><li>%OK%16 exercices SQL</li><li>%OK%3 exercices Python</li><li>%OK%Les corrections expliquées</li></ul><a class="b n" href="#exercice-1">Commencer l'exercice 1</a></div>
+<div><h3>Membre</h3><strong>9 $ <small>par mois</small></strong><ul><li>%OK%Tous les cours vidéo</li><li>%OK%Les exercices avancés, SQL et Python</li><li>%OK%Les corrections expliquées</li></ul><a class="b" href="https://cours.eloaformation.com/p/join">Devenir membre</a></div></div></section>
+</main>
+
+<main id="vex" hidden>
+<div class="bande"><div class="l"><nav aria-label="Exercices"><a href="#exos" id="retour">%G%Tous les exercices</a><button type="button" onclick="nxt()">Exercice suivant%D%</button></nav><h1 id="t"></h1><p id="tag"></p></div></div>
+<div class="l etabli">
+<div class="g"><p id="ctx"></p>
+<div class="dem" id="dem"><h2>Ce qu'on te demande</h2><p id="d"></p></div>
+<div id="film"></div>
+<div id="donnees"><h2 id="titT">Les tables</h2><div class="tbls" id="schemaTables">Chargement…</div></div>
+<details id="attd" ontoggle="if(this.open)att()"><summary>Voir le résultat attendu</summary><div id="att_"></div></details>
+<details id="creer"><summary>Créer ces tables chez toi, dans SQL Server</summary><pre id="ddl"></pre></details></div>
+<div class="dr" id="dr">
+<div id="exo"><div class="ed"><label for="q"><b id="edT">Ta requête</b><span>Ctrl + Entrée pour exécuter</span></label><div class="zone"><pre id="hl" aria-hidden="true"></pre><textarea id="q" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></div>
+<div class="act"><button class="b" type="button" onclick="run()">%P%Exécuter</button><button type="button" onclick="hint()">Indice</button><button type="button" onclick="corr()">Voir la correction</button><button type="button" id="suiv" onclick="nxt()">Suivant</button></div></div>
+<p class="astuce"><span id="aide1"></span> <code id="exq"></code></p>
+<div class="sortie" aria-live="polite"><div id="msg"></div><div id="res"></div><div id="vid"></div></div></div>
+<div class="offre" id="payb" hidden><h2 id="payH"></h2><p>Pour écrire ta réponse, la faire corriger et lire la solution expliquée, deviens membre.</p><strong>9 $ <small>par mois</small></strong><p>Tous les cours vidéo et les exercices avancés sont compris.</p><br><a class="b" href="https://cours.eloaformation.com/p/join">Devenir membre</a>
+<form onsubmit="event.preventDefault();unlock()"><label for="code">Tu es déjà membre ? Entre ton code.</label><div><input id="code" placeholder="Ton code membre" autocomplete="off"><button class="b c" type="submit">Ouvrir les exercices</button></div><div id="cmsg" role="status"></div><p>Pas encore de code ? Écris à <a href="mailto:contact@eloaformation.com">contact@eloaformation.com</a>.</p></form></div>
+</div></div></main>
+<footer class="bas"><div class="l"><span>ELOA Formation</span><a href="https://cours.eloaformation.com/">cours.eloaformation.com</a><a href="mailto:contact@eloaformation.com">contact@eloaformation.com</a></div></footer>

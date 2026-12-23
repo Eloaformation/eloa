@@ -1,0 +1,24 @@
+const {chromium}=require('playwright'),fs=require('fs');(async()=>{const b=await chromium.launch(),x=await b.newContext({viewport:{width:1280,height:1000}}),p=await x.newPage();p.on('pageerror',e=>console.log('ERR',e.message));p.on('console',m=>m.type()=='error'&&!/ERR_FAILED/.test(m.text())&&console.log('C',m.text().slice(0,150)));
+const D='/home/claude/redesign/site/',C=JSON.parse(fs.readFileSync('/home/claude/e10/contenu.json')),code=fs.readFileSync('/root/.eloa_code','utf8').trim();
+await x.route('**/*',r=>{const u=new URL(r.request().url());if(/sql-wasm\.(js|wasm)/.test(u.href))return r.fulfill({path:'/tmp/sq/package/dist/'+u.href.match(/sql-wasm\.\w+/)[0],contentType:u.href.endsWith('wasm')?'application/wasm':'text/javascript'});if(/npm\/pyodide/.test(u.href)){const f='/tmp/pyo/package/'+u.pathname.split('/').pop();return r.fulfill({path:f,headers:{'access-control-allow-origin':'*','content-type':f.endsWith('.wasm')?'application/wasm':f.endsWith('.js')?'text/javascript':f.endsWith('.json')?'application/json':'application/octet-stream'}})}if(u.host==='localhost'){const f=D+(u.pathname==='/'?'index.html':u.pathname.slice(1));if(!fs.existsSync(f)){console.log('404',u.pathname);return r.fulfill({status:404})}return r.fulfill({path:f})}return r.abort()});
+await p.goto('http://localhost/');await p.waitForTimeout(1500);
+const T=()=>p.evaluate(()=>document.getElementById('t').textContent+' | '+msg.textContent.slice(0,60));
+console.log(await p.evaluate(()=>{const o=[];for(let k=0;k<16;k++){go(k);q.value=EX[k].s;run();o.push(msg.textContent[0])}return o.join('')+done.length}));
+await p.evaluate(()=>{go(2);lock(16)});console.log('verrou',await p.textContent('#t'),await p.textContent('#payH'));await p.evaluate(()=>lock(17));console.log(await p.textContent('#t'),await p.isVisible('#film video'));await p.screenshot({path:'/tmp/w1.png',fullPage:true});
+await p.fill('#code','ELOA-MAUVAIS');await p.click('button:has-text("Ouvrir les exercices")');await p.waitForTimeout(1200);console.log(await p.textContent('#cmsg'));
+await p.fill('#code',code);await p.click('button:has-text("Ouvrir les exercices")');await p.waitForTimeout(1500);console.log('ouvert',await T());
+for(const k of [16,17,18,19,20,21]){console.log(k,await p.evaluate(k=>{go(k);q.value='SELECT * FROM '+EX[k].tbls[0];run();const a=msg.textContent.slice(0,2);q.value=EX[k].s;run();return document.getElementById('t').textContent+a+msg.textContent.slice(0,10)+(vid.innerHTML?'V':'')+document.querySelectorAll('.tbl').length},k))}
+await p.evaluate(()=>{go(19);creer.open=true});console.log((await p.textContent('#ddl')).slice(0,260));
+await p.evaluate(()=>{go(17);q.value="SELECT nom,salaire FROM employes WHERE salaire=(SELECT MAX(salaire) FROM employes WHERE salaire<(SELECT MAX(salaire) FROM employes))";run()});console.log('variante',await T());
+await p.evaluate(()=>{go(17);corr()});await p.screenshot({path:'/tmp/w2.png',fullPage:true});
+const py=async(k,c)=>{await p.evaluate(([k,c])=>{go(k);q.value=c;run()},[k,c]);await p.waitForFunction(()=>!/tourne…|prépare/.test(msg.textContent),null,{timeout:90000});return (await p.textContent('#msg')).slice(0,330).replace(/\n/g,'⏎')};
+for(const n of [1,2,3,4,5])console.log('py',n,(await py(21+n,C.PY[n].s)).slice(0,60),await p.isVisible('#vid .vid'));
+await p.screenshot({path:'/tmp/w3.png',fullPage:true});
+console.log(await py(22,'print(ventes)'));console.log(await py(22,'def total_par_client(ventes)\n  pass'));console.log(await py(22,'def total_par_client(v):\n    t={}\n    for x in v:\n        t[x["client"]]+=1\n    return t'));
+console.log(await py(23,'def moyenne_glissante(v,t):\n    return [sum(v[i-t+1:i+1])/t for i in range(len(v))]'));console.log(await py(24,'def sans_doublons(m):\n    m.clear()\n    return ["lea@mail.fr","karim@mail.fr","ines@mail.fr"]'));
+console.log(await py(24,'def sans_doublons(m):\n    while True: pass'));console.log(await py(24,C.PY[3].s));
+await p.evaluate(()=>go(22));await p.screenshot({path:'/tmp/w4.png',fullPage:true});
+await p.click('#q');await p.keyboard.press('Control+End');await p.keyboard.type('for v in ventes:');await p.keyboard.press('Enter');await p.keyboard.type('x');console.log(JSON.stringify(await p.inputValue('#q')));
+for(const h of ['exercice-7','python','python-4','defi-2']){await p.goto('http://localhost/?'+h+'#'+h);await p.waitForTimeout(1500);console.log(h,await T())}
+await x.clearCookies();await p.evaluate(()=>localStorage.clear());await p.goto('http://localhost/?z#exercice-7');await p.waitForTimeout(1200);console.log('sans code',await p.textContent('#payH'));
+await p.setViewportSize({width:375,height:800});for(const k of [22,0])console.log('375',await p.evaluate(k=>{go(k);corr();return document.documentElement.scrollWidth},k));await p.evaluate(()=>lock(26));console.log(await p.evaluate(()=>document.documentElement.scrollWidth));await b.close()})()

@@ -4,76 +4,135 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-BNPSP28VW4"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-BNPSP28VW4');</script>
 <meta name="description" content="Exercices SQL et Python gratuits, corrigés en direct dans le navigateur : jointures, GROUP BY, fonctions de fenêtre, dictionnaires, listes. Par Olivier Thuillier, DBA 20 ans (Canal+, TF1).">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>
+<link rel="preload" href="polices/jost.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#1B2550;background:#F6F1EA}
-a{color:inherit}.nav{background:#14172d;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:16px 5vw;flex-wrap:wrap;gap:10px}
-.nav b{font-size:22px}.nav b i{color:#E4572E;font-style:normal}.nav nav a{margin-left:20px;opacity:.85;text-decoration:none}
-.btn{background:#E4572E;color:#fff;padding:12px 22px;border-radius:10px;font-weight:700;display:inline-block;text-decoration:none;border:0;cursor:pointer;font-size:15px}
-.btn.g{background:transparent;border:2px solid #fff}.btn.n{background:#1B2550}
-.hero{background:linear-gradient(160deg,#14172d,#1B2550);color:#fff;padding:56px 5vw}
-.k{font-family:monospace;color:#E4572E;letter-spacing:.1em;font-size:13px}
-.hero h1{font-size:clamp(34px,5vw,52px);margin:10px 0;line-height:1.1}.hero h1 em{color:#E4572E;font-style:normal}
-.hero p{color:#cfd3e6;font-size:18px;max-width:640px}
-.sec{padding:40px 5vw;max-width:1100px;margin:auto}.sec h2{font-size:30px;margin:0 0 16px}
-.chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}.chips span{background:#fff;border:2px solid #ddd;padding:8px 18px;border-radius:22px;font-weight:700}.chips .on{background:#1B2550;color:#fff;border-color:#1B2550}.chips .soon{opacity:.5}
-.app{display:grid;grid-template-columns:260px 1fr;gap:20px}
-.list{background:#fff;border-radius:14px;padding:10px;box-shadow:0 6px 18px #1b255012;max-height:620px;overflow:auto}
-.list div{padding:10px 12px;border-radius:10px;cursor:pointer;font-size:14px;display:flex;justify-content:space-between;gap:8px}
-.list div:hover{background:#f3f1ec}.list .cur{background:#1B2550;color:#fff}.film{position:relative;margin:14px 0;border-radius:14px;overflow:hidden;background:#14172d}.film video{width:100%;display:block;aspect-ratio:16/9}.film.v{max-width:300px}.film.v video{aspect-ratio:9/16}.film button{position:absolute;inset:0;width:100%;border:0;background:linear-gradient(#14172d10,#14172dcc);color:#fff;font:700 17px system-ui,sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:14px;padding:0 10px 22px}.film button i{position:absolute;bottom:62px;left:50%;translate:-50% 0;width:84px;height:84px;border-radius:50%;background:#E4572E;font:31px/84px system-ui;padding-left:7px;box-shadow:0 10px 34px #0006}.film button:hover i{scale:1.07}
-pre{background:#14172d;color:#9ef;border-radius:10px;padding:16px;overflow:auto;font:14px/1.5 monospace;font-weight:400;margin:10px 0}.expl{color:#1B2550;font-weight:400;font-size:15px;line-height:1.55}.expl h4{margin:14px 0 4px;font-size:16px}.expl ol{margin:0;padding-left:22px}.expl li{margin-bottom:7px}.tbl p{margin:0 0 4px;font-size:13px}.tbl ul{margin:8px 0 0;padding-left:16px;font-size:12px;color:#555}
-.list h4{margin:12px 12px 4px;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:#E4572E}.pay{display:none}.pay input{font:16px monospace;padding:11px;border:2px solid #1B2550;border-radius:10px;width:220px;max-width:100%}.vid{margin-top:16px;background:#1B2550;color:#fff;padding:18px;border-radius:12px}.vid b{display:block;font-size:18px;margin-bottom:6px}.vid a.t{color:#fff}.list .lock{opacity:.5;cursor:default}
-.card{background:#fff;border-radius:16px;padding:22px;box-shadow:0 6px 18px #1b255012;min-width:0}
-.hud{display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap}.hud span{background:#1B2550;color:#fff;padding:6px 14px;border-radius:20px;font-weight:700;font-size:14px}
-.tag{color:#E4572E;font-size:12px;font-weight:800;letter-spacing:.05em}
-.schema{background:#F6F1EA;padding:12px;border-radius:8px;margin:10px 0;overflow:auto}
-.schema summary{font:13px monospace;cursor:pointer;font-weight:700;color:#1B2550}
-.schema .tbls{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px}
-.schema .tbl h4{margin:0 0 6px;font-size:13px;font-family:monospace;color:#E4572E}
-.schema table{margin-top:0;font-size:12px}
-textarea{width:100%;height:110px;font:15px monospace;border:2px solid #1B2550;border-radius:10px;padding:10px;background:#14172d;color:#9ef}
-#msg{margin-top:12px;font-weight:700;font-size:16px}
-table{border-collapse:collapse;margin-top:12px;font-size:14px;display:block;overflow:auto}td,th{border:1px solid #ddd;padding:5px 10px}th{background:#1B2550;color:#fff}
-.cta{display:none;margin-top:16px;background:#1B2550;color:#fff;padding:16px;border-radius:12px}
-.band{background:#1B2550;color:#fff}.band .sec{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.box{background:#ffffff12;border-radius:14px;padding:22px}
-.price{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:800px}
-.p{background:#fff;border-radius:16px;padding:24px;border:2px solid #ddd}.p.hl{background:#1B2550;color:#fff;border-color:#E4572E}.p .n{font-size:38px;font-weight:800}
-footer{text-align:center;padding:30px;color:#666;font-size:14px}
-@media(max-width:800px){.app,.band .sec,.price{grid-template-columns:1fr}.nav nav{display:none}}
+@font-face{font-family:Jost;src:url(polices/jost.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:JBM;src:url(polices/mono.woff2) format("woff2");font-weight:100 800;font-display:swap}
+:root{color-scheme:light;--nuit:#1b2550;--encre:#1b2550;--gris:#555d7c;--trait:#dfe2ec;--fond:#f3f5fb;--orange:#d9481f;--editeur:#141a38;--ok:#1b7a45;--k:#1b2550;--mono:JBM,ui-monospace,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:#fff;color:var(--encre);font:400 17px/1.5 Jost,"Century Gothic",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.12;font-weight:700;text-wrap:balance}
+button,input,textarea{font:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #ff9a6b;outline-offset:2px}
+.l{width:min(1240px,100% - 40px);margin-inline:auto}
+.b{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:8px 22px;border:0;border-radius:6px;background:var(--orange);color:#fff;font-weight:600;text-decoration:none}
+.b:hover{background:#bf3c16}.b.c{background:transparent;box-shadow:inset 0 0 0 2px currentColor}.b.c:hover{background:#ffffff1f}
+svg.i{width:18px;height:18px;flex:none;fill:currentColor}
+
+.haut{background:var(--nuit);color:#fff}
+.haut .l{display:flex;align-items:center;gap:8px 30px;min-height:72px;flex-wrap:wrap}
+.haut a{text-decoration:none}.logo{font-size:23px;font-weight:700;margin-right:auto}.logo span{font-weight:400}
+.haut nav{display:flex;gap:26px}.haut nav a{padding:10px 0;font-weight:500}.haut nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.haut .b{min-height:44px;padding:6px 18px}
+
+.une{background:var(--nuit);color:#fff;overflow:hidden}
+.une .l{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px;align-items:center;padding-block:34px 64px}
+.une h1{font-size:clamp(36px,4.5vw,60px);line-height:1.04}.une p{font-size:20px;margin-top:20px;max-width:31em;color:#dbe0f5}
+.une .bs{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}.une svg.j{width:100%;height:auto;display:block}
+.une .qui{display:flex;gap:14px;align-items:center;margin-top:34px;font-size:16px;line-height:1.35;color:#dbe0f5}.une .qui img{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:50% 12%}.une .qui b{color:#fff;display:block}
+
+.tete{display:flex;justify-content:space-between;align-items:end;gap:10px 40px;flex-wrap:wrap;padding-block:64px 26px}
+.tete h2{font-size:clamp(32px,3.4vw,44px)}.tete p{color:var(--gris);margin-top:8px;max-width:38em}.av{font-weight:600;white-space:nowrap}
+.mur{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.t{position:relative;display:flex;flex-direction:column;height:372px;padding:24px 28px 0;overflow:hidden;background:color-mix(in srgb,var(--k) 90%,#000);color:#fff;text-decoration:none}
+.t:hover{background:color-mix(in srgb,var(--k) 78%,#000)}.t:focus-visible{outline-offset:-5px;outline-color:#fff}
+.t .e{display:flex;justify-content:space-between;gap:12px;font-size:16px;font-weight:500;margin-bottom:14px}.t .e span{display:flex;align-items:center;gap:7px}
+.t h3{font-size:27px}.t p{font-size:17px;margin-top:9px;line-height:1.38}
+.t .m{margin:auto -60px -14px 0;padding-top:18px;transition:translate .2s}.t:hover .m{translate:0 -8px}
+.mt{background:#fff;color:var(--encre);border-radius:5px 0 0 0;font-size:16px;line-height:36px;white-space:nowrap}
+.mt div{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);padding-left:16px;border-top:1px solid var(--trait)}.mt div:first-child{border:0;font-weight:700;color:var(--k)}.mt span{overflow:hidden;text-overflow:clip}
+.mt.py{font:500 14.5px/27px var(--mono);padding:12px 16px 20px;white-space:pre}
+.t.v{background:var(--fond);color:var(--encre);padding-bottom:28px}
+.petit{display:grid;grid-template-columns:1fr 2fr;gap:20px 56px;padding-block:52px 0}
+.petit h3{font-size:24px;margin-bottom:10px}.petit p{color:var(--gris);margin-bottom:6px}
+.lg{display:grid}.lg.d{grid-template-columns:1fr 1fr;column-gap:40px}
+.lg a{display:flex;gap:14px;align-items:center;min-height:50px;border-bottom:1px solid var(--trait);text-decoration:none;font-weight:500}.lg a:hover{color:var(--orange)}.lg b{width:1.5em;font-weight:700}.lg .i{margin-left:auto;color:var(--ok)}
+
+.pro{background:var(--orange);color:#fff;margin-top:76px}.pro .l{display:flex;gap:24px 60px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-block:44px}
+.pro h2{font-size:32px}.pro p{margin-top:8px;font-size:19px;max-width:34em}.pro .b{background:#fff;color:var(--nuit)}.pro .b:hover{background:#ffe9e0}
+.prix{display:grid;grid-template-columns:1fr 1fr;padding-block:0 80px}
+.prix>div{padding:34px 36px 38px;background:var(--fond)}.prix>div+div{background:var(--nuit);color:#fff}
+.prix h3{font-size:22px}.prix strong{display:block;font-size:54px;line-height:1.15;margin:6px 0 12px}.prix strong small{font-size:22px;font-weight:500}
+.prix ul{margin:0 0 26px;padding:0;list-style:none}.prix li{display:flex;gap:10px;align-items:start;padding:5px 0}.prix li .i{margin-top:4px}.prix .n{background:var(--nuit)}
+.bas{background:var(--nuit);color:#dbe0f5;font-size:16px}.bas .l{display:flex;flex-wrap:wrap;gap:8px 32px;padding-block:30px}.bas a{padding:4px 0}.bas span{margin-right:auto}
+
+/* un exercice */
+#vex{--c:color-mix(in srgb,var(--k) 90%,#000)}
+.bande{background:var(--c);color:#fff}.bande .l{padding-block:18px 28px}
+.bande nav{display:flex;justify-content:space-between;gap:16px;margin-bottom:14px;font-weight:500}.bande nav a,.bande nav button{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#fff;background:none;border:0;padding:0;text-decoration:none}.bande nav :is(a,button):hover{text-decoration:underline;text-underline-offset:5px}
+.bande h1{font-size:clamp(30px,3.8vw,46px)}.bande p{margin-top:8px;font-size:18px}
+.etabli{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:44px;align-items:start;padding-block:36px 72px}
+.g>*+*{margin-top:26px}.g h2,.sortie h2{font-size:21px;margin-bottom:8px}#ctx,#payC{font-size:19px}
+.dem{border-top:4px solid var(--c);border-bottom:1px solid var(--trait);padding:16px 0 18px}.dem p{font-size:18px;font-weight:500}
+.film{position:relative;overflow:hidden;background:var(--nuit);border-radius:6px}.film video{width:100%;display:block;aspect-ratio:16/9}.film.vt{max-width:290px}.film.vt video{aspect-ratio:9/16}
+.film button{position:absolute;inset:0;width:100%;border:0;background:linear-gradient(#1b255000 45%,#1b2550e6);color:#fff;display:flex;align-items:end;padding:16px 18px;gap:14px;font-weight:600;font-size:18px;text-align:left}
+.film button i{width:60px;height:60px;border-radius:50%;background:var(--orange);display:grid;place-items:center;flex:none;transition:scale .15s}.film button:hover i{scale:1.08}.film button i .i{width:26px;height:26px;margin-left:4px}.film button span{align-self:end;line-height:60px}
+.tbls{display:flex;flex-wrap:wrap;gap:24px 32px}.tbl h3{font:700 17px var(--mono);color:var(--c)}.tbl p{font-size:16px;color:var(--gris);margin:3px 0 8px}
+.tw{overflow-x:auto}table{border-collapse:collapse;font-size:16px;line-height:1.3}th{text-align:left;font-weight:600;border-bottom:2px solid var(--c)}td{border-bottom:1px solid var(--trait)}th,td{padding:7px 18px 7px 0;white-space:nowrap}td:last-child,th:last-child{padding-right:6px}.nul{color:#7a819c;font-style:italic}
+.tbl dl{margin:10px 0 0;font-size:15px;color:var(--gris)}.tbl dl div{display:flex;gap:7px}.tbl dt{font-weight:600;color:var(--encre)}.tbl dd{margin:0}
+details{border-top:1px solid var(--trait)}details+details{margin-top:0!important}details:last-of-type{border-bottom:1px solid var(--trait)}summary{cursor:pointer;padding:12px 0;font-weight:600}details>div,details>pre{margin:0 0 16px}
+pre{overflow-x:auto;background:var(--editeur);color:#eef1ff;border-radius:6px;padding:16px 18px;font:500 14.5px/1.6 var(--mono);margin:12px 0}
+code{font-family:var(--mono);font-size:.9em;overflow-wrap:anywhere}
+.g pre.donnees{background:var(--fond);color:var(--encre)}
+.dr{position:sticky;top:16px}.dr.long{position:static}
+.ed{background:var(--editeur);color:#fff;border-radius:8px;overflow:hidden}
+.ed label{display:flex;justify-content:space-between;gap:12px;padding:13px 20px;font-weight:600;border-bottom:1px solid #ffffff24}.ed label span{font-weight:400;color:#b9c1e2;font-size:15.5px}
+.zone{position:relative}.zone pre,.zone textarea{margin:0;padding:18px 20px;font:500 16px/1.65 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;border:0;border-radius:0;tab-size:4;letter-spacing:0}
+.zone pre{min-height:var(--h,190px);background:none;overflow:hidden}.zone textarea{position:absolute;inset:0;width:100%;height:100%;resize:none;background:transparent;color:transparent;caret-color:#fff;overflow:hidden}.zone textarea:focus-visible{outline:0}.ed:focus-within{box-shadow:0 0 0 3px #ff9a6b}.zone textarea::selection{background:#5a6fd080}
+.kw{color:#8cc8ff}.st{color:#ffb491}.nb{color:#ffd77a}.cm{color:#98a1c6;font-style:italic}
+.act{display:flex;flex-wrap:wrap;gap:6px 8px;padding:12px;border-top:1px solid #ffffff24}.act button:not(.b){min-height:48px;padding:6px 14px;background:none;border:0;border-radius:6px;color:#fff;font-weight:500}.act button:not(.b):hover{background:#ffffff1c}.act #suiv{margin-left:auto}
+.astuce{font-size:16px;color:var(--gris);margin-top:12px}
+.sortie{margin-top:20px}.sortie:empty{display:none}#msg{font-size:18px}#msg:empty,#res:empty,#vid:empty{display:none}
+#msg .tt{display:flex;gap:10px;align-items:center;font-size:23px;font-weight:700;line-height:1.2}#msg .tt .i{width:26px;height:26px}#msg.ok .tt{color:var(--ok)}#msg.ko .tt{color:#b9320c}#msg p{margin-top:6px}
+#res{margin-top:14px}.expl ol{margin:0;padding-left:22px;font-size:17px}.expl li{margin-bottom:8px}.expl h2{margin-top:20px}
+.vid{margin-top:22px;background:var(--c);color:#fff;padding:22px 24px;border-radius:8px}.vid h2{font-size:23px;margin:0 0 6px}.vid .b{margin-top:16px;background:#fff;color:var(--nuit)}.vid .b:hover{background:#eef1ff}.vid .b+p{margin-top:14px;font-size:16px}
+.offre{background:var(--nuit);color:#fff;border-radius:8px;padding:30px 32px}.offre h2{font-size:28px;margin-bottom:10px}.offre strong{display:block;font-size:44px;margin:12px 0 14px;line-height:1.1}.offre strong small{font-size:20px;font-weight:500}
+.offre form{margin-top:28px;border-top:1px solid #ffffff30;padding-top:20px}.offre form div{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 10px}.offre input{flex:1 1 190px;min-height:48px;border:0;border-radius:6px;padding:8px 14px;font:500 16px var(--mono);background:#fff;color:var(--encre)}.offre label{font-weight:600}.offre form p{font-size:16px;color:#dbe0f5}#cmsg{font-weight:600;color:#ffc2ab}
+[hidden]{display:none!important}
+@media(max-width:960px){.une .l,.etabli,.petit{grid-template-columns:minmax(0,1fr)}.une .l{gap:36px;padding-block:22px 44px}.mur{grid-template-columns:repeat(2,minmax(0,1fr))}.dr{position:static}.etabli{gap:32px}}
+@media(max-width:620px){.haut .l{gap:4px 12px}.l{width:calc(100% - 32px)}.haut .l{min-height:60px;padding-block:8px}.haut nav{order:3;width:100%;gap:22px;overflow-x:auto}.haut nav a{padding:4px 0 8px;white-space:nowrap}.mur{grid-template-columns:1fr;margin-inline:-16px}.t{height:auto;min-height:330px;padding-inline:20px}.t .m{padding-top:24px}.lg.d,.prix{grid-template-columns:1fr}.tete{padding-top:48px}.prix>div{padding:26px 22px}.ed label span{display:none}.act #suiv{margin-left:0}.offre{padding:24px 20px}.une p{font-size:18px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style></head><body>
-<div class="nav"><b>ELOA<i>.</i> Exercices</b><nav><a href="#exos">Exercices</a><a href="#offre">Tarifs</a><a href="https://cours.eloaformation.com/353465bd-7eff-4f7d-ad0d-9a6ea0e5d4aa">Cours</a></nav><a class="btn" href="#exos">Commencer gratuitement</a></div>
-<div class="hero"><div class="k">// SQL · PYTHON · POWERSHELL</div><h1>Apprends en <em>tapant</em><br>du vrai code.</h1>
-<p>16 exercices SQL et 3 exercices Python gratuits, corrigés en direct dans ton navigateur. Conçus par Olivier Thuillier, DBA depuis 20 ans (Canal+, TF1).</p>
-<a class="btn" href="#exos">Faire mon 1er exercice →</a> <a class="btn g" href="https://cours.eloaformation.com/353465bd-7eff-4f7d-ad0d-9a6ea0e5d4aa">Voir les cours</a></div>
-<div class="sec" id="exos"><h2 id="h2t">Exercices SQL</h2>
-<div class="chips"><span class="on" id="cSQL" role="button" tabindex="0" style="cursor:pointer" onclick="go(0)">🗄️ SQL</span><span id="cPY" role="button" tabindex="0" style="cursor:pointer" onclick="go(22);pyOn()">🐍 Python</span><span class="soon">⚡ PowerShell – bientôt</span></div>
-<div class="app"><div class="list" id="list"></div>
-<div class="card"><div class="hud"><span id="xp">⭐ 0 XP</span><span id="st">🔥 0</span><span id="done">✅ 0/16</span></div>
-<div class="pay" id="payb"><div class="tag" id="payT"></div><h3 style="margin:6px 0" id="payH"></h3>
-<p style="font-style:italic;color:#555;margin:0 0 6px" id="payC"></p><div id="payF"></div>
-<p style="font-weight:700;margin:14px 0">Pour écrire ta réponse, la faire corriger et lire la solution expliquée, deviens membre.</p>
-<a class="btn" href="https://cours.eloaformation.com/p/join">Débloquer : 9 $ par mois</a>
-<p style="margin:14px 0 18px;font-size:14px;color:#555">L'abonnement comprend tous les cours vidéo et les exercices avancés.</p>
-<input id="code" placeholder="Ton code membre" autocomplete="off"> <button class="btn n" onclick="unlock()">Ouvrir les exercices</button><div id="cmsg" style="margin-top:10px;font-weight:700"></div>
-<p style="font-size:14px;color:#555">Déjà membre ? Écris à <a href="mailto:contact@eloaformation.com">contact@eloaformation.com</a> pour recevoir ton code.</p></div>
-<div id="exo"><div class="tag" id="tag"></div><h3 id="t" style="margin:6px 0"></h3><p id="ctx" style="font-style:italic;color:#555;margin:0 0 6px"></p><p id="d" style="font-weight:700;margin:0 0 10px"></p>
+<header class="haut"><div class="l"><a class="logo" href="#accueil">ELOA. <span>Exercices</span></a><nav aria-label="Menu"><a href="#exos">SQL Server</a><a href="#python">Python</a><a href="#offre">Tarifs</a><a href="https://cours.eloaformation.com/">Les cours</a></nav><a class="b" href="https://cours.eloaformation.com/p/join">Devenir membre</a></div></header>
+<main id="vaccueil">
+<section class="une"><div class="l"><div><h1>Des exercices SQL et Python, corrigés tout de suite.</h1>
+<p>Regarde l'énoncé en vidéo, écris ta requête ici, et vois aussitôt si elle est juste. Il n'y a rien à installer.</p>
+<div class="bs"><a class="b" href="#exercice-1">Commencer l'exercice 1</a><a class="b c" href="#exos">Voir tous les exercices</a></div>
+<div class="qui"><img src="olivier.jpg" alt=""><div><b>Olivier Thuillier</b>DBA depuis 20 ans (Canal+, TF1)</div></div></div>
+<svg class="j" id="join" viewBox="0 0 620 470" role="img" aria-label="Trois tables reliées, clients, commandes et produits, donnent une ligne de résultat : Léa a acheté un écran à 200 euros."></svg></div></section>
+
+<section class="l" id="exos"><div class="tete"><div><h2>SQL Server</h2><p>Des cas concrets, comme ceux qu'on te donne en entretien. Les trois premiers sont gratuits.</p></div><div class="av" id="done"></div></div><div class="mur" id="mSQL"></div>
+<div class="petit"><div><h3>Défis des vidéos</h3><p>Ceux que tu as vus sur les réseaux.</p><div class="lg" id="lDEF"></div></div><div><h3>Pour s'échauffer</h3><p>Dix exercices courts, si tu débutes.</p><div class="lg d" id="lDEB"></div></div></div></section>
+
+<section class="l" id="python"><div class="tete"><div><h2>Python</h2><p>Une fonction à écrire, testée sur plusieurs cas. Les trois premiers sont gratuits.</p></div><div class="av" id="doneP"></div></div><div class="mur" id="mPY"></div></section>
+
+<section class="pro"><div class="l"><div><h2>Tu prépares un entretien SQL ?</h2><p>Les vraies questions posées en entretien DBA et data, avec la solution expliquée.</p></div><a class="b" href="https://cours.eloaformation.com/eda0ae74-80f0-441c-b0d6-2c16261b0672">Voir les 50 questions</a></div></section>
+
+<section class="l" id="offre"><div class="tete"><h2>Tarifs</h2></div><div class="prix">
+<div><h3>Découverte</h3><strong>Gratuit</strong><ul><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 16.6 4.9 12.3l-1.8 1.8 6.1 6.1L21.4 8 19.6 6.2z"/></svg>16 exercices SQL</li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 16.6 4.9 12.3l-1.8 1.8 6.1 6.1L21.4 8 19.6 6.2z"/></svg>3 exercices Python</li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 16.6 4.9 12.3l-1.8 1.8 6.1 6.1L21.4 8 19.6 6.2z"/></svg>Les corrections expliquées</li></ul><a class="b n" href="#exercice-1">Commencer l'exercice 1</a></div>
+<div><h3>Membre</h3><strong>9 $ <small>par mois</small></strong><ul><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 16.6 4.9 12.3l-1.8 1.8 6.1 6.1L21.4 8 19.6 6.2z"/></svg>Tous les cours vidéo</li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 16.6 4.9 12.3l-1.8 1.8 6.1 6.1L21.4 8 19.6 6.2z"/></svg>Les exercices avancés, SQL et Python</li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 16.6 4.9 12.3l-1.8 1.8 6.1 6.1L21.4 8 19.6 6.2z"/></svg>Les corrections expliquées</li></ul><a class="b" href="https://cours.eloaformation.com/p/join">Devenir membre</a></div></div></section>
+</main>
+
+<main id="vex" hidden>
+<div class="bande"><div class="l"><nav aria-label="Exercices"><a href="#exos" id="retour"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.500 4 17 5.500 10.500 12 17 18.500 15.500 20l-8-8z"/></svg>Tous les exercices</a><button type="button" onclick="nxt()">Exercice suivant<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 4 7 5.500 13.500 12 7 18.500 8.500 20l8-8z"/></svg></button></nav><h1 id="t"></h1><p id="tag"></p></div></div>
+<div class="l etabli">
+<div class="g"><p id="ctx"></p>
+<div class="dem" id="dem"><h2>Ce qu'on te demande</h2><p id="d"></p></div>
 <div id="film"></div>
-<details class="schema" open><summary id="titT">📋 Les tables et leurs données</summary><div class="tbls" id="schemaTables">Chargement…</div></details>
-<details class="schema" id="attd" ontoggle="if(this.open)att()"><summary>🎯 Voir le résultat attendu</summary><div id="att_"></div></details>
-<details class="schema" id="creer"><summary>🛠️ Créer ces tables chez toi, dans SQL Server</summary><pre id="ddl"></pre></details>
-<p style="font-size:14px;color:#555;margin:12px 0 6px"><span id="aide1">Écris ta requête ici. Pour regarder une table, tape par exemple</span> <code id="exq"></code>.</p><textarea id="q" spellcheck="false" aria-label="Ta requête SQL"></textarea><br>
-<button class="btn" onclick="run()">▶ Exécuter</button> <button class="btn n" onclick="hint()">💡 Indice</button> <button class="btn n" onclick="corr()">🔓 Voir la correction</button> <button class="btn n" onclick="nxt()">Suivant →</button>
-<div id="msg"></div><div id="res"></div>
-<div id="vid"></div>
-<div class="cta" id="cta">🎓 Bravo, tu as fini les 16 exercices gratuits ! La suite (index, procédures, performance…) est dans la <a href="https://cours.eloaformation.com/7b4e4f66-24c2-4b7c-93da-18dff662b4c4" style="color:#E4572E;font-weight:700">Masterclass SQL Server 2022 (30 h)</a>.</div></div>
-</div></div></div>
-<div class="band"><div class="sec"><div class="box"><h2 style="margin:0 0 8px">🎯 Prépa entretiens SQL</h2>Les vraies questions posées en entretien DBA et data, avec la solution expliquée. <a href="https://cours.eloaformation.com/eda0ae74-80f0-441c-b0d6-2c16261b0672" style="color:#E4572E;font-weight:700">Les 50 questions →</a></div>
-<div class="box"><h2 style="margin:0 0 8px">🔒 Niveau 3 et plus</h2>Index, jointures avancées, sous-requêtes, procédures stockées, performance : réservés aux membres.</div></div></div>
-<div class="sec" id="offre"><h2>Tarifs</h2><div class="price">
-<div class="p"><div>Découverte</div><div class="n">0 €</div>16 exercices SQL et 3 exercices Python, corrigés</div>
-<div class="p hl"><div>Membre</div><div class="n">9 $/mois</div>Tous les cours vidéo + exercices avancés<br><br><a class="btn" href="https://cours.eloaformation.com/p/join">Devenir membre</a></div></div></div>
-<footer>© ELOA Formation · <a href="https://cours.eloaformation.com">cours.eloaformation.com</a> · contact@eloaformation.com</footer>
+<div id="donnees"><h2 id="titT">Les tables</h2><div class="tbls" id="schemaTables">Chargement…</div></div>
+<details id="attd" ontoggle="if(this.open)att()"><summary>Voir le résultat attendu</summary><div id="att_"></div></details>
+<details id="creer"><summary>Créer ces tables chez toi, dans SQL Server</summary><pre id="ddl"></pre></details></div>
+<div class="dr" id="dr">
+<div id="exo"><div class="ed"><label for="q"><b id="edT">Ta requête</b><span>Ctrl + Entrée pour exécuter</span></label><div class="zone"><pre id="hl" aria-hidden="true"></pre><textarea id="q" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></div>
+<div class="act"><button class="b" type="button" onclick="run()"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>Exécuter</button><button type="button" onclick="hint()">Indice</button><button type="button" onclick="corr()">Voir la correction</button><button type="button" id="suiv" onclick="nxt()">Suivant</button></div></div>
+<p class="astuce"><span id="aide1"></span> <code id="exq"></code></p>
+<div class="sortie" aria-live="polite"><div id="msg"></div><div id="res"></div><div id="vid"></div></div></div>
+<div class="offre" id="payb" hidden><h2 id="payH"></h2><p>Pour écrire ta réponse, la faire corriger et lire la solution expliquée, deviens membre.</p><strong>9 $ <small>par mois</small></strong><p>Tous les cours vidéo et les exercices avancés sont compris.</p><br><a class="b" href="https://cours.eloaformation.com/p/join">Devenir membre</a>
+<form onsubmit="event.preventDefault();unlock()"><label for="code">Tu es déjà membre ? Entre ton code.</label><div><input id="code" placeholder="Ton code membre" autocomplete="off"><button class="b c" type="submit">Ouvrir les exercices</button></div><div id="cmsg" role="status"></div><p>Pas encore de code ? Écris à <a href="mailto:contact@eloaformation.com">contact@eloaformation.com</a>.</p></form></div>
+</div></div></main>
+<footer class="bas"><div class="l"><span>ELOA Formation</span><a href="https://cours.eloaformation.com/">cours.eloaformation.com</a><a href="mailto:contact@eloaformation.com">contact@eloaformation.com</a></div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>
 <script>
 const DEB="https://cours.eloaformation.com/ff50cec1-35d9-4b39-b22b-98b8b310eecf",DEBN="SQL Server pour les (grands) débutants";
 const MC="https://cours.eloaformation.com/7b4e4f66-24c2-4b7c-93da-18dff662b4c4",MCN="Masterclass SQL Server 2022";
@@ -109,15 +168,18 @@ const TE={16:{"n":4,"t":"La plus longue série","c":"Un élève se connecte pres
 EX[22]={"t":"Le total par client","c":"Une boutique te donne la liste de ses ventes. Elle veut savoir combien chaque client a dépensé.","d":"Écris la fonction total_par_client(ventes). Elle renvoie une liste de couples (client, total), du plus gros total au plus petit. À égalité, range par ordre alphabétique.","data":"ventes = [\n    {\"client\": \"Léa\", \"montant\": 200},\n    {\"client\": \"Karim\", \"montant\": 20},\n    {\"client\": \"Léa\", \"montant\": 40},\n    {\"client\": \"Inès\", \"montant\": 50},\n    {\"client\": \"Karim\", \"montant\": 30},\n]","dx":"Chaque vente est un dictionnaire : le nom du client, et le montant en euros.","fn":"total_par_client","sig":"ventes","h":"totaux[client] = totaux.get(client, 0) + montant évite l'erreur de la première fois. Pour trier : key=lambda c: (-c[1], c[0])","s":"def total_par_client(ventes):\n    totaux = {}\n    for v in ventes:\n        client = v[\"client\"]\n        totaux[client] = totaux.get(client, 0) + v[\"montant\"]\n    return sorted(totaux.items(), key=lambda c: (-c[1], c[0]))","x":["<b>Le dictionnaire totaux</b> garde un total par client.","<b>totaux.get(client, 0)</b> renvoie 0 si le client n'est pas encore là. Avec totaux[client], tu aurais une erreur KeyError à la première vente.","<b>totaux.items()</b> donne les couples (client, total).","<b>Le tri se fait sur deux critères :</b> −total pour avoir le plus gros d'abord, puis le nom pour départager Inès et Karim.","<b>Avec une liste vide,</b> la boucle ne tourne pas, et la fonction renvoie une liste vide. Rien à prévoir."],"tests":[["(ventes,)","[(\"Léa\",240),(\"Inès\",50),(\"Karim\",50)]"],["([],)","[]"],["([{\"client\":\"Zoé\",\"montant\":5},{\"client\":\"Ali\",\"montant\":5},{\"client\":\"Zoé\",\"montant\":-5}],)","[(\"Ali\",5),(\"Zoé\",0)]"]],"lv":"PYTHON 1 · DICTIONNAIRE + TRI","vl":"https://cours.eloaformation.com/p/courses/498c47ab-6a5d-472c-ad5b-be6d53f80310/1153896-decouvrons-ensemble-la-puissance-des-boucles/3488766-la-boucle-for","le":"La boucle FOR","py":1,"lk":"https://cours.eloaformation.com/498c47ab-6a5d-472c-ad5b-be6d53f80310","lkn":"Python simplifié","lkd":"","vg":"https://cours.eloaformation.com/p/courses/498c47ab-6a5d-472c-ad5b-be6d53f80310/1153896-decouvrons-ensemble-la-puissance-des-boucles/3488769-controler-les-boucles-avec-continue-et-break","vgt":"Contrôler les boucles avec CONTINUE et BREAK","v":"python-1"};
 EX[23]={"t":"La moyenne qui glisse","c":"Les ventes changent beaucoup d'un jour à l'autre. Le gérant veut voir la tendance.","d":"Écris la fonction moyenne_glissante(ventes, taille). Pour chaque jour, elle calcule la moyenne du jour et des jours d'avant, sur taille jours au maximum. Elle renvoie une liste de moyennes.","data":"ventes = [10, 40, 10, 70, 10, 40]\ntaille = 3","dx":"Un nombre par jour. Le premier jour est au début de la liste.","fn":"moyenne_glissante","sig":"ventes, taille","h":"La fenêtre commence à max(0, i - taille + 1) et finit à i + 1. Divise par len(fenetre), pas par taille.","s":"def moyenne_glissante(ventes, taille):\n    resultat = []\n    for i in range(len(ventes)):\n        debut = max(0, i - taille + 1)\n        fenetre = ventes[debut:i + 1]\n        resultat.append(sum(fenetre) / len(fenetre))\n    return resultat","x":["<b>i, c'est le jour en cours.</b> Il va de 0 jusqu'au dernier jour.","<b>max(0, …)</b> empêche le début de la fenêtre de devenir négatif. En Python, un indice négatif repart de la fin de la liste.","<b>ventes[debut:i + 1]</b> : la fin d'un slice n'est pas comprise, d'où le + 1.","<b>On divise par len(fenetre)</b>, parce que les premiers jours, la fenêtre n'est pas encore pleine.","<b>Pour une très longue liste</b> et une grande fenêtre, on garde une somme : on ajoute le jour qui entre, et on enlève celui qui sort."],"tests":[["(ventes, 3)","[10,25,20,40,30,40]"],["(ventes, 2)","[10,25,25,40,40,25]"],["([4,8],5)","[4,6]"],["([7,9,1],1)","[7,9,1]"],["([],3)","[]"]],"lv":"PYTHON 2 · FENÊTRE GLISSANTE","vl":"https://cours.eloaformation.com/p/courses/498c47ab-6a5d-472c-ad5b-be6d53f80310/1153893-les-listes/3488776-les-slices","le":"Les slices","py":1,"lk":"https://cours.eloaformation.com/498c47ab-6a5d-472c-ad5b-be6d53f80310","lkn":"Python simplifié","lkd":"","vg":"https://cours.eloaformation.com/p/courses/498c47ab-6a5d-472c-ad5b-be6d53f80310/1153896-decouvrons-ensemble-la-puissance-des-boucles/3488769-controler-les-boucles-avec-continue-et-break","vgt":"Contrôler les boucles avec CONTINUE et BREAK","v":"python-2"};
 EX[24]={"t":"Le fichier plein de doublons","c":"Tu prépares l'envoi d'une lettre d'information. Personne ne doit la recevoir deux fois.","d":"Écris la fonction sans_doublons(mails). Elle renvoie une nouvelle liste : adresses en minuscules, sans espaces autour, sans doublon, dans l'ordre de la première apparition.","data":"mails = [\n    \"Lea@mail.fr\",\n    \"karim@mail.fr\",\n    \"  lea@mail.fr \",\n    \"ines@mail.fr\",\n    \"KARIM@mail.fr\",\n]","dx":"Des adresses tapées à la main par les clients.","fn":"sans_doublons","sig":"mails","h":"Nettoie avec strip() et lower(). Garde un ensemble deja_vus pour vérifier vite, et une liste pour garder l'ordre.","s":"def sans_doublons(mails):\n    deja_vus = set()\n    propres = []\n    for mail in mails:\n        mail = mail.strip().lower()\n        if mail not in deja_vus:\n            deja_vus.add(mail)\n            propres.append(mail)\n    return propres","x":["<b>strip() enlève les espaces</b> au début et à la fin, et lower() met tout en minuscules.","<b>On nettoie avant de comparer.</b> Sinon « Lea@mail.fr » et « lea@mail.fr » sont deux adresses différentes.","<b>L'ensemble deja_vus</b> sert à vérifier. Chercher dans un ensemble reste rapide, même avec un million d'adresses.","<b>La liste propres</b> garde l'ordre d'arrivée. Un ensemble tout seul ne le garde pas.","<b>La version courte :</b> list(dict.fromkeys(m.strip().lower() for m in mails)). Un dictionnaire garde l'ordre d'ajout."],"tests":[["(mails,)","[\"lea@mail.fr\",\"karim@mail.fr\",\"ines@mail.fr\"]"],["([],)","[]"],["([\"z@a.fr\",\"B@a.fr\",\"b@a.fr \",\" Z@A.FR\"],)","[\"z@a.fr\",\"b@a.fr\"]"]],"lv":"PYTHON 3 · ENSEMBLE + LISTE","vl":"https://cours.eloaformation.com/p/courses/498c47ab-6a5d-472c-ad5b-be6d53f80310/1153893-les-listes/3488771-decouvrons-d-autres-methodes-sur-les-listes","le":"D'autres méthodes sur les listes","py":1,"lk":"https://cours.eloaformation.com/498c47ab-6a5d-472c-ad5b-be6d53f80310","lkn":"Python simplifié","lkd":"","vg":"https://cours.eloaformation.com/p/courses/498c47ab-6a5d-472c-ad5b-be6d53f80310/1153883-python-les-conversions-et-les-types-d-objets-et-les-chaines-de-caracteres/3488800-demo-voyons-ensemble-upper-lower-ainsi-que-capitalize-et-title","vgt":"UPPER, LOWER, CAPITALIZE et TITLE","v":"python-3"};
-const LOCK=["Sous-requêtes","LEFT JOIN avancé","HAVING","Index et performance","Procédures stockées"];
-const DEFI=()=>{let x=location.hash.match(/^#exercice-([1-9])$/);if(x)return x[1]<4?x[1]-1:+x[1]+12;x=location.hash.match(/^#defi-([123])$/);if(x)return +x[1]+2;x=location.hash.match(/^#python-([1-5])$/);return x?+x[1]+21:location.hash=='#python'?22:-1};
-const OS=[0,1,2,16,17,18,19,20,21,3,4,5,6,7,8,9,10,11,12,13,14,15],OP=[22,23,24,25,26],isPy=k=>k>=22,ORD=()=>isPy(i)?OP:OS;
-let db,i=Math.max(0,DEFI()),xp=0,st=0,done=[];
+const DEFI=()=>{let x=location.hash.match(/^#exercice-([1-9])$/);if(x)return x[1]<4?x[1]-1:+x[1]+12;x=location.hash.match(/^#defi-([123])$/);if(x)return +x[1]+2;x=location.hash.match(/^#python-([1-5])$/);if(x)return +x[1]+21;x=location.hash.match(/^#echauffement-(\d+)$/);return x&&x[1]>0&&x[1]<11?+x[1]+5:-1};
+const OS=[0,1,2,16,17,18,19,20,21,3,4,5,6,7,8,9,10,11,12,13,14,15],OP=[22,23,24,25,26],isPy=k=>k>=22;
+let db,i=Math.max(0,DEFI()),xp=0,done=[];
 try{const s=JSON.parse(localStorage.getItem('eloa_exos3')||'{}');xp=s.xp||0;done=s.done||[]}catch(e){}
-let pay=0,P4=0;const LIB=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15];
+let pay=0,P4=0,TBL={};
 const save=()=>{try{localStorage.setItem('eloa_exos3',JSON.stringify({xp,done}))}catch(e){}};
-let TBL={};
-initSqlJs({locateFile:f=>"https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/"+f}).then(S=>{db=new S.Database();db.run(`CREATE TABLE eleves(id,nom,ville,age);INSERT INTO eleves VALUES(1,'Alice','Paris',22),(2,'Karim','Lyon',31),(3,'Léa','Paris',27),(4,'Tom','Nantes',19),(5,'Inès','Lyon',35),(6,'Hugo','Lille',24);
+const norm=(r,o)=>{if(!r.length)return"[]";let v=r[0].values.map(x=>JSON.stringify(x.map(y=>typeof y=="number"?Math.round(y*100)/100:y)));if(!o)v.sort();return v.join("|")};
+// syntaxe SQL Server acceptée : TOP n, préfixe dbo., crochets
+const TSQL=x=>{let y=x.replace(/\bdbo\./gi,'').replace(/\[(\w+)\]/g,'"$1"').replace(/\bISNULL\s*\(/gi,'IFNULL(').replace(/\bLEN\s*\(/gi,'LENGTH(').replace(/([\s(,=])N'/g,"$1'");const m=y.match(/^\s*select\s+(distinct\s+)?top\s*\(?\s*(\d+)\s*\)?\s/i);if(m)y=y.replace(/top\s*\(?\s*\d+\s*\)?\s/i,'').replace(/;?\s*$/,'')+' LIMIT '+m[2];return y};
+const DESC={"clients": ["Une ligne par client.", {"id": "numéro du client", "nom": "son prénom", "ville": "sa ville"}], "produits": ["Une ligne par produit.", {"id": "numéro du produit", "nom": "son nom", "prix": "prix en euros"}], "commandes": ["Une ligne par commande. Elle relie un client à un produit.", {"id": "numéro de la commande", "client_id": "numéro du client", "produit_id": "numéro du produit", "quantite": "quantité achetée"}], "factures": ["Une ligne par facture enregistrée.", {"numero": "numéro de la facture"}], "jours": ["Une ligne par jour.", {"jour": "numéro du jour", "ventes": "ventes du jour"}], "boutiques": ["Une ligne par boutique et par mois.", {"boutique": "nom de la boutique", "mois": "numéro du mois", "ventes": "ventes du mois"}], "eleves": ["Une ligne par élève.", {"id": "numéro de l'élève", "nom": "son prénom", "ville": "sa ville", "age": "son âge"}], "notes": ["Une ligne par note.", {"eleve_id": "numéro de l'élève", "matiere": "la matière", "note": "la note sur 20"}], "cours": ["Une ligne par cours.", {"id": "numéro du cours", "titre": "son titre", "prix": "son prix"}]};
+const DDL=T=>T.map(n=>{const x=db?db.exec('SELECT * FROM '+n)[0]:null;if(!x)return'';const ty=x.columns.map((c,k)=>c+((v=>typeof v=='number'?' INT':/^\d{4}-\d\d-\d\d$/.test(v)?' DATE':' NVARCHAR(50)')((x.values.find(r=>r[k]!==null)||[])[k])));return `CREATE TABLE ${n} (${ty.join(', ')});\nINSERT INTO ${n} VALUES\n`+x.values.map(v=>'  ('+v.map(y=>y===null?'NULL':typeof y=='number'?y:/^\d{4}-\d\d-\d\d$/.test(y)?"'"+y+"'":"N'"+y+"'").join(', ')+')').join(',\n')+';'}).join('\n\n');
+const BASE=`CREATE TABLE eleves(id,nom,ville,age);INSERT INTO eleves VALUES(1,'Alice','Paris',22),(2,'Karim','Lyon',31),(3,'Léa','Paris',27),(4,'Tom','Nantes',19),(5,'Inès','Lyon',35),(6,'Hugo','Lille',24);
 CREATE TABLE notes(eleve_id,matiere,note);INSERT INTO notes VALUES(1,'SQL',15),(1,'Python',12),(2,'SQL',9),(2,'Python',14),(3,'SQL',18),(4,'SQL',11),(5,'Python',16),(5,'SQL',13),(6,'SQL',14);
 CREATE TABLE cours(id,titre,prix);INSERT INTO cours VALUES(1,'SQL débutants',19),(2,'Masterclass SQL Server',49),(3,'Python',29),(4,'PowerShell',29);
 CREATE TABLE clients(id,nom,ville);INSERT INTO clients VALUES(1,'Léa','Paris'),(2,'Karim','Lyon'),(3,'Inès','Paris'),(4,'Hugo','Nice'),(5,'Nora','Lyon');
@@ -125,34 +187,72 @@ CREATE TABLE produits(id,nom,prix);INSERT INTO produits VALUES(1,'Clavier',50),(
 CREATE TABLE commandes(id,client_id,produit_id,quantite);INSERT INTO commandes VALUES(1,1,3,1),(2,1,2,2),(3,2,2,1),(4,3,1,1),(5,3,3,2);
 CREATE TABLE factures(numero);INSERT INTO factures VALUES(1),(2),(3),(6),(7),(10);
 CREATE TABLE jours(jour,ventes);INSERT INTO jours VALUES(1,10),(2,40),(3,10),(4,70),(5,10),(6,40);
-CREATE TABLE boutiques(boutique,mois,ventes);INSERT INTO boutiques VALUES('Paris',1,100),('Paris',2,150),('Paris',3,120),('Lyon',1,80),('Lyon',2,60),('Lyon',3,90);`);['clients','commandes','produits','eleves','notes','cours','factures','jours','boutiques'].forEach(n=>TBL[n]=tab(db.exec('SELECT * FROM '+n)));if(TE[i]){const k=i;i=0;show();lock(k)}else show();try{const m=localStorage.getItem('eloa_code');if(m){code.value=m;unlock(1)}}catch(e){}});
-function hud(){document.getElementById('xp').textContent="⭐ "+xp+" XP";document.getElementById('st').textContent="🔥 "+st;const o=ORD().filter(k=>EX[k]);document.getElementById('done').textContent="✅ "+o.filter(k=>done[k]).length+"/"+o.length}
-function list(){const li=k=>{const e=EX[k];return e?`<div class="${k==i&&!pay?'cur':''}" onclick="go(${k})"><span>${NUM(k)}. ${e.t}</span><span>${done[k]?'✅':TE[k]?'🔓':e.v?'▶️':''}</span></div>`:`<div class="${pay==k?'cur':''}" onclick="lock(${k})"><span>${NUM(k)}. ${TE[k].t}</span><span>🔒</span></div>`},B=a=>a.map(li).join("");document.getElementById('list').innerHTML=isPy(pay||i)?'<h4>Python · niveau moyen</h4>'+B(OP):'<h4>Exercices · niveau moyen et avancé</h4>'+B(OS.slice(0,9))+LOCK.map(l=>`<div class="lock"><span>🔒 ${l} (bientôt)</span></div>`).join("")+'<h4>Défis des vidéos</h4>'+B([3,4,5])+'<h4>Échauffement · débutant</h4>'+B(LIB.slice(6));cSQL.className=isPy(pay||i)?'':'on';cPY.className=isPy(pay||i)?'on':'';h2t.textContent=isPy(pay||i)?'Exercices Python':'Exercices SQL'}
-const NUM=k=>k<3?k+1:k<6?k-2:k<16?k-5:k<22?k-12:k-21;
-function show(){pay=0;payb.style.display='none';exo.style.display='block';const e=EX[i],P=e.py;if(e.sql&&db){for(const n of e.tbls)db.run('DROP TABLE IF EXISTS '+n);db.run(e.sql);for(const n of e.tbls)TBL[n]=tab(db.exec('SELECT * FROM '+n))}exq.textContent=P?'print('+e.data.split(' ')[0]+')':'SELECT * FROM '+e.tbls[0];aide1.textContent=P?'Écris ton code ici. Pour regarder les données, ajoute par exemple':'Écris ta requête ici. Pour regarder une table, tape par exemple';titT.textContent=P?'📋 Les données':'📋 Les tables et leurs données';q.style.height=P?'230px':'110px';q.setAttribute('aria-label',P?'Ton code Python':'Ta requête SQL');vid.innerHTML='';film.innerHTML=e.v?FILM(e):'';attd.open=false;att_.innerHTML='';creer.style.display=e.v&&!P?'block':'none';if(e.v&&!P)ddl.textContent=DDL(e.tbls);tag.textContent=e.lv;t.textContent=NUM(i)+". "+e.t;ctx.textContent=e.c||"";d.textContent=e.d;schemaTables.innerHTML=P?`<div style="min-width:0;width:100%"><p style="margin:0;font-size:14px">${e.dx}</p><pre>${H(e.data)}</pre></div>`:db?e.tbls.map(n=>`<div class="tbl"><h4>${n}</h4>${(e.desc||DESC)[n]?`<p>${(e.desc||DESC)[n][0]}</p>`:""}${TBL[n]}${(e.desc||DESC)[n]?"<ul>"+Object.entries((e.desc||DESC)[n][1]).map(([c,x])=>`<li><b>${c}</b> : ${x}</li>`).join("")+"</ul>":""}</div>`).join(""):"Chargement…";q.value=P?`def ${e.fn}(${e.sig}):\n    `:"SELECT ";msg.textContent="";res.innerHTML="";cta.style.display=!isPy(i)&&done.slice(0,16).filter(Boolean).length==16?"block":"none";list();hud()}
-function go(k){i=k;show()}
-const norm=(r,o)=>{if(!r.length)return"[]";let v=r[0].values.map(x=>JSON.stringify(x.map(y=>typeof y=="number"?Math.round(y*100)/100:y)));if(!o)v.sort();return v.join("|")};
-function tab(r){if(!r.length)return"<i>Aucun résultat</i>";return"<table><tr>"+r[0].columns.map(c=>`<th>${c}</th>`).join("")+"</tr>"+r[0].values.map(v=>"<tr>"+v.map(x=>`<td>${x===null?'NULL':x}</td>`).join("")+"</tr>").join("")+"</table>"}
-// syntaxe SQL Server acceptée : TOP n, préfixe dbo., crochets
-const TSQL=x=>{let y=x.replace(/\bdbo\./gi,'').replace(/\[(\w+)\]/g,'"$1"').replace(/\bISNULL\s*\(/gi,'IFNULL(').replace(/\bLEN\s*\(/gi,'LENGTH(').replace(/([\s(,=])N'/g,"$1'");const m=y.match(/^\s*select\s+(distinct\s+)?top\s*\(?\s*(\d+)\s*\)?\s/i);if(m)y=y.replace(/top\s*\(?\s*\d+\s*\)?\s/i,'').replace(/;?\s*$/,'')+' LIMIT '+m[2];return y};
-function run(){if(EX[i].py)return runPy();if(!db)return;try{const r=db.exec(TSQL(q.value));res.innerHTML=tab(r);const e=EX[i],voir=q.value.match(/^\s*select\s+(?:top\s*\(?\d+\)?\s+)?\*\s+from\s+(?:dbo\.)?\[?(\w+)\]?\s*;?\s*$/i);if(voir&&norm(r,e.ord)!=norm(db.exec(e.s),e.ord)){msg.textContent="👀 Voici les données de la table "+voir[1]+". À toi d'écrire la requête demandée !";msg.style.color="#1B2550";vid.innerHTML='';return}if(norm(r,e.ord)==norm(db.exec(e.s),e.ord)){if(!done[i]){xp+=i<6||i>15?100:50;st++}done[i]=1;save();msg.innerHTML="✅ Parfait !"+(e.x?`<div style="color:#1B2550;font-weight:400">Compare avec la correction :${EXPL(e)}</div>`:"");msg.style.color="#1f9d55";video(e)}else{st=0;msg.textContent="❌ Pas encore… compare avec ce qui est demandé.";msg.style.color="#E4572E"}}catch(err){st=0;msg.textContent="⚠️ Erreur : "+err.message;msg.style.color="#E4572E"}show2()}
-function show2(){list();hud();cta.style.display=!isPy(i)&&done.slice(0,16).filter(Boolean).length==16?"block":"none"}
-function video(e){vid.innerHTML=e.vl?`<div class="vid"><b>La vidéo du cours qui explique ça</b>Olivier te montre « ${e.le} » pas à pas, ${e.py?'en Python':'dans SQL Server'}.<br><br><a class="btn" href="${e.vl}" target="_blank" rel="noopener">▶ Voir la leçon « ${e.le} »</a><p style="margin:14px 0 0;font-size:15px">${e.vlf?`Cette leçon est gratuite. Elle fait partie du cours <a class="t" href="${e.lk}" target="_blank" rel="noopener">${e.lkn}</a>.`:`Cette leçon est réservée aux élèves du cours <a class="t" href="${e.lk}" target="_blank" rel="noopener">${e.lkn}</a>${e.lkd===''?'':' ('+(e.lkd||'188 leçons, 10 heures')+')'}.<br>Pas encore élève ? <a class="t" href="${e.vg}" target="_blank" rel="noopener">Regarde d'abord un extrait gratuit : ${e.vgt}</a>.`}</p></div>`:''}
-function lock(k){if(P4){go(k);return}pay=k;const e=TE[k];payb.style.display='block';exo.style.display='none';film.innerHTML='';payT.textContent=e.l+' · RÉSERVÉ AUX MEMBRES';payH.textContent=e.n+'. '+e.t;payC.textContent=e.c;payF.innerHTML=e.v?FILM(e):'';list();hud()}
-const b64=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
-async function unlock(auto){try{const k0=await crypto.subtle.importKey('raw',new TextEncoder().encode(code.value.trim().toUpperCase()),'PBKDF2',false,['deriveKey']),k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(X4.s),iterations:200000,hash:'SHA-256'},k0,{name:'AES-GCM',length:256},false,['decrypt']);const e=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(X4.i)},k,b64(X4.d))));[16,17,18,19,20,21,25,26].forEach((k,n)=>EX[k]=e[n]);P4=1;try{localStorage.setItem('eloa_code',code.value.trim())}catch(z){}if(pay)go(pay);else{list();hud()}}catch(z){if(auto===1){code.value='';return}cmsg.textContent='❌ Ce code ne marche pas. Vérifie-le, ou écris-nous.';cmsg.style.color='#E4572E'}}
-const DESC={"clients": ["Une ligne par client.", {"id": "numéro du client", "nom": "son prénom", "ville": "sa ville"}], "produits": ["Une ligne par produit.", {"id": "numéro du produit", "nom": "son nom", "prix": "prix en euros"}], "commandes": ["Une ligne par commande. Elle relie un client à un produit.", {"id": "numéro de la commande", "client_id": "numéro du client", "produit_id": "numéro du produit", "quantite": "quantité achetée"}], "factures": ["Une ligne par facture enregistrée.", {"numero": "numéro de la facture"}], "jours": ["Une ligne par jour.", {"jour": "numéro du jour", "ventes": "ventes du jour"}], "boutiques": ["Une ligne par boutique et par mois.", {"boutique": "nom de la boutique", "mois": "numéro du mois", "ventes": "ventes du mois"}], "eleves": ["Une ligne par élève.", {"id": "numéro de l'élève", "nom": "son prénom", "ville": "sa ville", "age": "son âge"}], "notes": ["Une ligne par note.", {"eleve_id": "numéro de l'élève", "matiere": "la matière", "note": "la note sur 20"}], "cours": ["Une ligne par cours.", {"id": "numéro du cours", "titre": "son titre", "prix": "son prix"}]};
-const FILM=e=>`<div class="film ${e.v[0]=='d'?'v':''}"><video id="vd" preload="none" playsinline poster="video/${e.v}.jpg" src="video/${e.v}.mp4"></video><button type="button" onclick="this.style.display='none';vd.controls=true;vd.play()"><i>▶</i>${e.v[0]=='d'?'Voir la vidéo du défi':"Lancer l'énoncé en vidéo · 2 min"}</button></div>`;
-const DDL=T=>T.map(n=>{const x=db?db.exec('SELECT * FROM '+n)[0]:null;if(!x)return'';const ty=x.columns.map((c,k)=>c+((v=>typeof v=='number'?' INT':/^\d{4}-\d\d-\d\d$/.test(v)?' DATE':' NVARCHAR(50)')((x.values.find(r=>r[k]!==null)||[])[k])));return `CREATE TABLE ${n} (${ty.join(', ')});\nINSERT INTO ${n} VALUES\n`+x.values.map(v=>'  ('+v.map(y=>y===null?'NULL':typeof y=='number'?y:/^\d{4}-\d\d-\d\d$/.test(y)?"'"+y+"'":"N'"+y+"'").join(', ')+')').join(',\n')+';'}).join('\n\n');
-function att(){if(EX[i].py){att_.innerHTML='<pre>'+H(EX[i].fn+'('+EX[i].tests[0][0].replace(/^\(|,?\)$/g,'')+')\n→ '+EX[i].tests[0][1].replace(/([,:])(?! )/g,'$1 '))+'</pre>';return}att_.innerHTML=tab(db.exec(EX[i].s))}
-function hint(){msg.textContent="💡 "+EX[i].h;msg.style.color="#1B2550"}
-function corr(){const e=EX[i];if(e.py){msg.style.color="#1B2550";msg.innerHTML="🔓 La correction"+EXPL(e);res.innerHTML="";video(e);return}msg.innerHTML="🔓 Correction : <code>"+e.s+"</code><br>👉 Cours complet pour aller plus loin : <a href='"+e.lk+"' style='color:#E4572E;font-weight:700'>"+e.lkn+"</a>";msg.style.color="#1B2550";res.innerHTML=tab(db.exec(e.s));video(e);if(e.x)msg.innerHTML="🔓 La correction"+EXPL(e)}
-const EXPL=e=>`<pre>${(e.sf||e.s).replace(/</g,"&lt;")}</pre><div class="expl"><h4>Pourquoi ça marche</h4><ol>${e.x.map(x=>`<li>${x}</li>`).join("")}</ol></div>`;
-if(DEFI()>=0)addEventListener('load',()=>document.getElementById('exos').scrollIntoView());
-addEventListener('hashchange',()=>{if(DEFI()>=0){pos(DEFI());document.getElementById('exos').scrollIntoView()}});
+CREATE TABLE boutiques(boutique,mois,ventes);INSERT INTO boutiques VALUES('Paris',1,100),('Paris',2,150),('Paris',3,120),('Lyon',1,80),('Lyon',2,60),('Lyon',3,90);`;
+const SQLCFG={locateFile:f=>"https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/"+f};
+// ————— affichage —————
+const $=x=>document.getElementById(x),H=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const IC={ok:'M9.2 16.6 4.9 12.3l-1.8 1.8 6.1 6.1L21.4 8 19.6 6.2z',cad:'M17 9V7A5 5 0 0 0 7 7v2H5v12h14V9zm-8 0V7a3 3 0 0 1 6 0v2z',play:'M7 4v16l13-8z',non:'m18.4 7-1.4-1.4-5 5-5-5L5.600 7l5 5-5 5L7 18.4l5-5 5 5 1.400-1.4-5-5z',att:'M12 3 1.500 21h21zm-1 7h2v5h-2zm0 6.500h2v2h-2z'};
+const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[n]}"/></svg>`;
+// couleur de chaque exercice : la même que dans sa vidéo
+const COL={0:'#d4491c',1:'#2a7f86',2:'#b3283a',16:'#2f3f86',17:'#1f7d4d',18:'#7a3db8',19:'#c2255c',20:'#0b7285',21:'#a85500',3:'#1b2550',4:'#1b2550',5:'#1b2550',22:'#2b6cb0',23:'#c43f0b',24:'#5f3dc4',25:'#2f7d32',26:'#a61e4d'};
+// ce qu'on voit sur la tuile : le résultat à obtenir (gratuits) ou la table de départ (membres)
+const TU={0:'client|produit|montant;Léa|Écran|200;Léa|Souris|40;Karim|Souris|20',1:'ville|nb_clients|total;Lyon|2|20;Nice|1|0;Paris|2|690',2:'id|nom|ville;1|Léa|Paris;2|Karim|Lyon;3|Inès|Paris',16:'jour;1;2;3',17:'id|nom|salaire;1|Léa|3200;2|Karim|4500;3|Inès|3800',18:'nom|service_id|salaire;Léa|1|3200;Karim|1|4100;Inès|2|3800',19:'nom|salaire|manager_id;Léa|5000|NULL;Karim|3900|1;Inès|4200|2',20:'id|email|ville;1|lea@mail.fr|Paris;2|karim@mail.fr|Lyon;3|lea@mail.fr|Nice',21:'id|nom|manager_id;1|Léa|NULL;2|Karim|1;3|Inès|1',
+22:'ventes = [\n  {"client": "Léa", "montant": 200},\n  {"client": "Karim", "montant": 20},\n  {"client": "Léa", "montant": 40},',23:'ventes = [10, 40, 10, 70, 10, 40]\ntaille = 3\n\n[10, 25, 20, 40, 30, 40]',24:'mails = [\n  "Lea@mail.fr",\n  "karim@mail.fr",\n  "  lea@mail.fr ",',25:'clients = [\n  {"id": 1, "nom": "Léa"},\n  {"id": 2, "nom": "Karim"},\n  {"id": 3, "nom": "Hugo"},',26:'journal = [\n  "… ERREUR disque plein",\n  "… INFO sauvegarde finie",\n  "… ERREUR connexion refusée",'};
+const QU={0:'Le nom du client, le produit, et le montant de chaque commande.',1:'Toutes les villes, même celles qui n\'ont rien acheté.',2:'Trouver les clients qui n\'ont jamais commandé d\'écran.',16:'Combien de jours de connexion d\'affilée ?',17:'La question préférée des recruteurs.',18:'Un gagnant par service, et les ex æquo comptent.',19:'Certains employés gagnent-ils plus que leur propre manager ?',20:'Un fichier importé trois fois, des clients en double.',21:'Du directeur jusqu\'au dernier niveau, avec une seule requête.',22:'Combien chaque client a-t-il dépensé ?',23:'La tendance des ventes, sur trois jours.',24:'Nettoyer une liste d\'adresses, sans perdre l\'ordre.',25:'Deux fichiers différents, un seul résumé par client.',26:'Quelles erreurs cette nuit, et combien de fois ?'};
+const NUM=k=>k<3?k+1:k<6?k-2:k<16?k-5:k<22?k-12:k-21,AD=k=>'#'+(k<3||k>15&&k<22?'exercice-':k<6?'defi-':k<16?'echauffement-':'python-')+NUM(k);
+const E=k=>EX[k]||TE[k];
+function tuile(k){const e=E(k),libre=!!EX[k],et=done[k]?ic('ok')+'Réussi':TE[k]?(libre?'Membre':ic('cad')+'Membres'):'Gratuit',x=TU[k];
+return `<a class="t" style="--k:${COL[k]}" href="${AD(k)}"><div class="e"><span>${isPy(k)?'Python':'Exercice'} ${NUM(k)}</span><span>${et}</span></div><h3>${e.t}</h3><p>${QU[k]}</p><div class="m">${isPy(k)?`<div class="mt py">${H(x)}</div>`:`<div class="mt">${x.split(';').map(r=>`<div>${r.split('|').map(c=>`<span>${c}</span>`).join('')}</div>`).join('')}</div>`}</div></a>`}
+function list(){const li=k=>`<a href="${AD(k)}"><b>${NUM(k)}</b>${E(k).t}${done[k]?ic('ok'):''}</a>`,n=(o,z)=>{const f=o.filter(k=>done[k]).length;$(z).textContent=f?f+' réussi'+(f>1?'s':'')+' sur '+o.length:''};
+$('mSQL').innerHTML=[0,1,2,16,17,18,19,20,21].map(tuile).join('');$('mPY').innerHTML=OP.map(tuile).join('')+'<div class="t v"><h3>La suite arrive</h3><p>De nouveaux exercices sont en préparation, en SQL et en Python. PowerShell viendra ensuite.</p></div>';
+$('lDEF').innerHTML=[3,4,5].map(li).join('');$('lDEB').innerHTML=[6,7,8,9,10,11,12,13,14,15].map(li).join('');n(OS,'done');n(OP,'doneP')}
+const hud=()=>{},show2=list;
+
+// ————— un exercice —————
+const BR={};let vu=-1;
+function cadre(k){const e=E(k);if(vu>=0&&!pay&&EX[vu])BR[vu]=q.value;$('vaccueil').hidden=true;$('vex').hidden=false;$('vex').style.setProperty('--k',COL[k]||'#1b2550');$('t').textContent=NUM(k)+'. '+e.t;document.title=e.t+' – ELOA Exercices';$('retour').href=isPy(k)?'#python':'#exos';$('ctx').textContent=e.c||'';$('film').innerHTML=e.v?FILM(e):''}
+function show(){const e=EX[i],P=e.py;cadre(i);pay=0;vu=i;$('payb').hidden=true;['exo','dem','donnees','attd'].forEach(x=>$(x).hidden=false);
+if(e.sql&&db){for(const n of e.tbls)db.run('DROP TABLE IF EXISTS '+n);db.run(e.sql);for(const n of e.tbls)TBL[n]=tab(db.exec('SELECT * FROM '+n))}
+exq.textContent=P?'print('+e.data.split(' ')[0]+')':'SELECT * FROM '+e.tbls[0];aide1.textContent=P?'Pour regarder les données, ajoute par exemple':'Pour regarder une table, tape par exemple';
+titT.textContent=P?'Les données':e.tbls.length>1?'Les tables':'La table';edT.textContent=P?'Ton code Python':'Ta requête SQL';$('hl').parentNode.style.setProperty('--h',P?'270px':'190px');
+attd.open=false;att_.innerHTML='';creer.hidden=!!P||!e.v;creer.open=false;if(e.v&&!P)ddl.textContent=DDL(e.tbls);
+tag.textContent=(e.lv||'').replace(/^.*? · /,'').replace(/TROIS TABLES|(?<=FUSION )PAR DICTIONNAIRE|RÉCURSIVE|DÉBUTANT/g,x=>x.toLowerCase()).replace('AUTO-JOINTURE','Auto-jointure');if(P)tag.textContent=tag.textContent[0]+tag.textContent.slice(1).toLowerCase();$('d').textContent=e.d;const D=e.desc||DESC;
+schemaTables.innerHTML=P?`<div style="width:100%"><p>${e.dx}</p><pre class="donnees">${H(e.data)}</pre></div>`:db?e.tbls.map(n=>`<div class="tbl"><h3>${n}</h3>${D[n]?`<p>${D[n][0]}</p>`:''}${TBL[n]}${D[n]?'<dl>'+Object.entries(D[n][1]).map(([c,x])=>`<div><dt>${c}</dt><dd>${x}</dd></div>`).join('')+'</dl>':''}</div>`).join(''):'Chargement…';
+q.value=BR[i]||(P?`def ${e.fn}(${e.sig}):\n    `:'SELECT ');vide();color()}
+function go(k){i=k;show();window.scrollTo(0,0)}
+function lock(k){if(P4){go(k);return}cadre(k);pay=k;const e=TE[k];tag.textContent='Réservé aux membres';$('payb').hidden=false;['exo','dem','donnees','attd','creer'].forEach(x=>$(x).hidden=true);payH.textContent='Cet exercice est réservé aux membres';window.scrollTo(0,0)}
 function pos(k){if(TE[k]&&!P4)lock(k);else go(k)}
-function nxt(){const o=ORD(),k=o[(o.indexOf(pay||i)+1)%o.length];pos(k)}
-const H=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function nxt(){const o=isPy(pay||i)?OP:OS;location.hash=AD(o[(o.indexOf(pay||i)+1)%o.length])}
+let yA=0;function route(){const k=DEFI();if(k>=0){if(!$('vaccueil').hidden)yA=scrollY;return pos(k)}const de=!$('vex').hidden;if(de&&vu>=0&&!pay)BR[vu]=q.value;$('vex').hidden=true;$('vaccueil').hidden=false;document.title='Exercices SQL et Python corrigés en ligne – ELOA Formation';pay=0;list();const c=location.hash.slice(1),z=/^(exos|python|offre)$/.test(c)&&$(c);if(de&&yA&&c!='offre')scrollTo({top:yA,behavior:'instant'});else if(z)z.scrollIntoView();else if(c=='accueil')scrollTo(0,0);yA=0}
+addEventListener('hashchange',route);
+
+const FILM=e=>`<div class="film ${e.v[0]=='d'?'vt':''}"><video id="vd" preload="none" playsinline poster="video/${e.v}.jpg" src="video/${e.v}.mp4"></video><button type="button" onclick="this.style.display='none';vd.controls=true;vd.play()"><i>${ic('play')}</i><span>${e.v[0]=='d'?'Voir la vidéo du défi':"Lancer l'énoncé en vidéo"}</span></button></div>`;
+function tab(r){if(!r.length)return'<p>Aucune ligne.</p>';return'<div class="tw"><table><tr>'+r[0].columns.map(c=>`<th>${H(c)}</th>`).join('')+'</tr>'+r[0].values.map(v=>'<tr>'+v.map(x=>`<td>${x===null?'<span class="nul">NULL</span>':H(x)}</td>`).join('')+'</tr>').join('')+'</table></div>'}
+
+// couleurs du code
+const MS='SELECT|FROM|WHERE|GROUP|ORDER|BY|HAVING|INNER|LEFT|RIGHT|FULL|OUTER|CROSS|JOIN|ON|AS|AND|OR|NOT|IN|EXISTS|IS|NULL|CASE|WHEN|THEN|ELSE|END|WITH|UNION|ALL|DISTINCT|TOP|OVER|PARTITION|ROWS|BETWEEN|PRECEDING|FOLLOWING|CURRENT|ROW|UNBOUNDED|DESC|ASC|LIKE|COUNT|SUM|AVG|MIN|MAX|COALESCE|ISNULL|LAG|LEAD|RANK|DENSE_RANK|ROW_NUMBER|CREATE|TABLE|INSERT|INTO|VALUES|LIMIT',MP='def|return|for|in|if|elif|else|while|not|and|or|is|None|True|False|import|from|as|with|try|except|break|continue|pass|lambda|yield|class|print|len|range|sum|sorted|set|dict|list|max|min|enumerate|zip|str|int';
+const RS=new RegExp(`(--.*)|(N?'(?:[^']|'')*'?)|\\b(${MS})\\b|\\b(\\d+(?:\\.\\d+)?)\\b`,'gi'),RP=new RegExp(`(#.*)|("(?:[^"\\\\\\n]|\\\\.)*"?|'(?:[^'\\\\\\n]|\\\\.)*'?)|\\b(${MP})\\b|\\b(\\d+(?:\\.\\d+)?)\\b`,'g');
+const CO=(x,py)=>{let o='',p=0;for(const m of x.matchAll(py?RP:RS)){o+=H(x.slice(p,m.index))+`<span class="${m[1]?'cm':m[2]?'st':m[3]?'kw':'nb'}">${H(m[0])}</span>`;p=m.index+m[0].length}return o+H(x.slice(p))};
+function color(){$('hl').innerHTML=CO(q.value,isPy(i))+'\n '}
+q.addEventListener('input',color);
+
+// messages
+const vide=()=>{msg.innerHTML=res.innerHTML=vid.innerHTML='';msg.className='';taille()};
+const taille=()=>{const d=$('dr');d.classList.toggle('long',d.offsetHeight>innerHeight-24)};
+const dis=(c,titre,suite='')=>{msg.className=c;msg.innerHTML=`<div class="tt">${c=='ok'?ic('ok'):c=='ko'?ic('non'):c=='er'?ic('att'):''}${titre}</div>${suite}`;if(c=='er')msg.className='ko';voirSortie()};
+const voirSortie=()=>{taille();const b=msg.getBoundingClientRect();if(b.top>innerHeight-120||b.top<0)msg.scrollIntoView({block:'center'})};
+const EXPL=e=>`<pre>${CO(e.sf||e.s,e.py)}</pre>${e.x?`<div class="expl"><h2>Pourquoi ça marche</h2><ol>${e.x.map(x=>`<li>${x}</li>`).join('')}</ol></div>`:''}`;
+function video(e){vid.innerHTML=e.vl?`<div class="vid"><h2>La leçon qui explique ça</h2><p>Olivier te montre « ${e.le} » pas à pas, ${e.py?'en Python':'dans SQL Server'}.</p><a class="b" href="${e.vl}" target="_blank" rel="noopener">${ic('play')}Voir la leçon</a>${e.vlf?`<p>Cette leçon est gratuite. Elle fait partie du cours <a href="${e.lk}" target="_blank" rel="noopener">${e.lkn}</a>.</p>`:`<p>Elle est réservée aux élèves du cours <a href="${e.lk}" target="_blank" rel="noopener">${e.lkn}</a>${e.lkd===''?'':' ('+(e.lkd||'188 leçons, 10 heures')+')'}. Pas encore élève ? <a href="${e.vg}" target="_blank" rel="noopener">Regarde un extrait gratuit : ${e.vgt}</a>.</p>`}</div>`:`<div class="vid"><h2>Pour aller plus loin</h2><p>Le cours complet : ${e.lkn}.</p><a class="b" href="${e.lk}" target="_blank" rel="noopener">Voir le cours</a></div>`;taille()}
+function reussi(){if(!done[i]){done[i]=1;xp+=100}save();list()}
+function hint(){res.innerHTML=vid.innerHTML='';dis('','Indice',`<p>${H(EX[i].h)}</p>`)}
+function corr(){const e=EX[i];if(!e.py&&!db)return;res.innerHTML=e.py?'':tab(db.exec(e.s));dis('','La correction',EXPL(e));video(e)}
+function att(){const e=EX[i];if(e.py){att_.innerHTML='<pre>'+H(e.fn+'('+e.tests[0][0].replace(/^\(|,?\)$/g,'')+')\n→ '+e.tests[0][1].replace(/([,:])(?! )/g,'$1 '))+'</pre>';return}if(db)att_.innerHTML=tab(db.exec(e.s))}
+function run(){const e=EX[i];if(e.py)return runPy();if(!db)return;vid.innerHTML='';try{const r=db.exec(TSQL(q.value)),A=norm(db.exec(e.s),e.ord),bon=norm(r,e.ord)==A;res.innerHTML=tab(r);const voir=q.value.match(/^\s*select\s+(?:top\s*\(?\d+\)?\s+)?\*\s+from\s+(?:dbo\.)?\[?(\w+)\]?\s*;?\s*$/i);
+if(bon){reussi();dis('ok','C\'est juste !',e.x?`<p>Compare avec la correction.</p>${EXPL(e)}`:'');video(e)}else if(voir)dis('','La table '+H(voir[1]),"<p>Voici ses données. À toi d'écrire la requête demandée.</p>");else dis('ko','Pas encore','<p>Ta requête fonctionne, mais le résultat n\'est pas celui demandé. Le voici :</p>')}catch(x){res.innerHTML='';dis('er','La requête ne passe pas',`<p><code>${H(x.message)}</code></p>`)}taille()}
+
+// ————— membres —————
+const b64=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
+async function unlock(auto){try{const k0=await crypto.subtle.importKey('raw',new TextEncoder().encode(code.value.trim().toUpperCase()),'PBKDF2',false,['deriveKey']),k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(X4.s),iterations:200000,hash:'SHA-256'},k0,{name:'AES-GCM',length:256},false,['decrypt']);const e=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(X4.i)},k,b64(X4.d))));[16,17,18,19,20,21,25,26].forEach((k,n)=>EX[k]=e[n]);P4=1;try{localStorage.setItem('eloa_code',code.value.trim())}catch(z){}if(pay)go(pay);list()}catch(z){if(auto===1){code.value='';return}cmsg.textContent='Ce code ne marche pas. Vérifie-le, ou écris-nous.'}}
 // Python : tourne dans un fil à part (Pyodide), arrêté au bout de 10 secondes
 let W=null,prete=0;const PYV='https://cdn.jsdelivr.net/npm/pyodide@0.26.4/';
 const WSRC='importScripts("'+PYV+'pyodide.js");const P=loadPyodide({indexURL:"'+PYV+'"});P.then(()=>postMessage({pret:1}),e=>postMessage({panne:String(e)}));onmessage=async m=>{const p=await P;p.globals.set("M",JSON.stringify(m.data));try{postMessage(JSON.parse(p.runPython(m.data.moteur)))}catch(e){postMessage({err:String(e.message||e).trim().split("\\n").pop()})}}';
@@ -187,16 +287,27 @@ def _jouer(m):
 json.dumps(_jouer(json.loads(M)))
 `;
 function pyOn(){if(W)return;prete=0;W=new Worker(URL.createObjectURL(new Blob([WSRC],{type:'text/javascript'})));W.onmessage=m=>{if(m.data.pret)prete=1}}
-const say=(t,c)=>{msg.innerHTML=t;msg.style.color=c};
-async function runPy(){const e=EX[i],k=i;pyOn();vid.innerHTML='';res.innerHTML='';say(prete?'⏳ Ton code tourne…':'⏳ Je prépare Python. La première fois, ça prend quelques secondes…','#1B2550');
- const w=W;const r=await new Promise(ok=>{let t;const go=()=>{prete=1;say('⏳ Ton code tourne…','#1B2550');w.postMessage({code:q.value,data:e.data,fn:e.fn,tests:e.tests,moteur:MOTEUR});t=setTimeout(()=>{w.terminate();W=null;ok({long:1})},10000)};w.onmessage=m=>{if(m.data.pret)go();else{clearTimeout(t);ok(m.data)}};w.onerror=()=>ok({panne:1});if(prete)go()});
- if(k!=i||pay)return;const out=r.out?'<div style="color:#1B2550;font-weight:400;font-size:14px;margin-top:10px">Ce que ton code affiche :<pre>'+H(r.out)+'</pre></div>':'';const cmp=()=>'<div style="color:#1B2550;font-weight:400;font-size:14px;margin-top:10px">'+(r.test?'Ta fonction marche sur l\'exemple, mais pas sur ce test :':'Sur l\'exemple :')+'<pre>'+H(r.appel)+'\n\nTa réponse  : '+H(r.recu)+'\nOn attend   : '+H(r.attendu)+'</pre></div>';
- if(r.panne){W=null;return say("⚠️ Python n'a pas pu se charger. Vérifie ta connexion, puis réessaie.",'#E4572E')}
- if(r.long){st=0;hud();return say('⏱️ Ton code tourne depuis plus de 10 secondes, je l\'ai arrêté. Tu as peut-être une boucle sans fin.','#E4572E')}
- if(r.rien)return say('👀 Ton code tourne. Maintenant, écris la fonction '+e.fn+'.'+out,'#1B2550');
- if(r.err){st=0;hud();return say('⚠️ Erreur : '+H(r.err)+(r.appel?'<div style="color:#1B2550;font-weight:400;font-size:14px;margin-top:10px">En testant :<pre>'+H(r.appel)+'</pre></div>':'')+out,'#E4572E')}
- if(r.faux){st=0;hud();return say('❌ Pas encore…'+cmp()+out,'#E4572E')}
- if(!done[i]){xp+=100;st++}done[i]=1;save();say('✅ Parfait ! '+r.ok+' tests réussis sur '+e.tests.length+'.<div style="color:#1B2550;font-weight:400">Résultat : <pre>'+H(r.recu)+'</pre>'+out+'Compare avec la correction :'+EXPL(e)+'</div>','#1f9d55');video(e);list();hud()}
-// confort de saisie en Python : tabulation et retrait automatique
-q.addEventListener('keydown',ev=>{if(!isPy(i)||pay)return;const a=q.selectionStart,v=q.value,put=x=>{ev.preventDefault();q.setRangeText(x,a,q.selectionEnd,'end')};if(ev.key=='Tab'&&!ev.shiftKey)put('    ');else if(ev.key=='Enter'){const l=v.slice(v.lastIndexOf('\n',a-1)+1,a);put('\n'+l.match(/^ */)[0]+(/:\s*$/.test(l)?'    ':''))}else if(ev.key=='Escape')q.blur()});
+async function runPy(){const e=EX[i],k=i;pyOn();vid.innerHTML='';res.innerHTML='';dis('att',prete?'Ton code tourne…':'Je prépare Python…',prete?'':'<p>La première fois, ça prend quelques secondes.</p>');
+ const w=W;const r=await new Promise(ok=>{let t;const go=()=>{prete=1;dis('att','Ton code tourne…');w.postMessage({code:q.value,data:e.data,fn:e.fn,tests:e.tests,moteur:MOTEUR});t=setTimeout(()=>{w.terminate();W=null;ok({long:1})},10000)};w.onmessage=m=>{if(m.data.pret)go();else{clearTimeout(t);ok(m.data)}};w.onerror=()=>ok({panne:1});if(prete)go()});
+ if(k!=i||pay||$('vex').hidden)return;const out=r.out?'<p>Ce que ton code affiche :</p><pre>'+H(r.out)+'</pre>':'';
+ if(r.panne){W=null;return dis('er',"Python n'a pas pu se charger","<p>Vérifie ta connexion, puis réessaie.</p>")}
+ if(r.long)return dis('er','Ton code est trop long','<p>Il tournait depuis plus de 10 secondes, je l\'ai arrêté. Tu as peut-être une boucle sans fin.</p>');
+ if(r.rien)return dis('','Ton code tourne','<p>Maintenant, écris la fonction <code>'+e.fn+'</code>.</p>'+out);
+ if(r.err)return dis('er','Il y a une erreur','<p><code>'+H(r.err)+'</code></p>'+(r.appel?'<p>En testant :</p><pre>'+H(r.appel)+'</pre>':'')+out);
+ if(r.faux)return dis('ko','Pas encore','<p>'+(r.test?'Ta fonction marche sur l\'exemple, mais pas sur ce test :':'Sur l\'exemple :')+'</p><pre>'+H(r.appel)+'\n\nTa réponse : '+H(r.recu)+'\nOn attend  : '+H(r.attendu)+'</pre>'+out);
+ reussi();dis('ok','C\'est juste !','<p>'+r.ok+' tests réussis sur '+e.tests.length+'. Le résultat :</p><pre>'+H(r.recu)+'</pre>'+out+'<p>Compare avec la correction.</p>'+EXPL(e));video(e)}
+// confort de saisie : Ctrl+Entrée, et en Python la tabulation et le retrait automatique
+q.addEventListener('keydown',ev=>{if((ev.ctrlKey||ev.metaKey)&&ev.key=='Enter'){ev.preventDefault();return run()}if(!isPy(i)||pay)return;const a=q.selectionStart,v=q.value,put=x=>{ev.preventDefault();q.setRangeText(x,a,q.selectionEnd,'end');color()};if(ev.key=='Tab'&&!ev.shiftKey)put('    ');else if(ev.key=='Enter'){const l=v.slice(v.lastIndexOf('\n',a-1)+1,a);put('\n'+l.match(/^ */)[0]+(/:\s*$/.test(l)?'    ':''))}});
+addEventListener('hashchange',()=>{if(isPy(i)&&!pay&&!$('vex').hidden)pyOn()});
+
+// l'image d'accueil : la jointure de l'exercice 1
+{const T=(x,y,w,n,c,R,hi)=>{const L=w/c.length;return `<rect x="${x}" y="${y}" width="${w}" height="${72+R.length*34}" rx="6" fill="#fff"/><text x="${x+14}" y="${y+25}" font-weight="700" fill="#d4491c">${n}</text><g font-size="16">${c.map((h,j)=>`<text x="${x+14+j*L}" y="${y+54}" fill="#555d7c">${h}</text>`).join('')}</g><path d="M${x} ${y+66}h${w}" stroke="#1b2550" stroke-width="2"/>${hi<0?'':`<rect x="${x}" y="${y+68+hi*34}" width="${w}" height="33" fill="#ffd9c9"/>`}${R.map((r,k)=>r.map((v,j)=>`<text x="${x+14+j*L}" y="${y+91+k*34}" fill="#1b2550" font-weight="${k==hi?700:400}">${v}</text>`).join('')).join('')}`};
+const F='#ff8a5c';$('join').innerHTML=`<g font-family="Jost,sans-serif" font-size="18">${T(34,0,170,'clients',['id','nom'],[[1,'Léa'],[2,'Karim'],[3,'Inès']],0)}${T(410,40,210,'produits',['id','nom','prix'],[[1,'Clavier',50],[2,'Souris',20],[3,'Écran',200]],2)}${T(110,216,330,'commandes',['client_id','produit_id','quantite'],[[1,3,1],[1,2,2],[2,2,1]],0)}
+<g fill="none" stroke="${F}" stroke-width="5" stroke-linecap="round"><path d="M34 85C0 85 8 130 14 180C22 260 50 300 100 300"/><path d="M516 212C516 280 500 300 450 300"/><path d="M275 395V416"/></g><g fill="${F}"><circle cx="34" cy="85" r="8"/><circle cx="104" cy="300" r="8"/><circle cx="516" cy="211" r="8"/><circle cx="446" cy="300" r="8"/></g>
+<rect x="70" y="416" width="410" height="54" rx="6" fill="#d4491c"/><g fill="#fff" font-size="22" font-weight="700"><text x="96" y="451">Léa</text><text x="220" y="451">Écran</text><text x="360" y="451">200 €</text></g></g>`}
+
+// ————— départ —————
+try{const m=localStorage.getItem('eloa_code');if(m){code.value=m;unlock(1)}}catch(e){}
+route();
+initSqlJs(SQLCFG).then(S=>{db=new S.Database();db.run(BASE);['clients','commandes','produits','eleves','notes','cours','factures','jours','boutiques'].forEach(n=>TBL[n]=tab(db.exec('SELECT * FROM '+n)));if(!$('vex').hidden&&!pay)show()});
 </script></body></html>
