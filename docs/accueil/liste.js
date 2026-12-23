@@ -17,8 +17,6 @@ const C=[['Masterclass SQL Server 2022','SQL Server',482,30,49,'7b4e4f66-24c2-4b
 ['MySQL pour grands débutants','MySQL',47,3,20,'aaf6c8ed-06ff-4f11-b0e9-8145e83277ea','Vos premières requêtes MySQL en 3 heures.'],
 ['50 exercices pour réussir votre entretien SQL Server','SQL Server',51,0,50,'eda0ae74-80f0-441c-b0d6-2c16261b0672','50 exercices corrigés tout de suite, du classique à l’expert.'],
 ['Le métier de développeur SQL','SQL Server',192,11,20,'a15f9e23-344c-451e-926a-7219dd888054','11 heures de pratique, puis 40 questions d’entretien.'],
-['PostgreSQL, SQL Server et MySQL','3 bases',221,20,50,'450094e8-8972-4947-a9e0-d7fc986fe842','Trois bases dans un seul cours, avec 150 exercices.'],
-['Python et SQL pour grands débutants','Python',205,0,20,'d8c220f9-0eb7-4a42-8424-18cfc338f92d','Deux langages pour le prix d’un.'],
 ['SQL Azure : préparation au DP-300','SQL Server',21,0,50,'73ee5d20-00f9-4d86-8e5e-0e1b8d3edf58','L’administration SQL dans le cloud.'],
 ['SQL pour les data scientists','SQL Server',188,10,50,'70d558af-2c75-4315-8542-6af6365da7be','10 heures de cours et 83 exercices.'],
 ['Créer et modifier une base de données','SQL Server',32,0,20,'472c3a27-50e6-499e-babd-d702939191ec','Les bonnes options dès la création, AUTOGROW compris.'],
@@ -34,7 +32,7 @@ const C=[['Masterclass SQL Server 2022','SQL Server',482,30,49,'7b4e4f66-24c2-4b
 ['Administrer SQL Server, partie 3','SQL Server',80,0,20,'042cea28-644a-46f3-bd5b-a1f51f45c138','La dernière partie de l’administration.']].map(x=>({t:x[0],l:x[2],h:x[3],p:x[4],u:U+x[5],d:x[6],id:x[5],im:BASE+'img/'+(x[5].startsWith('oracle')?'oracle':x[5].startsWith('sql-')?'haute-dispo':x[5].slice(0,8))+'.jpg'}));
 const inf=c=>`${c.l} leçons${c.h?`, ${c.h} h`:''}`;
 // nom, titre, cours dans l'ordre (index dans C), cours « tout en un »
-const P=[['Je débute en SQL','Écrivez vos premières requêtes, puis allez plus loin',[19,9,0]],['Devenir DBA','De l’installation au dépannage, puis le cloud',[13,15,16,24,17,18,14,21,11],20],['Devenir développeur SQL','Des requêtes solides, puis l’entretien d’embauche',[8,18,23,7]],['Travailler la data','Python et SQL, le duo de la data',[3,10,12]],['Découvrir une autre techno','Une nouvelle base ou un nouveau langage, à la carte',[1,6,2,4,5,22]]];
+const P=[['Je débute en SQL','Écrivez vos premières requêtes, puis allez plus loin',[17,0]],['Devenir DBA','De l’installation au dépannage, puis le cloud',[11,13,14,22,15,16,12,19,9],18],['Devenir développeur SQL','Des requêtes solides, puis l’entretien d’embauche',[8,16,21,7]],['Travailler la data','Python et SQL, le duo de la data',[3,10]],['Découvrir une autre techno','Une nouvelle base ou un nouveau langage, à la carte',[1,6,2,4,5,20]]];
 // images d'origine de Podia quand elles sont dans la page
 const nette=()=>R0.querySelectorAll('.et img').forEach(im=>{for(const a of sec.querySelectorAll('a[href]')){if(!a.href.endsWith(im.dataset.id))continue;let e=a;for(let k=0;k<9&&e&&e!==sec;k++){const g=e.querySelectorAll('img');if(g.length===1){if(im.src!==g[0].src&&g[0].src.startsWith('http'))im.src=g[0].src;return}if(g.length>1)break;e=e.parentElement}}});
 const go=i=>{const L=P[i][2].map(n=>C[n]),libre=i===4,o=C[P[i][3]];R0.querySelectorAll('.onglets button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
