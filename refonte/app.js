@@ -4,8 +4,8 @@ const IC={ok:'M9.2 16.6 4.9 12.3l-1.8 1.8 6.1 6.1L21.4 8 19.6 6.2z',tps:'M12 2a1
 const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[n]}"/></svg>`;
 // trois niveaux, une couleur chacun
 const NIV=[['Échauffement','#1f7d4d','Tu débutes. Des questions courtes, une idée à la fois.'],['Entretien','#bf5209','Les classiques qu\'un recruteur te demande.'],['Expert','#b01e36','Fonctions de fenêtre, requêtes récursives. Ça pique.']];
-for(const e of PUB)TE[e.k]={n:e.k-190,t:e.t,c:e.c,v:e.v||'',niv:e.niv,min:e.min,q:e.q,tu:e.tu,l:''};
-const LV=k=>k>199?TE[k].niv:k>99||k>5&&k<16?0:[0,1,2,17,19,22,23,24].includes(k)?1:2,MIN={0:10,1:10,2:10,17:10,19:10,22:10,23:10,24:10,3:15,4:15,5:15,16:20,18:15,20:15,21:20,25:15,26:20},MN=k=>k>199?TE[k].min:MIN[k]||(S0.indexOf(k)<30?3:5);
+const NP={};for(const e of PUB){NP[e.k]=e;if(!e.libre)TE[e.k]={n:e.k-190,t:e.t,c:e.c,v:e.v||'',niv:e.niv,min:e.min,q:e.q,tu:e.tu,l:''}}
+const LV=k=>k>199?NP[k].niv:k>99||k>5&&k<16?0:[0,1,2,17,19,22,23,24].includes(k)?1:2,MIN={0:10,1:10,2:10,17:10,19:10,22:10,23:10,24:10,3:15,4:15,5:15,16:20,18:15,20:15,21:20,25:15,26:20},MN=k=>k>199?NP[k].min:MIN[k]||(S0.indexOf(k)<30?3:5);
 // ce qu'on voit sur la tuile : le résultat à obtenir (gratuits) ou la table de départ (membres)
 const TU={0:'client|produit|montant;Léa|Écran|200;Léa|Souris|40;Karim|Souris|20',1:'ville|nb_clients|total;Lyon|2|20;Nice|1|0;Paris|2|690',2:'id|nom|ville;1|Léa|Paris;2|Karim|Lyon;3|Inès|Paris',16:'jour;1;2;3',3:'numero;1;2;3',4:'jour|ventes;1|10;2|40;3|10',5:'boutique|mois|ventes;Paris|1|100;Paris|2|150;Paris|3|120',17:'id|nom|salaire;1|Léa|3200;2|Karim|4500;3|Inès|3800',18:'nom|service_id|salaire;Léa|1|3200;Karim|1|4100;Inès|2|3800',19:'nom|salaire|manager_id;Léa|5000|NULL;Karim|3900|1;Inès|4200|2',20:'id|email|ville;1|lea@mail.fr|Paris;2|karim@mail.fr|Lyon;3|lea@mail.fr|Nice',21:'id|nom|manager_id;1|Léa|NULL;2|Karim|1;3|Inès|1',
 22:'ventes = [\n  {"client": "Léa", "montant": 200},\n  {"client": "Karim", "montant": 20},\n  {"client": "Léa", "montant": 40},',23:'ventes = [10, 40, 10, 70, 10, 40]\ntaille = 3\n\n[10, 25, 20, 40, 30, 40]',24:'mails = [\n  "Lea@mail.fr",\n  "karim@mail.fr",\n  "  lea@mail.fr ",',25:'clients = [\n  {"id": 1, "nom": "Léa"},\n  {"id": 2, "nom": "Karim"},\n  {"id": 3, "nom": "Hugo"},',26:'journal = [\n  "… ERREUR disque plein",\n  "… INFO sauvegarde finie",\n  "… ERREUR connexion refusée",'};
@@ -13,8 +13,8 @@ const QU={0:'Le nom du client, le produit, et le montant de chaque commande.',1:
 const NUM=k=>k>199?k-190:k<3?k+1:k<6?k-2:k>99||k<16?S0.indexOf(k)+1:k<22?k-12:k-21,AD=k=>'#'+(k>199||k<3||k>15&&k<22?'exercice-':k<6?'defi-':k>99||k<16?'echauffement-':'python-')+NUM(k);
 const E=k=>EX[k]||TE[k];
 const NOM=k=>(k>2&&k<6?'Défi '+NUM(k)+' : ':NUM(k)+'. ')+E(k).t,BAD=k=>`<span class="bd"><b>${NIV[LV(k)][0]}</b>${ic('tps')}${MN(k)} min</span>`;
-function tuile(k){const libre=!!EX[k],et=done[k]?ic('ok')+'Réussi':TE[k]?(libre?'Membre':ic('cad')+'Membres'):'Gratuit',x=TU[k]||TE[k]?.tu,n=LV(k);
-return `<a class="t n${n}" href="${AD(k)}"><div class="e">${BAD(k)}<span>${et}</span></div><h3>${NOM(k)}</h3>${n?`<p>${QU[k]||TE[k].q}</p><div class="m">${isPy(k)?`<div class="mt py">${H(x)}</div>`:`<div class="mt">${x.split(';').map(r=>`<div>${r.split('|').map(c=>`<span>${c}</span>`).join('')}</div>`).join('')}</div>`}</div>`:''}</a>`}
+function tuile(k){const libre=!!EX[k],et=done[k]?ic('ok')+'Réussi':TE[k]?(libre?'Membre':ic('cad')+'Membres'):'Gratuit',x=TU[k]||NP[k]?.tu,n=LV(k);
+return `<a class="t n${n}" href="${AD(k)}"><div class="e">${BAD(k)}<span>${et}</span></div><h3>${NOM(k)}</h3>${n?`<p>${QU[k]||NP[k].q}</p><div class="m">${isPy(k)?`<div class="mt py">${H(x)}</div>`:`<div class="mt">${x.split(';').map(r=>`<div>${r.split('|').map(c=>`<span>${c}</span>`).join('')}</div>`).join('')}</div>`}</div>`:''}</a>`}
 let niv=-1;const PN=n=>PUB.filter(e=>e.niv==n).map(e=>e.k),S1=[0,1,2,17,19,...PN(1)],S2=[3,4,5,16,18,20,21,...PN(2)],rest=(n,c)=>['','','x2','x3'][c-n%c]||'x3';
 function choix(n){niv=niv==n?-1:n;list()}
 function list(){const f=(o,z)=>{const n=o.filter(k=>done[k]).length;$(z).textContent=n?n+' réussi'+(n>1?'s':'')+' sur '+o.length:''},v=n=>niv<0||niv==n,suite='<div class="t v"><h3>La suite arrive</h3><p>D\'autres exercices Python sont en préparation. PowerShell viendra ensuite.</p></div>';
