@@ -19,6 +19,6 @@ const F='#ff8a5c';$('join').innerHTML=`<g font-family="Jost,sans-serif" font-siz
 <rect x="70" y="416" width="410" height="54" rx="6" fill="#d4491c"/><g fill="#fff" font-size="22" font-weight="700"><text x="96" y="451">Léa</text><text x="220" y="451">Écran</text><text x="360" y="451">200 €</text></g></g>`}
 
 // ————— départ —————
-try{const m=localStorage.getItem('eloa_code');if(m){code.value=m;unlock(1)}}catch(e){}
+try{const m=self.MB||localStorage.getItem('eloa_code');if(m){code.value=m;unlock(1)}}catch(e){}
 route();
-initSqlJs(SQLCFG).then(S=>{db=new S.Database();db.run(BASE);['clients','commandes','produits','eleves','notes','cours','factures','jours','boutiques'].forEach(n=>TBL[n]=tab(db.exec('SELECT * FROM '+n)));if(!$('vex').hidden&&!pay)show()});
+initSqlJs(SQLCFG).then(S=>{db=new S.Database();db.create_function('LEFT',(t,n)=>t===null?null:String(t).slice(0,n));db.create_function('RIGHT',(t,n)=>t===null?null:n>0?String(t).slice(-n):'');db.create_function('UPPER',t=>t===null?null:String(t).toUpperCase());db.create_function('LOWER',t=>t===null?null:String(t).toLowerCase());db.run(BASE);['clients','commandes','produits','eleves','notes','cours','factures','jours','boutiques'].forEach(n=>TBL[n]=tab(db.exec('SELECT * FROM '+n)));if(!$('vex').hidden&&!pay)show()});
