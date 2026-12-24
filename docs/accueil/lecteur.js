@@ -45,7 +45,7 @@ summary b{font-weight:600}summary span{flex:none;color:var(--gris);font-size:17p
 @media(max-width:1040px){.scene{grid-template-columns:minmax(0,1fr)}.suite{display:none}}
 @media(max-width:700px){.w{width:calc(100% - 32px)}.tete{gap:14px;padding:14px 0}.logo{font-size:23px}.cours{display:none}.tete a.t{margin-left:auto}.scene{width:100%}.cadre{border-radius:0}.pied{flex-direction:column;align-items:stretch;gap:18px;padding:18px 0 24px}.act{display:grid;grid-template-columns:auto 1fr}.b{justify-content:center;padding:8px 18px}.b.v{grid-row:2;grid-column:1/-1}.barre{flex-direction:column;align-items:stretch}.barre input{width:100%}summary{font-size:20px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style><div class="p"><div class="haut"><div class="w tete"><a class="logo" href="/">ELOA<i>.</i></a><p class="cours"></p><a class="t" href="/353465bd-7eff-4f7d-ad0d-9a6ea0e5d4aa">Tous mes cours</a></div>
+</style><div class="p"><div class="haut"><div class="w tete"><a class="logo" href="/">ELOA<i>.</i></a><p class="cours"></p><a class="t" href="/353465bd-7eff-4f7d-ad0d-9a6ea0e5d4aa?mes">Tous mes cours</a></div>
 <div class="w scene"><div class="cadre"><iframe title="La leçon" allow="autoplay; fullscreen; picture-in-picture; clipboard-write" allowfullscreen></iframe><p class="att">La leçon arrive…</p></div><div class="suite"></div></div>
 <div class="w pied"><div><h1></h1><p class="sec"></p></div><div class="act"><button class="b" id="pre">Précédente</button><button class="b v" id="vue"></button><button class="b o" id="nxt">Leçon suivante</button></div></div><div class="av"><i></i></div></div>
 <div class="w tout"><div class="barre"><div><h2>Le programme</h2><p id="nb" aria-live="polite"></p></div><input type="search" id="q" placeholder="Chercher une leçon" aria-label="Chercher une leçon"></div><div id="liste"></div></div></div>`;
@@ -54,7 +54,7 @@ const IC={vu:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12
 let S=[],T=[],i=-1,obs=0;const fr=$('iframe'),cad=$('.cadre'),num=u=>(u.match(/\/(\d+)-?[^/]*$/)||[])[1];
 const doc=async u=>{const r=await fetch(u,{credentials:'include'});if(!r.ok||/\/(login|account)\b/.test(new URL(r.url).pathname))throw r.url;return new DOMParser().parseFromString(await r.text(),'text/html')};
 const lire=d=>{S=[];T=[];const vus={};d.querySelectorAll('a[href*="/p/courses/"]').forEach(a=>{const u=a.getAttribute('href').split(/[?#]/)[0],n=num(u),dt=a.closest('details');if(!n||!dt||vus[n])return;vus[n]=1;
-const t=(a.querySelector('.action-list-item__label')||a).cloneNode(true);t.querySelectorAll('svg,.action-list-item__visual').forEach(x=>x.remove());const sm=dt.querySelector('summary');const s=NOM((sm?.textContent||'').trim());let g=S[S.length-1];if(!g||g.d!==dt){g={d:dt,t:s,l:[]};S.push(g)}
+const t=(a.querySelector('.action-list-item__label')||a).cloneNode(true);t.querySelectorAll('svg.svg-grey-soft').forEach(x=>{const e=x.parentElement;e!==t?e.remove():x.nextSibling&&x.nextSibling.remove()});t.querySelectorAll('svg,.action-list-item__visual').forEach(x=>x.remove());const sm=dt.querySelector('summary');const s=NOM((sm?.textContent||'').trim());let g=S[S.length-1];if(!g||g.d!==dt){g={d:dt,t:s,l:[]};S.push(g)}
 const brut=t.textContent.trim(),x={u,n,t:NOM(brut),vu:!!a.querySelector('.svg-green-bright'),doc:/\.(zip|pdf|sql|docx?|xlsx?|pptx?|txt|rar)$/i.test(brut),k:T.length,g};g.l.push(x);T.push(x)})};
 const chiffre=()=>{const v=T.filter(x=>x.vu).length;$('.av i').style.width=(100*v/T.length)+'%';$('#nb').textContent=(v?v+(v>1?' leçons vues sur ':' leçon vue sur '):'')+T.length+(v?'':' leçons')};
 const ligne=x=>`<button data-k="${x.k}" class="${x.vu?'vu':''}" aria-current="${x.k===i}">${x.vu?IC.vu:x.doc?IC.doc:IC.video}<span>${H(x.t)}</span></button>`;
@@ -81,7 +81,7 @@ const marque=async v=>{const x=T[i];if(x.vu===v)return;x.vu=v;bas();liste();try{
 const va=(k,hist=true)=>{if(!T[k])return;i=k;cad.classList.remove('pret');fr.contentWindow.location.replace(T[k].u);bas();liste();document.title=T[k].t+' – ELOA';if(hist)history.pushState({k},'','?lire='+T[k].n);try{localStorage.setItem('eloa_lire_'+ID,T[k].n)}catch(e){}};
 R.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){va(+b.dataset.k);scrollTo({top:0,behavior:'smooth'})}});
 $('#pre').onclick=()=>va(i-1);$('#vue').onclick=()=>marque(!T[i].vu);
-$('#nxt').onclick=async()=>{const p=marque(true);if(i<T.length-1){await p;va(i+1)}else{await p;location.href='/353465bd-7eff-4f7d-ad0d-9a6ea0e5d4aa'}};
+$('#nxt').onclick=async()=>{const p=marque(true);if(i<T.length-1){await p;va(i+1)}else{await p;location.href='/353465bd-7eff-4f7d-ad0d-9a6ea0e5d4aa?mes'}};
 $('#q').oninput=liste;
 addEventListener('popstate',()=>{const n=new URLSearchParams(location.search).get('lire'),k=T.findIndex(x=>x.n===n);if(k>=0)va(k,false);else location.reload()});
 (async()=>{try{const d=await doc(PRO);lire(d);if(!T.length)throw PRO;$('.cours').textContent=NOM(d.querySelector('h1')?.textContent||'');
