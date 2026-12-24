@@ -28,7 +28,7 @@ document.body.append(h);
 const LIRE=/^([0-9a-f]{8}-|oracle-21c|sql-server-2022-la-haute)/,CACHE=/^02e61694/; // 02e61694 : cours en anglais, encore vide
 const NOM=t=>t.replace(/\(y compris/,' (y compris').replace(/\s+/g,' ').trim();
 const page=async u=>{const r=await fetch(u,{credentials:'include'});if(!r.ok||/\/(login|account)\b/.test(new URL(r.url).pathname))throw 0;return new DOMParser().parseFromString(await r.text(),'text/html')};
-(async()=>{let T=[],ex='';try{const vus={};let u='/p/products';for(let n=0;n<8&&u;n++){const d=await page(u);d.querySelectorAll('.resource').forEach(r=>{const a=r.querySelector('a.resource__title,a[href*="/p/products/"]');if(!a)return;const id=(a.getAttribute('href').match(/\/p\/products\/([^/?#]+)/)||[])[1];if(!id||vus[id])return;vus[id]=1;
+(async()=>{let T=[],ex='';try{const vus={};let u='/p/products';for(let n=0;n<8&&u;n++){const d=await page(u);d.querySelectorAll('.resource').forEach(r=>{const a=r.querySelector('a.resource__title')||r.querySelector('a[href*="/p/products/"]');if(!a)return;const id=(a.getAttribute('href').match(/\/p\/products\/([^/?#]+)/)||[])[1];if(!id||vus[id])return;vus[id]=1;
 const c=r.cloneNode(true);c.querySelectorAll('template,.resource__actions').forEach(x=>x.remove());const m=c.textContent.match(/(\d+)\s+\D{1,14}\s(\d+)\D*\(\s*\d+\s*%/),im=(r.querySelector('.resource__image')?.getAttribute('style')||'').match(/url\(['"]?([^'")]+)/);
 T.push({id,t:NOM(a.textContent),v:m?+m[1]:0,n:m?+m[2]:0,im:im?im[1]:''})});u=[...d.querySelectorAll('turbo-frame[src*="/p/products"]')].map(f=>f.getAttribute('src'))[0]}
 if(!T.length)throw 0}catch(e){return location.replace('/p/products')}
