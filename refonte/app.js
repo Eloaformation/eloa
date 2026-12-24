@@ -34,7 +34,7 @@ function tables(e){for(const [n] of db.exec("SELECT name FROM sqlite_master WHER
 function show(){const e=EX[i],P=e.py;cadre(i);pay=0;vu=i;$('payb').hidden=true;['exo','dem','donnees','attd'].forEach(x=>$(x).hidden=false);
 if(!P&&db)tables(e);
 exq.textContent=P?'print('+e.data.split(' ')[0]+')':'SELECT * FROM '+e.tbls[0];aide1.textContent=P?'Pour regarder les données, ajoute par exemple':'Pour regarder une table, tape par exemple';
-titT.textContent=P?'Les données':e.tbls.length>1?'Les tables':'La table';edT.textContent=P?'Ton code Python':'Ta requête SQL';$('hl').parentNode.style.setProperty('--h',P?'270px':'190px');
+titT.textContent=P?'Les données':e.tbls.length>1?'Les tables':'La table';edT.textContent=P?'Ton code Python':'Ta requête SQL';$('hl').parentNode.style.setProperty('--h',P?'270px':'112px');
 attd.open=false;att_.innerHTML='';creer.hidden=!!P||!(e.v||e.sql);creer.open=false;if((e.v||e.sql)&&!P)ddl.textContent=DDL(e.tbls);
 tag.textContent=(e.lv||'').replace(/^.*? · /,'').replace(/TROIS TABLES|(?<=FUSION )PAR DICTIONNAIRE|RÉCURSIVE|DÉBUTANT/g,x=>x.toLowerCase()).replace('AUTO-JOINTURE','Auto-jointure');if(P)tag.textContent=tag.textContent[0]+tag.textContent.slice(1).toLowerCase();$('d').textContent=e.d;const D=e.desc||DESC;
 schemaTables.innerHTML=P?`<div style="width:100%"><p>${e.dx}</p><pre class="donnees">${H(e.data)}</pre></div>`:db?e.tbls.map(n=>`<div class="tbl"><h3>${n}</h3>${D[n]?`<p>${D[n][0]}</p>`:''}${TBL[n]}${D[n]?'<dl>'+Object.entries(D[n][1]).map(([c,x])=>`<div><dt>${c}</dt><dd>${x}</dd></div>`).join('')+'</dl>':''}</div>`).join(''):'Chargement…';
@@ -55,22 +55,29 @@ const RS=new RegExp(`(--.*)|(N?'(?:[^']|'')*'?)|\\b(${MS})\\b|\\b(\\d+(?:\\.\\d+
 const CO=(x,py)=>{let o='',p=0;for(const m of x.matchAll(py?RP:RS)){o+=H(x.slice(p,m.index))+`<span class="${m[1]?'cm':m[2]?'st':m[3]?'kw':'nb'}">${H(m[0])}</span>`;p=m.index+m[0].length}return o+H(x.slice(p))};
 function color(){$('hl').innerHTML=CO(q.value,isPy(i))+'\n '}
 q.addEventListener('input',color);
+q.addEventListener('input',()=>{clearTimeout(tD);tD=setTimeout(direct,300)});let tD;
 
 // messages
-const vide=()=>{msg.innerHTML=res.innerHTML=vid.innerHTML='';msg.className='';taille()};
+const vide=()=>{msg.innerHTML=res.innerHTML=plus.innerHTML=vid.innerHTML='';res.className='';msg.className='';taille()};
 const taille=()=>{const d=$('dr');d.classList.toggle('long',d.offsetHeight>innerHeight-24)};
 const dis=(c,titre,suite='')=>{msg.className=c;msg.innerHTML=`<div class="tt">${c=='ok'?ic('ok'):c=='ko'?ic('non'):c=='er'?ic('att'):''}${titre}</div>${suite}`;if(c=='er')msg.className='ko';voirSortie()};
 const voirSortie=()=>{taille();const b=msg.getBoundingClientRect();if(b.top>innerHeight-120||b.top<0)msg.scrollIntoView({block:'center'})};
 // vidéo de la solution : docs/video/solution-<clé>.mp4, exercices gratuits seulement (liste SOLV faite par build.js)
 const SOL=e=>{const c=S0.includes(i)?'debutant-'+NUM(i):e.v;return SOLV.includes(c)?`<div class="film fs"><video preload="none" playsinline poster="video/solution-${c}.jpg" src="video/solution-${c}.mp4"></video><button type="button" onclick="const v=this.previousElementSibling;this.style.display='none';v.controls=true;v.play()"><i>${ic('play')}</i><span>Voir la solution en vidéo</span></button></div>`:''};
-const EXPL=e=>`<pre>${CO(e.sf||e.s,e.py)}</pre>${SOL(e)}${e.x?`<div class="expl"><h2>Pourquoi ça marche</h2><ol>${e.x.map(x=>`<li>${x}</li>`).join('')}</ol></div>`:''}`;
+const CODE=e=>`<pre>${CO(e.sf||e.s,e.py)}</pre>`,SUITE=e=>`${SOL(e)}${e.x?`<div class="expl"><h2>Pourquoi ça marche</h2><ol>${e.x.map(x=>`<li>${x}</li>`).join('')}</ol></div>`:''}`,EXPL=e=>CODE(e)+SUITE(e);
+// le résultat de l'élève, toujours juste sous l'éditeur
+const RES=(r,t='Ton résultat')=>`<h2>${t}</h2>${tab(r)}`;
+// pendant la frappe : on montre le résultat d'un SELECT dès qu'il est valide, sans dire s'il est juste (c'est le rôle du bouton Exécuter)
+function direct(){const e=EX[i];if(!e||e.py||!db||pay)return;const x=q.value;msg.innerHTML=plus.innerHTML=vid.innerHTML='';msg.className='';
+if(!/^\s*(--.*\n\s*)*(select|with)\b/i.test(x)||/\b(insert|update|delete|drop|create|alter|replace)\s+(into|from|table|view|index|\w+\s+set)\b/i.test(x)||/\bwith\b[\s\S]*\bunion\b/i.test(x)||!/\bfrom\s+\S/i.test(x)){res.innerHTML='';return taille()}
+try{res.innerHTML=RES(db.exec(TSQL(x)));res.className=''}catch(_){if(res.innerHTML)res.className='vieux'}taille()}
 function video(e){vid.innerHTML=e.vl?`<div class="vid"><h2>La leçon qui explique ça</h2><p>Olivier te montre « ${e.le} » pas à pas, ${e.py?'en Python':'dans SQL Server'}.</p><a class="b" href="${e.vl}" target="_blank" rel="noopener">${ic('play')}Voir la leçon</a>${e.vlf?`<p>Cette leçon est gratuite. Elle fait partie du cours <a href="${e.lk}" target="_blank" rel="noopener">${e.lkn}</a>.</p>`:`<p>Elle est réservée aux élèves du cours <a href="${e.lk}" target="_blank" rel="noopener">${e.lkn}</a>${e.lkd===''?'':' ('+(e.lkd||'188 leçons, 10 heures')+')'}. Pas encore élève ? <a href="${e.vg}" target="_blank" rel="noopener">Regarde un extrait gratuit : ${e.vgt}</a>.</p>`}</div>`:`<div class="vid"><h2>Pour aller plus loin</h2><p>Le cours complet : ${e.lkn}.</p><a class="b" href="${e.lk}" target="_blank" rel="noopener">Voir le cours</a></div>`;taille()}
 function reussi(){if(!done[i]){done[i]=1;xp+=100}save();list()}
-function hint(){res.innerHTML=vid.innerHTML='';dis('','Indice',`<p>${H(EX[i].h)}</p>`)}
-function corr(){const e=EX[i];if(!e.py&&!db)return;res.innerHTML=e.py?'':tab(db.exec(TSQL(e.s)));dis('','La correction',EXPL(e));video(e)}
+function hint(){plus.innerHTML=vid.innerHTML='';dis('','Indice',`<p>${H(EX[i].h)}</p>`)}
+function corr(){const e=EX[i];if(!e.py&&!db)return;res.className='';res.innerHTML=e.py?'':RES(db.exec(TSQL(e.s)),'Le résultat');plus.innerHTML=SUITE(e);dis('','La correction',CODE(e));video(e)}
 function att(){const e=EX[i];if(e.py){att_.innerHTML='<pre>'+H(e.fn+'('+e.tests[0][0].replace(/^\(|,?\)$/g,'')+')\n→ '+e.tests[0][1].replace(/([,:])(?! )/g,'$1 '))+'</pre>';return}if(db)att_.innerHTML=tab(db.exec(TSQL(e.s)))}
-function run(){const e=EX[i];if(e.py)return runPy();if(!db)return;vid.innerHTML='';try{const r=db.exec(TSQL(q.value)),A=norm(db.exec(TSQL(e.s)),e.ord),bon=norm(r,e.ord)==A;res.innerHTML=tab(r);const voir=q.value.match(/^\s*select\s+(?:top\s*\(?\d+\)?\s+)?\*\s+from\s+(?:dbo\.)?\[?(\w+)\]?\s*;?\s*$/i);
-if(bon){reussi();dis('ok','C\'est juste !',e.x?`<p>Compare avec la correction.</p>${EXPL(e)}`:'');video(e)}else if(voir)dis('','La table '+H(voir[1]),"<p>Voici ses données. À toi d'écrire la requête demandée.</p>");else dis('ko','Pas encore','<p>Ta requête fonctionne, mais le résultat n\'est pas celui demandé. Le voici :</p>')}catch(x){res.innerHTML='';dis('er','La requête ne passe pas',`<p><code>${H(x.message)}</code></p>`)}taille()}
+function run(){const e=EX[i];if(e.py)return runPy();if(!db)return;clearTimeout(tD);vid.innerHTML=plus.innerHTML='';res.className='';try{const r=db.exec(TSQL(q.value)),A=norm(db.exec(TSQL(e.s)),e.ord),bon=norm(r,e.ord)==A;res.innerHTML=RES(r);const voir=q.value.match(/^\s*select\s+(?:top\s*\(?\d+\)?\s+)?\*\s+from\s+(?:dbo\.)?\[?(\w+)\]?\s*;?\s*$/i);
+if(bon){reussi();dis('ok','C\'est juste !');plus.innerHTML=e.x?`<h2>La correction</h2>${EXPL(e)}`:'';video(e)}else if(voir)dis('','La table '+H(voir[1]),"<p>Voici ses données. À toi d'écrire la requête demandée.</p>");else dis('ko','Pas encore','<p>Ta requête fonctionne, mais le résultat n\'est pas celui demandé. Le voici :</p>')}catch(x){res.innerHTML='';dis('er','La requête ne passe pas',`<p><code>${H(x.message)}</code></p>`)}taille()}
 
 // ————— membres —————
 const b64=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));

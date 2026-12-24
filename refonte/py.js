@@ -1,5 +1,5 @@
 function pyOn(){if(W)return;prete=0;W=new Worker(URL.createObjectURL(new Blob([WSRC],{type:'text/javascript'})));W.onmessage=m=>{if(m.data.pret)prete=1}}
-async function runPy(){const e=EX[i],k=i;pyOn();vid.innerHTML='';res.innerHTML='';dis('att',prete?'Ton code tourne…':'Je prépare Python…',prete?'':'<p>La première fois, ça prend quelques secondes.</p>');
+async function runPy(){const e=EX[i],k=i;pyOn();vid.innerHTML=plus.innerHTML='';res.innerHTML='';dis('att',prete?'Ton code tourne…':'Je prépare Python…',prete?'':'<p>La première fois, ça prend quelques secondes.</p>');
  const w=W;const r=await new Promise(ok=>{let t;const go=()=>{prete=1;dis('att','Ton code tourne…');w.postMessage({code:q.value,data:e.data,fn:e.fn,tests:e.tests,moteur:MOTEUR});t=setTimeout(()=>{w.terminate();W=null;ok({long:1})},10000)};w.onmessage=m=>{if(m.data.pret)go();else{clearTimeout(t);ok(m.data)}};w.onerror=()=>ok({panne:1});if(prete)go()});
  if(k!=i||pay||$('vex').hidden)return;const out=r.out?'<p>Ce que ton code affiche :</p><pre>'+H(r.out)+'</pre>':'';
  if(r.panne){W=null;return dis('er',"Python n'a pas pu se charger","<p>Vérifie ta connexion, puis réessaie.</p>")}

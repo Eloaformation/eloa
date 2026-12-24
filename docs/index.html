@@ -92,7 +92,7 @@ code{font-family:var(--mono);font-size:.9em;overflow-wrap:anywhere}
 .kw{color:#8cc8ff}.st{color:#ffb491}.nb{color:#ffd77a}.cm{color:#98a1c6;font-style:italic}
 .act{display:flex;flex-wrap:wrap;gap:6px 8px;padding:12px;border-top:1px solid #ffffff24}.act button:not(.b){min-height:48px;padding:6px 14px;background:none;border:0;border-radius:6px;color:#fff;font-weight:500}.act button:not(.b):hover{background:#ffffff1c}.act #suiv{margin-left:auto}
 .astuce{font-size:16px;color:var(--gris);margin-top:12px}
-.sortie{margin-top:20px}.sortie:empty{display:none}#msg{font-size:18px}#msg:empty,#res:empty,#vid:empty{display:none}
+.sortie{margin-top:20px}.sortie:empty{display:none}#msg{font-size:18px}#msg:empty,#res:empty,#vid:empty,#plus:empty{display:none}#res.vieux{opacity:.4}#plus{margin-top:24px}.dr:has(#res:not(:empty)) .astuce{display:none}
 #msg .tt{display:flex;gap:10px;align-items:center;font-size:23px;font-weight:700;line-height:1.2}#msg .tt .i{width:26px;height:26px}#msg.ok .tt{color:var(--ok)}#msg.ko .tt{color:#b9320c}#msg p{margin-top:6px}
 #res{margin-top:14px}.expl ol{margin:0;padding-left:22px;font-size:17px}.expl li{margin-bottom:8px}.expl h2{margin-top:20px}
 .vid{margin-top:22px;background:var(--c);color:#fff;padding:22px 24px;border-radius:8px}.vid h2{font-size:23px;margin:0 0 6px}.vid .b{margin-top:16px;background:#fff;color:var(--nuit)}.vid .b:hover{background:#eef1ff}.vid .b+p{margin-top:14px;font-size:16px}
@@ -135,7 +135,7 @@ code{font-family:var(--mono);font-size:.9em;overflow-wrap:anywhere}
 <div id="exo"><div class="ed"><label for="q"><b id="edT">Ta requête</b><span>Ctrl + Entrée pour exécuter</span></label><div class="zone"><pre id="hl" aria-hidden="true"></pre><textarea id="q" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></div>
 <div class="act"><button class="b" type="button" onclick="run()"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>Exécuter</button><button type="button" onclick="hint()">Indice</button><button type="button" onclick="corr()">Voir la correction</button><button type="button" id="suiv" onclick="nxt()">Suivant</button></div></div>
 <p class="astuce"><span id="aide1"></span> <code id="exq"></code></p>
-<div class="sortie" aria-live="polite"><div id="msg"></div><div id="res"></div><div id="vid"></div></div></div>
+<div class="sortie" aria-live="polite"><div id="msg"></div><div id="res"></div><div id="plus"></div><div id="vid"></div></div></div>
 <div class="offre" id="payb" hidden><h2 id="payH"></h2><p>Pour écrire ta réponse, la faire corriger et lire la solution expliquée, deviens membre.</p><strong>9 $ <small>par mois</small></strong><p>Tous les cours vidéo et les exercices avancés sont compris. Les 3 premiers jours sont gratuits, sans carte bancaire.</p><br><a class="b" href="https://cours.eloaformation.com/p/join">Essayer gratuitement</a>
 <div class="deja"><b>Tu es déjà membre ?</b><p>Le bouton qui ouvre tout est dans ton espace, dans le cours « Exercices SQL et Python ».</p><a class="b c" href="https://cours.eloaformation.com/view/courses/exercices-sql-et-python">Aller dans mon espace</a>
 <details><summary>J'ai un code</summary><form onsubmit="event.preventDefault();unlock()"><div><input id="code" aria-label="Ton code membre" placeholder="Ton code membre" autocomplete="off"><button class="b c" type="submit">Ouvrir les exercices</button></div><div id="cmsg" role="status"></div></form></details></div></div>
@@ -296,7 +296,7 @@ function tables(e){for(const [n] of db.exec("SELECT name FROM sqlite_master WHER
 function show(){const e=EX[i],P=e.py;cadre(i);pay=0;vu=i;$('payb').hidden=true;['exo','dem','donnees','attd'].forEach(x=>$(x).hidden=false);
 if(!P&&db)tables(e);
 exq.textContent=P?'print('+e.data.split(' ')[0]+')':'SELECT * FROM '+e.tbls[0];aide1.textContent=P?'Pour regarder les données, ajoute par exemple':'Pour regarder une table, tape par exemple';
-titT.textContent=P?'Les données':e.tbls.length>1?'Les tables':'La table';edT.textContent=P?'Ton code Python':'Ta requête SQL';$('hl').parentNode.style.setProperty('--h',P?'270px':'190px');
+titT.textContent=P?'Les données':e.tbls.length>1?'Les tables':'La table';edT.textContent=P?'Ton code Python':'Ta requête SQL';$('hl').parentNode.style.setProperty('--h',P?'270px':'112px');
 attd.open=false;att_.innerHTML='';creer.hidden=!!P||!(e.v||e.sql);creer.open=false;if((e.v||e.sql)&&!P)ddl.textContent=DDL(e.tbls);
 tag.textContent=(e.lv||'').replace(/^.*? · /,'').replace(/TROIS TABLES|(?<=FUSION )PAR DICTIONNAIRE|RÉCURSIVE|DÉBUTANT/g,x=>x.toLowerCase()).replace('AUTO-JOINTURE','Auto-jointure');if(P)tag.textContent=tag.textContent[0]+tag.textContent.slice(1).toLowerCase();$('d').textContent=e.d;const D=e.desc||DESC;
 schemaTables.innerHTML=P?`<div style="width:100%"><p>${e.dx}</p><pre class="donnees">${H(e.data)}</pre></div>`:db?e.tbls.map(n=>`<div class="tbl"><h3>${n}</h3>${D[n]?`<p>${D[n][0]}</p>`:''}${TBL[n]}${D[n]?'<dl>'+Object.entries(D[n][1]).map(([c,x])=>`<div><dt>${c}</dt><dd>${x}</dd></div>`).join('')+'</dl>':''}</div>`).join(''):'Chargement…';
@@ -317,22 +317,29 @@ const RS=new RegExp(`(--.*)|(N?'(?:[^']|'')*'?)|\\b(${MS})\\b|\\b(\\d+(?:\\.\\d+
 const CO=(x,py)=>{let o='',p=0;for(const m of x.matchAll(py?RP:RS)){o+=H(x.slice(p,m.index))+`<span class="${m[1]?'cm':m[2]?'st':m[3]?'kw':'nb'}">${H(m[0])}</span>`;p=m.index+m[0].length}return o+H(x.slice(p))};
 function color(){$('hl').innerHTML=CO(q.value,isPy(i))+'\n '}
 q.addEventListener('input',color);
+q.addEventListener('input',()=>{clearTimeout(tD);tD=setTimeout(direct,300)});let tD;
 
 // messages
-const vide=()=>{msg.innerHTML=res.innerHTML=vid.innerHTML='';msg.className='';taille()};
+const vide=()=>{msg.innerHTML=res.innerHTML=plus.innerHTML=vid.innerHTML='';res.className='';msg.className='';taille()};
 const taille=()=>{const d=$('dr');d.classList.toggle('long',d.offsetHeight>innerHeight-24)};
 const dis=(c,titre,suite='')=>{msg.className=c;msg.innerHTML=`<div class="tt">${c=='ok'?ic('ok'):c=='ko'?ic('non'):c=='er'?ic('att'):''}${titre}</div>${suite}`;if(c=='er')msg.className='ko';voirSortie()};
 const voirSortie=()=>{taille();const b=msg.getBoundingClientRect();if(b.top>innerHeight-120||b.top<0)msg.scrollIntoView({block:'center'})};
 // vidéo de la solution : docs/video/solution-<clé>.mp4, exercices gratuits seulement (liste SOLV faite par build.js)
 const SOL=e=>{const c=S0.includes(i)?'debutant-'+NUM(i):e.v;return SOLV.includes(c)?`<div class="film fs"><video preload="none" playsinline poster="video/solution-${c}.jpg" src="video/solution-${c}.mp4"></video><button type="button" onclick="const v=this.previousElementSibling;this.style.display='none';v.controls=true;v.play()"><i>${ic('play')}</i><span>Voir la solution en vidéo</span></button></div>`:''};
-const EXPL=e=>`<pre>${CO(e.sf||e.s,e.py)}</pre>${SOL(e)}${e.x?`<div class="expl"><h2>Pourquoi ça marche</h2><ol>${e.x.map(x=>`<li>${x}</li>`).join('')}</ol></div>`:''}`;
+const CODE=e=>`<pre>${CO(e.sf||e.s,e.py)}</pre>`,SUITE=e=>`${SOL(e)}${e.x?`<div class="expl"><h2>Pourquoi ça marche</h2><ol>${e.x.map(x=>`<li>${x}</li>`).join('')}</ol></div>`:''}`,EXPL=e=>CODE(e)+SUITE(e);
+// le résultat de l'élève, toujours juste sous l'éditeur
+const RES=(r,t='Ton résultat')=>`<h2>${t}</h2>${tab(r)}`;
+// pendant la frappe : on montre le résultat d'un SELECT dès qu'il est valide, sans dire s'il est juste (c'est le rôle du bouton Exécuter)
+function direct(){const e=EX[i];if(!e||e.py||!db||pay)return;const x=q.value;msg.innerHTML=plus.innerHTML=vid.innerHTML='';msg.className='';
+if(!/^\s*(--.*\n\s*)*(select|with)\b/i.test(x)||/\b(insert|update|delete|drop|create|alter|replace)\s+(into|from|table|view|index|\w+\s+set)\b/i.test(x)||/\bwith\b[\s\S]*\bunion\b/i.test(x)||!/\bfrom\s+\S/i.test(x)){res.innerHTML='';return taille()}
+try{res.innerHTML=RES(db.exec(TSQL(x)));res.className=''}catch(_){if(res.innerHTML)res.className='vieux'}taille()}
 function video(e){vid.innerHTML=e.vl?`<div class="vid"><h2>La leçon qui explique ça</h2><p>Olivier te montre « ${e.le} » pas à pas, ${e.py?'en Python':'dans SQL Server'}.</p><a class="b" href="${e.vl}" target="_blank" rel="noopener">${ic('play')}Voir la leçon</a>${e.vlf?`<p>Cette leçon est gratuite. Elle fait partie du cours <a href="${e.lk}" target="_blank" rel="noopener">${e.lkn}</a>.</p>`:`<p>Elle est réservée aux élèves du cours <a href="${e.lk}" target="_blank" rel="noopener">${e.lkn}</a>${e.lkd===''?'':' ('+(e.lkd||'188 leçons, 10 heures')+')'}. Pas encore élève ? <a href="${e.vg}" target="_blank" rel="noopener">Regarde un extrait gratuit : ${e.vgt}</a>.</p>`}</div>`:`<div class="vid"><h2>Pour aller plus loin</h2><p>Le cours complet : ${e.lkn}.</p><a class="b" href="${e.lk}" target="_blank" rel="noopener">Voir le cours</a></div>`;taille()}
 function reussi(){if(!done[i]){done[i]=1;xp+=100}save();list()}
-function hint(){res.innerHTML=vid.innerHTML='';dis('','Indice',`<p>${H(EX[i].h)}</p>`)}
-function corr(){const e=EX[i];if(!e.py&&!db)return;res.innerHTML=e.py?'':tab(db.exec(TSQL(e.s)));dis('','La correction',EXPL(e));video(e)}
+function hint(){plus.innerHTML=vid.innerHTML='';dis('','Indice',`<p>${H(EX[i].h)}</p>`)}
+function corr(){const e=EX[i];if(!e.py&&!db)return;res.className='';res.innerHTML=e.py?'':RES(db.exec(TSQL(e.s)),'Le résultat');plus.innerHTML=SUITE(e);dis('','La correction',CODE(e));video(e)}
 function att(){const e=EX[i];if(e.py){att_.innerHTML='<pre>'+H(e.fn+'('+e.tests[0][0].replace(/^\(|,?\)$/g,'')+')\n→ '+e.tests[0][1].replace(/([,:])(?! )/g,'$1 '))+'</pre>';return}if(db)att_.innerHTML=tab(db.exec(TSQL(e.s)))}
-function run(){const e=EX[i];if(e.py)return runPy();if(!db)return;vid.innerHTML='';try{const r=db.exec(TSQL(q.value)),A=norm(db.exec(TSQL(e.s)),e.ord),bon=norm(r,e.ord)==A;res.innerHTML=tab(r);const voir=q.value.match(/^\s*select\s+(?:top\s*\(?\d+\)?\s+)?\*\s+from\s+(?:dbo\.)?\[?(\w+)\]?\s*;?\s*$/i);
-if(bon){reussi();dis('ok','C\'est juste !',e.x?`<p>Compare avec la correction.</p>${EXPL(e)}`:'');video(e)}else if(voir)dis('','La table '+H(voir[1]),"<p>Voici ses données. À toi d'écrire la requête demandée.</p>");else dis('ko','Pas encore','<p>Ta requête fonctionne, mais le résultat n\'est pas celui demandé. Le voici :</p>')}catch(x){res.innerHTML='';dis('er','La requête ne passe pas',`<p><code>${H(x.message)}</code></p>`)}taille()}
+function run(){const e=EX[i];if(e.py)return runPy();if(!db)return;clearTimeout(tD);vid.innerHTML=plus.innerHTML='';res.className='';try{const r=db.exec(TSQL(q.value)),A=norm(db.exec(TSQL(e.s)),e.ord),bon=norm(r,e.ord)==A;res.innerHTML=RES(r);const voir=q.value.match(/^\s*select\s+(?:top\s*\(?\d+\)?\s+)?\*\s+from\s+(?:dbo\.)?\[?(\w+)\]?\s*;?\s*$/i);
+if(bon){reussi();dis('ok','C\'est juste !');plus.innerHTML=e.x?`<h2>La correction</h2>${EXPL(e)}`:'';video(e)}else if(voir)dis('','La table '+H(voir[1]),"<p>Voici ses données. À toi d'écrire la requête demandée.</p>");else dis('ko','Pas encore','<p>Ta requête fonctionne, mais le résultat n\'est pas celui demandé. Le voici :</p>')}catch(x){res.innerHTML='';dis('er','La requête ne passe pas',`<p><code>${H(x.message)}</code></p>`)}taille()}
 
 // ————— membres —————
 const b64=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
@@ -372,7 +379,7 @@ def _jouer(m):
 json.dumps(_jouer(json.loads(M)))
 `;
 function pyOn(){if(W)return;prete=0;W=new Worker(URL.createObjectURL(new Blob([WSRC],{type:'text/javascript'})));W.onmessage=m=>{if(m.data.pret)prete=1}}
-async function runPy(){const e=EX[i],k=i;pyOn();vid.innerHTML='';res.innerHTML='';dis('att',prete?'Ton code tourne…':'Je prépare Python…',prete?'':'<p>La première fois, ça prend quelques secondes.</p>');
+async function runPy(){const e=EX[i],k=i;pyOn();vid.innerHTML=plus.innerHTML='';res.innerHTML='';dis('att',prete?'Ton code tourne…':'Je prépare Python…',prete?'':'<p>La première fois, ça prend quelques secondes.</p>');
  const w=W;const r=await new Promise(ok=>{let t;const go=()=>{prete=1;dis('att','Ton code tourne…');w.postMessage({code:q.value,data:e.data,fn:e.fn,tests:e.tests,moteur:MOTEUR});t=setTimeout(()=>{w.terminate();W=null;ok({long:1})},10000)};w.onmessage=m=>{if(m.data.pret)go();else{clearTimeout(t);ok(m.data)}};w.onerror=()=>ok({panne:1});if(prete)go()});
  if(k!=i||pay||$('vex').hidden)return;const out=r.out?'<p>Ce que ton code affiche :</p><pre>'+H(r.out)+'</pre>':'';
  if(r.panne){W=null;return dis('er',"Python n'a pas pu se charger","<p>Vérifie ta connexion, puis réessaie.</p>")}
