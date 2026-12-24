@@ -1,6 +1,6 @@
 // L'élève a déjà ce cours (abonnement, essai ou achat) : le bouton d'achat devient « Ouvrir le cours »
-(()=>{let n=0;const essai=()=>{const s=document.getElementById('eloa-cours');if(!s)return false;
-const p=[...document.querySelectorAll('a[href]')].filter(a=>!s.contains(a)).map(a=>[a,a.getAttribute('href')]);
+(()=>{let n=0;const essai=()=>{const b=document.getElementById('eloa-cours');if(!b)return false;const s=b.shadowRoot||b;if(!s.querySelector('a[href*="/buy"]'))return false;
+const p=[...document.querySelectorAll('a[href]')].filter(a=>!b.contains(a)).map(a=>[a,a.getAttribute('href')]);
 if(p.some(x=>/\/buy(\?|$)/.test(x[1])))return true;
 const c=p.find(x=>/^(https:\/\/cours\.eloaformation\.com)?\/p\/courses\//.test(x[1])&&/^(start|view|continue|resume|commencer|voir|continuer|reprendre) /i.test(x[0].textContent.trim()));if(!c)return false;
 s.querySelectorAll('a[href*="/buy"]').forEach(a=>{a.href=c[1];a.textContent='Ouvrir le cours'});
