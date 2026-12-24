@@ -9,7 +9,7 @@ async function runPy(){const e=EX[i],k=i;pyOn();vid.innerHTML=plus.innerHTML='';
  if(r.faux)return dis('ko','Pas encore','<p>'+(r.test?'Ta fonction marche sur l\'exemple, mais pas sur ce test :':'Sur l\'exemple :')+'</p><pre>'+H(r.appel)+'\n\nTa réponse : '+H(r.recu)+'\nOn attend  : '+H(r.attendu)+'</pre>'+out);
  reussi();dis('ok','C\'est juste !','<p>'+r.ok+' tests réussis sur '+e.tests.length+'. Le résultat :</p><pre>'+H(r.recu)+'</pre>'+out+'<p>Compare avec la correction.</p>'+EXPL(e));video(e)}
 // confort de saisie : Ctrl+Entrée, et en Python la tabulation et le retrait automatique
-q.addEventListener('keydown',ev=>{if((ev.ctrlKey||ev.metaKey)&&ev.key=='Enter'){ev.preventDefault();return run()}if(!isPy(i)||pay)return;const a=q.selectionStart,v=q.value,put=x=>{ev.preventDefault();q.setRangeText(x,a,q.selectionEnd,'end');color()};if(ev.key=='Tab'&&!ev.shiftKey)put('    ');else if(ev.key=='Enter'){const l=v.slice(v.lastIndexOf('\n',a-1)+1,a);put('\n'+l.match(/^ */)[0]+(/:\s*$/.test(l)?'    ':''))}});
+q.addEventListener('keydown',ev=>{if(ev.key=='F5'||(ev.ctrlKey||ev.metaKey)&&ev.key=='Enter'){ev.preventDefault();return run()}if(!isPy(i)||pay)return;const a=q.selectionStart,v=q.value,put=x=>{ev.preventDefault();q.setRangeText(x,a,q.selectionEnd,'end');color()};if(ev.key=='Tab'&&!ev.shiftKey)put('    ');else if(ev.key=='Enter'){const l=v.slice(v.lastIndexOf('\n',a-1)+1,a);put('\n'+l.match(/^ */)[0]+(/:\s*$/.test(l)?'    ':''))}});
 addEventListener('hashchange',()=>{if(isPy(i)&&!pay&&!$('vex').hidden)pyOn()});
 
 // l'image d'accueil : la jointure de l'exercice 1

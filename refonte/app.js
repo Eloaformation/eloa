@@ -33,8 +33,8 @@ function cadre(k){const e=E(k);if(vu>=0&&!pay&&EX[vu])BR[vu]=q.value;$('vaccueil
 function tables(e){for(const [n] of db.exec("SELECT name FROM sqlite_master WHERE type='table'")[0]?.values||[])db.run('DROP TABLE "'+n+'"');db.run(e.sql||BASE);for(const n of e.tbls)TBL[n]=tab(db.exec('SELECT * FROM '+n))}
 function show(){const e=EX[i],P=e.py;cadre(i);pay=0;vu=i;$('payb').hidden=true;['exo','dem','donnees','attd'].forEach(x=>$(x).hidden=false);
 if(!P&&db)tables(e);
-exq.textContent=P?'print('+e.data.split(' ')[0]+')':'SELECT * FROM '+e.tbls[0];aide1.textContent=P?'Pour regarder les données, ajoute par exemple':'Pour regarder une table, tape par exemple';
-titT.textContent=P?'Les données':e.tbls.length>1?'Les tables':'La table';edT.textContent=P?'Ton code Python':'Ta requête SQL';$('hl').parentNode.style.setProperty('--h',P?'270px':'112px');
+exq.textContent='print('+(P?e.data.split(' ')[0]:'')+')';aide1.textContent='Pour regarder les données, ajoute par exemple';exq.parentNode.hidden=!P;
+titT.textContent=P?'Les données':e.tbls.length>1?'Les tables':'La table';edT.textContent=P?'Ton code Python':'Ta requête SQL';$('hl').parentNode.style.setProperty('--h',P?'270px':'126px');
 attd.open=false;att_.innerHTML='';creer.hidden=!!P||!(e.v||e.sql);creer.open=false;if((e.v||e.sql)&&!P)ddl.textContent=DDL(e.tbls);
 tag.textContent=(e.lv||'').replace(/^.*? · /,'').replace(/TROIS TABLES|(?<=FUSION )PAR DICTIONNAIRE|RÉCURSIVE|DÉBUTANT/g,x=>x.toLowerCase()).replace('AUTO-JOINTURE','Auto-jointure');if(P)tag.textContent=tag.textContent[0]+tag.textContent.slice(1).toLowerCase();$('d').textContent=e.d;const D=e.desc||DESC;
 schemaTables.innerHTML=P?`<div style="width:100%"><p>${e.dx}</p><pre class="donnees">${H(e.data)}</pre></div>`:db?e.tbls.map(n=>`<div class="tbl"><h3>${n}</h3>${D[n]?`<p>${D[n][0]}</p>`:''}${TBL[n]}${D[n]?'<dl>'+Object.entries(D[n][1]).map(([c,x])=>`<div><dt>${c}</dt><dd>${x}</dd></div>`).join('')+'</dl>':''}</div>`).join(''):'Chargement…';
@@ -53,31 +53,53 @@ function tab(r){if(!r.length)return'<p>Aucune ligne.</p>';return'<div class="tw"
 const MS='SELECT|FROM|WHERE|GROUP|ORDER|BY|HAVING|INNER|LEFT|RIGHT|FULL|OUTER|CROSS|JOIN|ON|AS|AND|OR|NOT|IN|EXISTS|IS|NULL|CASE|WHEN|THEN|ELSE|END|WITH|UNION|ALL|DISTINCT|TOP|OVER|PARTITION|ROWS|BETWEEN|PRECEDING|FOLLOWING|CURRENT|ROW|UNBOUNDED|DESC|ASC|LIKE|COUNT|SUM|AVG|MIN|MAX|COALESCE|ISNULL|LAG|LEAD|RANK|DENSE_RANK|ROW_NUMBER|CREATE|TABLE|INSERT|INTO|VALUES|LIMIT',MP='def|return|for|in|if|elif|else|while|not|and|or|is|None|True|False|import|from|as|with|try|except|break|continue|pass|lambda|yield|class|print|len|range|sum|sorted|set|dict|list|max|min|enumerate|zip|str|int';
 const RS=new RegExp(`(--.*)|(N?'(?:[^']|'')*'?)|\\b(${MS})\\b|\\b(\\d+(?:\\.\\d+)?)\\b`,'gi'),RP=new RegExp(`(#.*)|("(?:[^"\\\\\\n]|\\\\.)*"?|'(?:[^'\\\\\\n]|\\\\.)*'?)|\\b(${MP})\\b|\\b(\\d+(?:\\.\\d+)?)\\b`,'g');
 const CO=(x,py)=>{let o='',p=0;for(const m of x.matchAll(py?RP:RS)){o+=H(x.slice(p,m.index))+`<span class="${m[1]?'cm':m[2]?'st':m[3]?'kw':'nb'}">${H(m[0])}</span>`;p=m.index+m[0].length}return o+H(x.slice(p))};
-function color(){$('hl').innerHTML=CO(q.value,isPy(i))+'\n '}
+function color(){$('hl').innerHTML=q.value.split('\n').map(x=>`<span class="ln">${CO(x,isPy(i))||' '}</span>`).join('');$('er').innerHTML=''}
 q.addEventListener('input',color);
-q.addEventListener('input',()=>{clearTimeout(tD);tD=setTimeout(direct,300)});let tD;
 
 // messages
-const vide=()=>{msg.innerHTML=res.innerHTML=plus.innerHTML=vid.innerHTML='';res.className='';msg.className='';taille()};
+const vide=()=>{const e=EX[i];msg.innerHTML=plus.innerHTML=vid.innerHTML=mes.innerHTML=stat.innerHTML='';msg.className='';fen.classList.toggle('py',!!e.py);res.innerHTML=`<p class="rien">${e.py?'Écris ta fonction, puis clique sur Exécuter.':`Écris ta requête, puis clique sur Exécuter. Pour regarder une table, tape par exemple <code>SELECT * FROM ${e.tbls[0]}</code>.`}</p>`;onglet(0);taille()};
+const onglet=n=>{fen.classList.toggle('ms',!!n);[oR,oM].forEach((b,k)=>b.setAttribute('aria-selected',k==n))};
 const taille=()=>{const d=$('dr');d.classList.toggle('long',d.offsetHeight>innerHeight-24)};
 const dis=(c,titre,suite='')=>{msg.className=c;msg.innerHTML=`<div class="tt">${c=='ok'?ic('ok'):c=='ko'?ic('non'):c=='er'?ic('att'):''}${titre}</div>${suite}`;if(c=='er')msg.className='ko';voirSortie()};
-const voirSortie=()=>{taille();const b=msg.getBoundingClientRect();if(b.top>innerHeight-120||b.top<0)msg.scrollIntoView({block:'center'})};
+const voirSortie=()=>{taille();const b=fen.getBoundingClientRect();if(b.bottom>innerHeight||b.top<0)scrollBy({top:b.height>innerHeight-40?b.top-20:b.bottom-innerHeight+20,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
 // vidéo de la solution : docs/video/solution-<clé>.mp4, exercices gratuits seulement (liste SOLV faite par build.js)
 const SOL=e=>{const c=S0.includes(i)?'debutant-'+NUM(i):e.v;return SOLV.includes(c)?`<div class="film fs"><video preload="none" playsinline poster="video/solution-${c}.jpg" src="video/solution-${c}.mp4"></video><button type="button" onclick="const v=this.previousElementSibling;this.style.display='none';v.controls=true;v.play()"><i>${ic('play')}</i><span>Voir la solution en vidéo</span></button></div>`:''};
 const CODE=e=>`<pre>${CO(e.sf||e.s,e.py)}</pre>`,SUITE=e=>`${SOL(e)}${e.x?`<div class="expl"><h2>Pourquoi ça marche</h2><ol>${e.x.map(x=>`<li>${x}</li>`).join('')}</ol></div>`:''}`,EXPL=e=>CODE(e)+SUITE(e);
-// le résultat de l'élève, toujours juste sous l'éditeur
-const RES=(r,t='Ton résultat')=>`<h2>${t}</h2>${tab(r)}`;
-// pendant la frappe : on montre le résultat d'un SELECT dès qu'il est valide, sans dire s'il est juste (c'est le rôle du bouton Exécuter)
-function direct(){const e=EX[i];if(!e||e.py||!db||pay)return;const x=q.value;msg.innerHTML=plus.innerHTML=vid.innerHTML='';msg.className='';
-if(!/^\s*(--.*\n\s*)*(select|with)\b/i.test(x)||/\b(insert|update|delete|drop|create|alter|replace)\s+(into|from|table|view|index|\w+\s+set)\b/i.test(x)||/\bwith\b[\s\S]*\bunion\b/i.test(x)||!/\bfrom\s+\S/i.test(x)){res.innerHTML='';return taille()}
-try{res.innerHTML=RES(db.exec(TSQL(x)));res.className=''}catch(_){if(res.innerHTML)res.className='vieux'}taille()}
+// fenêtre de résultat, sur le modèle de Management Studio : grille numérotée, messages, barre d'état
+const grille=r=>r.length?r.map(t=>`<div class="tw"><table><tr><th></th>${t.columns.map(c=>`<th>${H(c)}</th>`).join('')}</tr>${t.values.map((v,n)=>`<tr><td>${n+1}</td>${v.map(x=>x===null?'<td class="nu">NULL</td>':`<td>${H(x)}</td>`).join('')}</tr>`).join('')}</table></div>`).join(''):'<p class="rien">Aucune ligne.</p>';
+const lignes=n=>n+' ligne'+(n>1?'s':'');
+const succes=r=>{const n=r.reduce((s,t)=>s+t.values.length,0);res.innerHTML=grille(r);mes.innerHTML=`<p>(${lignes(n)} affectée${n>1?'s':''})</p>`;stat.className='';stat.innerHTML=`<span>Requête exécutée avec succès.</span><span>${lignes(n)}</span>`;onglet(0)};
+// erreurs du moteur, dites comme SQL Server
+const dist=(a,b)=>{let p=[...Array(b.length+1).keys()];for(let x=1;x<=a.length;x++){const c=[x];for(let y=1;y<=b.length;y++)c[y]=Math.min(p[y]+1,c[y-1]+1,p[y-1]+(a[x-1]!=b[y-1]));p=c}return p[b.length]};
+const proche=(m,L)=>{const M=m.toUpperCase();let o='',d=M.length>4?3:2;for(const x of L){const n=dist(M,x.toUpperCase());if(n&&n<d){d=n;o=x}}return o};
+const MOTS='SELECT FROM WHERE GROUP ORDER BY HAVING INNER LEFT RIGHT OUTER CROSS JOIN DISTINCT UNION BETWEEN EXISTS VALUES PARTITION OVER COUNT SUM AVG'.split(' ');
+function erreur(m,src){const T=EX[i].tbls,K=[...new Set(T.flatMap(t=>(db.exec('SELECT * FROM '+t+' LIMIT 1')[0]||{columns:[]}).columns))],nu=src.replace(/--.*|N?'(?:[^']|'')*'/g,x=>x.replace(/[^\n]/g,' '));let x,n=102,niv=15,t,mot='',aide='';
+const pos=w=>{const g=nu.search(new RegExp('(?<![\\w])'+w.replace(/[^\w]/g,'\\$&')+'(?![\\w])','i'));return g};
+if(x=m.match(/no such table: (?:\w+\.)?(.+)/)){n=208;niv=16;mot=x[1];t=`Nom d'objet '${mot}' non valide.`;const p=proche(mot,T);aide=p?`La table s'appelle ${p}.`:`Ici, tu as : ${T.join(', ')}.`}
+else if(x=m.match(/no such column: (.+)/)){n=207;niv=16;mot=x[1].split('.').pop();t=`Nom de colonne '${mot}' non valide.`;const p=proche(mot,K);aide=p?`La colonne s'appelle ${p}.`:''}
+else if(x=m.match(/ambiguous column name: (.+)/)){n=209;niv=16;mot=x[1];t=`Nom de colonne '${mot}' ambigu.`;aide='Elle existe dans plusieurs tables. Écris la table devant, avec un point.'}
+else if(x=m.match(/no such function: (.+)/)){n=195;mot=x[1];t=`'${mot}' n'est pas un nom de fonction intégrée reconnu.`}
+else if(/misuse of (window|aggregate)/.test(m)){n=147;t="Un agrégat ne peut pas figurer dans la clause WHERE.";aide='Filtre après le regroupement, avec HAVING.'}
+else if(/same number of result columns/.test(m)){n=205;niv=16;t="Toutes les requêtes combinées par UNION doivent avoir le même nombre d'expressions."}
+else if(x=m.match(/unrecognized token: "(.*)/)){n=105;mot='';t="Guillemet non fermé après la chaîne de caractères.";if(!/^'/.test(x[1])){n=102;mot=x[1].replace(/"$/,'');t=`Syntaxe incorrecte vers '${mot}'.`}else aide="Il manque une apostrophe à la fin du texte."}
+else if((x=m.match(/near "([\s\S]*)": syntax error/))&&pos(x[1])>=0){mot=x[1];t=`Syntaxe incorrecte vers '${mot}'.`}
+else if(/incomplete input|near "/.test(m)){const f=nu.trim().replace(/;$/,'').match(/(\w+|\S)$/);mot=f?f[1]:'';t=`Syntaxe incorrecte vers '${mot}'.`;aide='Ta requête s\'arrête trop tôt.'}
+else{n=50000;niv=16;t=m}
+// une faute de frappe sur un mot-clé explique souvent l'erreur
+if(n==102){const ok=new Set([...T,...K].map(z=>z.toUpperCase()));for(const w of nu.match(/[a-z_]\w{2,}/gi)||[]){if(ok.has(w.toUpperCase())||new RegExp('^('+MS+')$','i').test(w))continue;const p=proche(w,MOTS);if(p){mot=w;t=`Syntaxe incorrecte vers '${w}'.`;aide=`Tu voulais écrire ${p} ?`;break}}}
+let g=mot?pos(mot):-1;if(g<0&&n==105)g=src.lastIndexOf("'");const li=g<0?1:src.slice(0,g).split('\n').length;return{ent:`Msg ${n}, Niveau ${niv}, État 1, Ligne ${li}`,t,aide,g,lg:mot.length||1}}
 function video(e){vid.innerHTML=e.vl?`<div class="vid"><h2>La leçon qui explique ça</h2><p>Olivier te montre « ${e.le} » pas à pas, ${e.py?'en Python':'dans SQL Server'}.</p><a class="b" href="${e.vl}" target="_blank" rel="noopener">${ic('play')}Voir la leçon</a>${e.vlf?`<p>Cette leçon est gratuite. Elle fait partie du cours <a href="${e.lk}" target="_blank" rel="noopener">${e.lkn}</a>.</p>`:`<p>Elle est réservée aux élèves du cours <a href="${e.lk}" target="_blank" rel="noopener">${e.lkn}</a>${e.lkd===''?'':' ('+(e.lkd||'188 leçons, 10 heures')+')'}. Pas encore élève ? <a href="${e.vg}" target="_blank" rel="noopener">Regarde un extrait gratuit : ${e.vgt}</a>.</p>`}</div>`:`<div class="vid"><h2>Pour aller plus loin</h2><p>Le cours complet : ${e.lkn}.</p><a class="b" href="${e.lk}" target="_blank" rel="noopener">Voir le cours</a></div>`;taille()}
 function reussi(){if(!done[i]){done[i]=1;xp+=100}save();list()}
-function hint(){plus.innerHTML=vid.innerHTML='';dis('','Indice',`<p>${H(EX[i].h)}</p>`)}
-function corr(){const e=EX[i];if(!e.py&&!db)return;res.className='';res.innerHTML=e.py?'':RES(db.exec(TSQL(e.s)),'Le résultat');plus.innerHTML=SUITE(e);dis('','La correction',CODE(e));video(e)}
+function hint(){plus.innerHTML=vid.innerHTML='';onglet(0);dis('','Indice',`<p>${H(EX[i].h)}</p>`)}
+function corr(){const e=EX[i];if(!e.py&&!db)return;if(e.py)res.innerHTML='';else succes(db.exec(TSQL(e.s)));plus.innerHTML=SUITE(e);dis('','La correction',CODE(e));video(e)}
 function att(){const e=EX[i];if(e.py){att_.innerHTML='<pre>'+H(e.fn+'('+e.tests[0][0].replace(/^\(|,?\)$/g,'')+')\n→ '+e.tests[0][1].replace(/([,:])(?! )/g,'$1 '))+'</pre>';return}if(db)att_.innerHTML=tab(db.exec(TSQL(e.s)))}
-function run(){const e=EX[i];if(e.py)return runPy();if(!db)return;clearTimeout(tD);vid.innerHTML=plus.innerHTML='';res.className='';try{const r=db.exec(TSQL(q.value)),A=norm(db.exec(TSQL(e.s)),e.ord),bon=norm(r,e.ord)==A;res.innerHTML=RES(r);const voir=q.value.match(/^\s*select\s+(?:top\s*\(?\d+\)?\s+)?\*\s+from\s+(?:dbo\.)?\[?(\w+)\]?\s*;?\s*$/i);
-if(bon){reussi();dis('ok','C\'est juste !');plus.innerHTML=e.x?`<h2>La correction</h2>${EXPL(e)}`:'';video(e)}else if(voir)dis('','La table '+H(voir[1]),"<p>Voici ses données. À toi d'écrire la requête demandée.</p>");else dis('ko','Pas encore','<p>Ta requête fonctionne, mais le résultat n\'est pas celui demandé. Le voici :</p>')}catch(x){res.innerHTML='';dis('er','La requête ne passe pas',`<p><code>${H(x.message)}</code></p>`)}taille()}
+function run(){const e=EX[i];if(e.py)return runPy();if(!db)return;vid.innerHTML=plus.innerHTML='';$('er').innerHTML='';
+// comme dans Management Studio, une partie sélectionnée s'exécute seule
+const d0=q.selectionStart,d1=q.selectionEnd,sel=d1>d0&&q.value.slice(d0,d1).trim()?q.value.slice(d0,d1):q.value,dec=sel===q.value?0:d0;
+let r;try{if(!sel.replace(/--.*/g,'').trim())throw Error('incomplete input');r=db.exec(TSQL(sel))}catch(x){const o=erreur(x.message,sel);res.innerHTML='';msg.innerHTML='';msg.className='';mes.innerHTML=`<p class="rg">${H(o.ent)}<br>${H(o.t)}</p>${o.aide?`<p class="ai">${H(o.aide)}</p>`:''}`;stat.className='ko';stat.innerHTML='<span>Requête terminée avec des erreurs.</span><span>0 ligne</span>';onglet(1);
+if(o.g>=0){const g=o.g+dec;$('er').innerHTML=H(q.value.slice(0,g))+'<u>'+H(q.value.slice(g,g+o.lg))+'</u>'}return voirSortie()}
+succes(r);const bon=norm(r,e.ord)==norm(db.exec(TSQL(e.s)),e.ord),voir=sel.match(/^\s*select\s+(?:top\s*\(?\d+\)?\s+)?\*\s+from\s+(?:dbo\.)?\[?(\w+)\]?\s*;?\s*$/i);
+if(bon){reussi();plus.innerHTML=e.x?`<h2>La correction</h2>${EXPL(e)}`:'';video(e);dis('ok','C\'est juste !')}else if(voir)dis('','La table '+H(voir[1]),"<p>À toi d'écrire la requête demandée.</p>");else dis('ko','Pas encore',"<p>Ta requête fonctionne, mais ce n'est pas le résultat demandé.</p>")}
 
 // ————— membres —————
 const b64=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
