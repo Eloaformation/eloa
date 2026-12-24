@@ -11,5 +11,6 @@ const reste=[deb(113,'const DEFI').replace("/^#exercice-([1-9])$/);if(x)return x
 deb(115,'let db').replace(',st=0',''),deb(116,'try{'),'let pay=0,P4=0,TBL={};',deb(118,'const save'),deb(134,'const norm'),deb(136,'// syntaxe'),deb(137,'const TSQL'),deb(144,'const DESC'),deb(146,'const DDL')].join('\n');
 const mot=[deb(156,'// Python'),deb(157,'let W'),deb(158,'const WSRC'),...L.slice(158,188)].join('\n');
 let tete=fs.readFileSync('tete.html','utf8').replace('<!--GA-->',"<script>/* lien membre : ouvre les exercices sans code à taper, et retire le code de l'adresse avant les statistiques */{const m=location.hash.match(/^#membre-([A-Za-z0-9-]+)$/);if(m){try{localStorage.setItem('eloa_code',m[1])}catch(e){}self.MB=m[1];history.replaceState(null,'',location.pathname+location.search)}}</script>\n"+L.slice(2,5).join('\n'));
-const mk=(cfg,t)=>t+corps+'<script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>\n<script>\n'+data+'\n'+reste+'\nconst BASE=`'+sql+'`;\nconst SQLCFG='+cfg+';\n'+app+mot+'\n'+py+'</script></body></html>\n';
+const SOLV=JSON.stringify(fs.readdirSync('../docs/video').filter(f=>/^solution-.*\.mp4$/.test(f)).map(f=>f.slice(9,-4)));
+const mk=(cfg,t)=>t+corps+'<script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>\n<script>\n'+data+'\n'+reste+'\nconst SOLV='+SOLV+',BASE=`'+sql+'`;\nconst SQLCFG='+cfg+';\n'+app+mot+'\n'+py+'</script></body></html>\n';
 fs.writeFileSync('../docs/index.html',mk('{locateFile:f=>"https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/"+f}',tete));
