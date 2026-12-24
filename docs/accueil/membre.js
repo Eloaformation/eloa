@@ -4,7 +4,7 @@ const p=[...document.querySelectorAll('a[href]')].filter(a=>!b.contains(a)).map(
 if(p.some(x=>/\/buy(\?|$)/.test(x[1])))return false;
 const c=p.find(x=>/^(https:\/\/cours\.eloaformation\.com)?\/p\/courses\//.test(x[1])&&/^(start|view|continue|resume|commencer|voir|continuer|reprendre) /i.test(x[0].textContent.trim()));if(!c)return false;
 s.querySelectorAll('a[href*="/buy"]').forEach(a=>{a.href=c[1];a.textContent='Ouvrir le cours'});
-s.querySelectorAll('a[href$="/p/join"]').forEach(a=>{(a.closest('p')||a).remove()});
+s.querySelectorAll('a[href*="/p/join"]').forEach(a=>{(a.closest('p')||a).remove()});
 const h=s.querySelector('.ach');if(h){[...h.children].forEach(x=>{if(x.tagName!=='A')x.remove()});const t=document.createElement('span');t.textContent='Vous avez déjà accès à ce cours.';h.append(t)}
 const f=s.querySelector('.fin p');if(f)f.textContent='Vous avez déjà accès à ce cours.';return true};
 const t=setInterval(()=>{if(essai()||++n>80)clearInterval(t)},150)})();
