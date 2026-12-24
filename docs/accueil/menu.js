@@ -19,6 +19,8 @@ for(const h of document.querySelectorAll('header')){
 for(const a of h.querySelectorAll('nav a')){if(a.dataset.eloa||!/\/353465bd-[^/?]*$/.test(a.getAttribute('href')||''))continue;a.dataset.eloa='cours';
 const li=a.closest('li')||a;/* téléphone : liens sans <li> */if(li.parentElement.querySelector('[data-eloa=exos]'))continue;
 const n=li.cloneNode(true),b=n.matches('a')?n:n.querySelector('a');b.dataset.eloa='exos';b.href='https://exercices.eloaformation.com/';b.textContent='Exercices';li.after(n)}
+// le rond de l'élève connecté mène à notre page « Mes cours », pas à l'espace blanc de Podia
+for(const a of h.querySelectorAll('a[href="/p/home"]')){a.href='/353465bd-7eff-4f7d-ad0d-9a6ea0e5d4aa?mes';a.title='Mes cours';a.setAttribute('aria-label','Mes cours')}
 const w=document.createTreeWalker(h,4);let t;while(t=w.nextNode()){const m=/^(\s*)([A-Za-z ]+?)(\s*(?:\(\d+\))?\s*)$/.exec(t.data);if(m&&FR[m[2]])t.data=m[1]+FR[m[2]]+m[3]}}};
 // Podia redessine le menu après le chargement : on repasse à chaque changement
 pose();let d;new MutationObserver(()=>{clearTimeout(d);d=setTimeout(pose,60)}).observe(document.body,{childList:true,subtree:true})})();
