@@ -7,12 +7,14 @@ header>nav ul,header>div>nav ul{column-gap:32px!important}
 header>nav a[data-eloa=cours]{display:inline-flex!important;align-items:center;min-height:46px;padding:0 22px!important;border-radius:8px;background:#e4572e!important;color:#171c36!important;font-weight:700!important;text-decoration:none!important;transition:background .15s}
 header>nav a[data-eloa=cours]:hover{background:#e8704c!important}
 html.eloa-c header>nav a[data-eloa=cours]{background:#fff!important}html.eloa-c header>nav a[data-eloa=cours]:hover{background:#ffffffd9!important}
+/* accueil : le menu suit la largeur de la page */
+@media(min-width:1101px){html.eloa-l section>div:has(>header[data-testid=header-container]){box-sizing:border-box!important;width:100%!important;max-width:none!important;margin-inline:0!important;padding-inline:clamp(18px,2.6vw,56px)!important}}
 header nav a:focus-visible{outline:3px solid #ffb59f;outline-offset:3px}
 header>div>a[href='/p/join']{font-size:18px!important;font-weight:700!important;background:none!important;color:#fff!important;border:0!important;box-shadow:inset 0 0 0 2px #fff!important;border-radius:8px!important}
 header>div>a[href='/p/join']:hover{background:#ffffff1c!important}
 @media(max-width:1250px){header nav a,header>div>a[href='/p/join']{font-size:17px!important}header>nav ul,header>div>nav ul{column-gap:20px!important}header>nav a[data-eloa=cours]{padding:0 16px!important}}`;document.head.append(s);
 const FR={'Cart':'Panier','Log in':'Se connecter','Login':'Se connecter','Sign in':'Se connecter','Get started':'Commencer','Join':'Commencer','Log out':'Se déconnecter'};
-const pose=()=>{/* pages de cours en couleur : bouton blanc, l'orange s'y perdrait */document.documentElement.classList.toggle('eloa-c',!!document.getElementById('eloa-cours'));
+const pose=()=>{/* pages de cours en couleur : bouton blanc, l'orange s'y perdrait */document.documentElement.classList.toggle('eloa-c',!!document.getElementById('eloa-cours'));document.documentElement.classList.toggle('eloa-l',!!document.getElementById('eloa-accueil'));
 for(const h of document.querySelectorAll('header')){
 for(const a of h.querySelectorAll('nav a')){if(a.dataset.eloa||!/\/353465bd-[^/?]*$/.test(a.getAttribute('href')||''))continue;a.dataset.eloa='cours';
 const li=a.closest('li')||a;/* téléphone : liens sans <li> */if(li.parentElement.querySelector('[data-eloa=exos]'))continue;
