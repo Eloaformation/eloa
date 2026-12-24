@@ -1,5 +1,5 @@
 // Page de paiement et d'inscription (/checkout) : habillage seulement, le formulaire reste celui de Podia. Rien n'est lu dans les champs.
-(()=>{if(document.getElementById('eck'))return;const S=q=>document.querySelector(q),fz=document.querySelector('#checkout')&&S('#main');if(!fz)return;
+(()=>{if(document.getElementById('eck'))return;const S=q=>document.querySelector(q),fz=document.querySelector('#checkout')&&S('#main');if(!fz)return;const BASE=new URL('.',document.currentScript.src).href;{const m=document.createElement('script');m.src=BASE+'menu.js?v=1';document.head.append(m)}
 // un développeur qui se gratte la tête, dessiné à la main : man(ctx,t) sur 1000 × 1000
 const HM=(()=>{let S=7;const rnd=()=>{S=(S*16807)%2147483647;return S/2147483647},R=(a,b)=>a+(b-a)*rnd(),mk=()=>{const c=document.createElement('canvas');c.width=c.height=1000;return c},lerp=(a,b,k)=>a+(b-a)*k;
 const P=(g,d)=>{const p=new Path2D(d);return p};
