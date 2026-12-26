@@ -1,5 +1,5 @@
 // « Mes cours » (24/12/2026) : cours.eloaformation.com/353465bd-…?mes — la liste Podia de l'élève (/p/products), à nos couleurs
-(()=>{if(document.getElementById('eloa-mes'))return;
+(()=>{const SRC=document.currentScript.src;if(document.getElementById('eloa-mes'))return;
 const H=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 const h=document.createElement('div');h.id='eloa-mes';const R=h.attachShadow({mode:'open'}),$=q=>R.querySelector(q);
 const st=document.createElement('style');st.textContent='body>*:not(#eloa-mes){display:none!important}html,body{margin:0!important;background:#f3f5fb!important;overflow:auto!important;height:auto!important}';document.head.append(st);
@@ -26,11 +26,13 @@ input{font:18px Jost,sans-serif;width:300px;max-width:100%;height:52px;border:2p
 document.body.append(h);
 // cours qui ont notre page de lecture ; les autres s'ouvrent dans Podia
 const LIRE=/^([0-9a-f]{8}-|oracle-21c|sql-server-2022-la-haute|50-nouveaux-exercices)/,CACHE=/^02e61694/; // 02e61694 : cours en anglais, encore vide
+// nos couvertures d'abord : le code de Podia change souvent et les images disparaissaient (26/12)
+const BC=new URL('couv/',SRC).href,CV=' 042cea28 1c1da21d 2cc95405 3d78fad3 472c3a27 498c47ab 53361f24 654c2c59 6de40bdc 70d558af 73ee5d20 75e4eaed 7b4e4f66 8040ef72 81f9d515 a15f9e23 aaf6c8ed adff7114 bae20da4 d52c0ee8 entretien-2 exercices-sql-et-python ff50cec1 haute-dispo oracle-2 ',couv=id=>{const k=id.startsWith('oracle-21c')?'oracle-2':id.startsWith('sql-server-2022-la-haute')?'haute-dispo':/^50-nouveaux.*sql-server$/.test(id)?'entretien-2':/^[0-9a-f]{8}-/.test(id)?id.slice(0,8):id;return CV.includes(' '+k+' ')?BC+k+'.jpg':''};
 const NOM=t=>t.replace(/\(y compris/,' (y compris').replace(/\s+/g,' ').trim();
 const page=async u=>{const r=await fetch(u,{credentials:'include'});if(!r.ok||/\/(login|account)\b/.test(new URL(r.url).pathname))throw 0;return new DOMParser().parseFromString(await r.text(),'text/html')};
 (async()=>{let T=[],ex='';try{const vus={};let u='/p/products';for(let n=0;n<8&&u;n++){const d=await page(u);d.querySelectorAll('.resource').forEach(r=>{const a=r.querySelector('a.resource__title')||r.querySelector('a[href*="/p/products/"]');if(!a)return;const id=(a.getAttribute('href').match(/\/p\/products\/([^/?#]+)/)||[])[1];if(!id||vus[id])return;vus[id]=1;
 const c=r.cloneNode(true);c.querySelectorAll('template,.resource__actions').forEach(x=>x.remove());const m=c.textContent.match(/(\d+)\s+\D{1,14}\s(\d+)\D*\(\s*\d+\s*%/),im=(r.querySelector('.resource__image')?.getAttribute('style')||'').match(/url\(['"]?([^'")]+)/);
-T.push({id,t:NOM(a.textContent),v:m?+m[1]:0,n:m?+m[2]:0,im:im?im[1]:''})});u=[...d.querySelectorAll('turbo-frame[src*="/p/products"]')].map(f=>f.getAttribute('src'))[0]}
+T.push({id,t:NOM(a.textContent),v:m?+m[1]:0,n:m?+m[2]:0,im:couv(id)||(im?im[1]:r.querySelector('.resource__image img,img[src*="cdn"]')?.src||'')})});u=[...d.querySelectorAll('turbo-frame[src*="/p/products"]')].map(f=>f.getAttribute('src'))[0]}
 if(!T.length)throw 0}catch(e){return location.replace('/p/products')}
 // le bouton des exercices réservés est lu dans la leçon de l'élève, jamais écrit ici
 if(T.some(c=>c.id==='exercices-sql-et-python'))try{const d=await page('/p/products/exercices-sql-et-python'),a=d.querySelector('a[href*="/p/courses/"]');const e=await page(a.getAttribute('href'));ex=e.querySelector('#lesson-content a[href*="exercices.eloaformation.com"]')?.href||'';if(ex)$('#ex').href=ex}catch(e){}
