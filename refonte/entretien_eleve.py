@@ -64,4 +64,4 @@ for j,(dos,sl,suite) in enumerate([('entretien-python','50-exercices-pour-reussi
     assert 'SQL' not in P.split('<body>')[1].split('<script>')[0],dos
     os.makedirs(f'/home/claude/eloa10/docs/{dos}',exist_ok=True)
     open(f'/home/claude/eloa10/docs/{dos}/index.html','w').write(P.replace('@GA@',GA).replace('@HM@',open('/home/claude/cours/homme.js').read()).replace('@A@',json.dumps(A3,ensure_ascii=False)))
-    json.dump([[x['t'],x['q'],f"python-{x['n']}",x['niv']] for x in PC[j]],open(f'/home/claude/eloa10/docs/{dos}/liste.json','w'),ensure_ascii=False)
+    json.dump([[x['t'],x['c'] or x['q'],f"python-{x['n']}",x['niv']] for x in PC[j]],open(f'/home/claude/eloa10/docs/{dos}/liste.json','w'),ensure_ascii=False)
