@@ -25,7 +25,7 @@ input{font:18px Jost,sans-serif;width:300px;max-width:100%;height:52px;border:2p
 </style><div class="p"><div class="haut"><div class="w tete"><a class="logo" href="/">ELOA<i>.</i></a><a id="ex" href="/p/products/exercices-sql-et-python">Exercices</a><a href="/p/home">Mon compte</a></div><div class="w rep"><h1>Vos cours arrivent…</h1></div></div><div class="w" id="bas"></div></div>`;
 document.body.append(h);
 // cours qui ont notre page de lecture ; les autres s'ouvrent dans Podia
-const LIRE=/^([0-9a-f]{8}-|oracle-21c|sql-server-2022-la-haute)/,CACHE=/^02e61694/; // 02e61694 : cours en anglais, encore vide
+const LIRE=/^([0-9a-f]{8}-|oracle-21c|sql-server-2022-la-haute|50-nouveaux-exercices)/,CACHE=/^02e61694/; // 02e61694 : cours en anglais, encore vide
 const NOM=t=>t.replace(/\(y compris/,' (y compris').replace(/\s+/g,' ').trim();
 const page=async u=>{const r=await fetch(u,{credentials:'include'});if(!r.ok||/\/(login|account)\b/.test(new URL(r.url).pathname))throw 0;return new DOMParser().parseFromString(await r.text(),'text/html')};
 (async()=>{let T=[],ex='';try{const vus={};let u='/p/products';for(let n=0;n<8&&u;n++){const d=await page(u);d.querySelectorAll('.resource').forEach(r=>{const a=r.querySelector('a.resource__title')||r.querySelector('a[href*="/p/products/"]');if(!a)return;const id=(a.getAttribute('href').match(/\/p\/products\/([^/?#]+)/)||[])[1];if(!id||vus[id])return;vus[id]=1;
