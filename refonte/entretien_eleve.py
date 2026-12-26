@@ -47,3 +47,21 @@ assert H2.count('entretien-2')==1 and 'la suite' in H2
 os.makedirs('/home/claude/eloa10/docs/entretien-2',exist_ok=True)
 open('/home/claude/eloa10/docs/entretien-2/index.html','w').write(H2.replace('@GA@',GA).replace('@HM@',open('/home/claude/cours/homme.js').read()).replace('@A@',json.dumps(A2,ensure_ascii=False)))
 json.dump([[p['t'],p['c'],f"exercice-{p['k']-190}",p['niv']] for p in P2],open('/home/claude/eloa10/docs/entretien-2/liste.json','w'),ensure_ascii=False)
+
+# cours Python : deux fois 50 exercices (données : prive/pycours.json, bonnes réponses absentes)
+PC=json.load(open('/home/claude/prive/pycours.json'))
+esc=lambda s:s.replace('&','&amp;').replace('<','&lt;').replace('>','&gt;')
+def rep(h,a,b,n=1):
+    assert h.count(a)>=1,a;return h.replace(a,b)
+for j,(dos,sl,suite) in enumerate([('entretien-python','50-exercices-pour-reussir-votre-entretien-python',''),('entretien-python-2','50-nouveaux-exercices-pour-reussir-votre-entretien-python',', la suite')]):
+    A3=[dict(g=x['g'],i=x['k'],n=i%25+1,t=esc(x['t']),q=esc(x['q']),c='',tb='',p=esc('\n'.join(x['d'].split('\n')[:4])),l=f"python-{x['n']}",v=int(os.path.exists(f"/home/claude/eloa10/docs/video/python-{x['n']}.mp4")),k=x['niv']) for i,x in enumerate(PC[j])]
+    P=rep(H,"setItem('eloa_cours','entretien')",f"setItem('eloa_cours','{dos}')")
+    P=rep(P,'Ton entretien SQL Server','Ton entretien Python'+suite)
+    P=rep(P,'SQL Server, niveau','Python, niveau');P=rep(P,'Chaque requête est corrigée tout de suite.','Ton code est corrigé tout de suite.')
+    P=rep(P,'p/products/eda0ae74-80f0-441c-b0d6-2c16261b0672','p/products/'+sl)
+    P=rep(P,'''${x.tb.split(';').slice(0,4).map(r=>'<div>'+r.split('|').map(c=>`<span>${c}</span>`).join('')+'</div>').join('')}''','<pre>${x.p}</pre>')
+    P=rep(P,'.bas{','.mt{background:#14172b;color:#e8ecff}.mt pre{margin:0;padding:12px 14px 14px;font:400 14px/22px JBM,monospace;height:112px;overflow:hidden}.bas{')
+    assert 'SQL' not in P.split('<body>')[1].split('<script>')[0],dos
+    os.makedirs(f'/home/claude/eloa10/docs/{dos}',exist_ok=True)
+    open(f'/home/claude/eloa10/docs/{dos}/index.html','w').write(P.replace('@GA@',GA).replace('@HM@',open('/home/claude/cours/homme.js').read()).replace('@A@',json.dumps(A3,ensure_ascii=False)))
+    json.dump([[x['t'],x['q'],f"python-{x['n']}",x['niv']] for x in PC[j]],open(f'/home/claude/eloa10/docs/{dos}/liste.json','w'),ensure_ascii=False)
