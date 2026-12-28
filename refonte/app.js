@@ -71,7 +71,9 @@ m(0,'exercice-',[1,2,3,5,7,10,11,12,13,14,...s(20,5),...s(30,10),'defi-1','defi-
 m(1,'exercice-',s(48,50),3812618,s(12601552,50));
 m(2,'python-',[1,2,3,...s(56,22),4,5,...s(103,23)],3813472,s(12605295,50));
 m(3,'python-',[...s(78,25),...s(126,25)],3813476,s(12605345,50));return o})(),
-RES=e=>P4&&!S0.includes(i)&&!SOLV.includes(e.v)&&LEC[e.v],COU='https://cours.eloaformation.com',
+// 28/12 : leçons Python dont la vidéo de solution est en cours de remplacement dans Podia
+ATTENTE=/^python-(?!(?:1|2|3|4|5|56)$)/,
+RES=e=>P4&&!S0.includes(i)&&!SOLV.includes(e.v)&&!ATTENTE.test(e.v)&&LEC[e.v],COU='https://cours.eloaformation.com',
 LIEN=x=>`${COU}/${x[0]}?lire=${x[2]}`;
 let pont=null,pontOK;
 const ouvrirPont=()=>pontOK||(pontOK=new Promise((ok,non)=>{addEventListener('message',m=>{if(m.origin==COU&&m.data&&m.data.eloa=='pret')ok()});setTimeout(non,15000);pont=document.createElement('iframe');pont.hidden=true;pont.title='';pont.src=COU+'/353465bd-7eff-4f7d-ad0d-9a6ea0e5d4aa?pont';document.body.append(pont)}),pontOK.catch(()=>{pont.remove();pontOK=null}),pontOK);
