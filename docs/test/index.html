@@ -32,7 +32,7 @@ pre{background:var(--editeur);color:#dfe6ff;font:15px/1.6 var(--mono);padding:18
 #note{font-size:88px;font-weight:700;line-height:1}#note small{font-size:32px;color:#b9c1e0}#fin .res p{margin:0;font-size:20px;color:#d5daee}
 .deux{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;padding-top:44px;padding-bottom:44px}
 .pts{list-style:none;margin:0;padding:0}.pts li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--trait)}.pts b{white-space:nowrap;color:var(--orange)}.pts .v{color:var(--ok)}
-form{background:#fff;border:2px solid var(--trait);border-radius:16px;padding:26px;align-self:start}form p{margin:0 0 16px}label{display:block;font-weight:600}
+#merci{background:#fff;border:2px solid var(--trait);border-radius:16px;padding:26px;align-self:start}form{background:#fff;border:2px solid var(--trait);border-radius:16px;padding:26px;align-self:start}form p{margin:0 0 16px}label{display:block;font-weight:600}
 #mail{width:100%;font:18px Jost,sans-serif;padding:13px;border:2px solid var(--nuit);border-radius:10px;margin:6px 0 16px;background:#fff;color:var(--nuit)}
 .ac{display:flex;gap:12px;font-weight:400;font-size:16px;margin-bottom:18px;align-items:flex-start}.ac input{width:22px;height:22px;flex:none;accent-color:var(--orange)}form small{display:block;margin-top:14px;font-size:14px;color:var(--gris)}
 .cours{background:#fff;padding:44px 0}.cours p{max-width:620px;margin:0 0 20px}.lien{background:none;color:var(--nuit);text-decoration:underline}
@@ -45,7 +45,7 @@ form{background:#fff;border:2px solid var(--trait);border-radius:16px;padding:26
 <section id="quest" hidden><div class="l"><div class="haut"><span id="num"></span><span id="chrono"></span></div><div class="barre"><i id="av"></i></div><h2 id="q" tabindex="-1"></h2><pre id="code"></pre><div id="choix"></div><button id="passe">Je ne sais pas</button></div></section>
 <section id="fin" hidden><div class="res"><div class="l"><div id="note"></div><div><h1 id="niv" tabindex="-1"></h1><p id="phr"></p></div></div></div>
 <div class="l deux"><div><h2>Tes réponses</h2><ul class="pts" id="pts"></ul></div>
-<div><h2>La correction</h2><div id="cor"></div></div></div>
+<form id="f"><h2>Reçois la correction</h2><p>Les dix réponses expliquées par mail, et par où continuer à ton niveau.</p><label for="mail">Ton adresse mail</label><input id="mail" type="email" required autocomplete="email" placeholder="prenom@exemple.fr"><label class="ac"><input type="checkbox" id="ok"><span>Je veux aussi recevoir des conseils SQL et les nouveautés d'ELOA Formation.</span></label><button id="env">Recevoir ma correction</button><small>Ton adresse sert à t'envoyer la correction, et les conseils si tu coches la case. Les mails partent par le service Brevo, et ton adresse n'est jamais vendue. Désinscription en un clic, dans chaque mail.</small></form><div id="merci" hidden><h2 id="mt" tabindex="-1">C'est parti !</h2><p>Ta correction arrive dans ta boîte mail d'ici quelques minutes. Si tu ne la vois pas, regarde dans les spams.</p><button class="lien" id="ici">Rien reçu ? Voir la correction ici</button><div id="cor"></div></div></div>
 <div class="cours"><div class="l"><h2 id="ct"></h2><p id="cp"></p><a class="b" id="cl">Voir le cours</a> <button class="lien" id="re">Refaire le test</button></div></div>
 </section>
 <script>{
@@ -78,7 +78,17 @@ const juste=k=>R[k]===Q[k].b;
 function calcul(){const t=Q.filter((q,k)=>juste(k)).length,ex=Q.filter((q,k)=>q.n===2&&juste(k)).length;return[t,t>=8&&ex>=2?2:t>=5?1:0]}
 function resultat(){clearInterval(tic);const[t,n]=calcul(),m=N[n];$('note').innerHTML=t+'<small>/10</small>';$('niv').textContent=m.t;$('phr').textContent=m.p;
 $('pts').innerHTML=Q.map((q,k)=>`<li><span>${q.s}</span><b class="${juste(k)?'v':''}">${juste(k)?'Juste':R[k]==null?'Sans réponse':'À revoir'}</b></li>`).join('');
-$('ct').textContent=m.ct;$('cp').textContent=m.cp;$('cl').href=m.u;$('cor').innerHTML=Q.map((q,k)=>`<details${juste(k)?'':' open'}><summary>${h(q.s)}</summary><pre>${h(q.r[q.b])}</pre><p>${h(q.x)}</p></details>`).join('')+`<p><a href="${m.e}">${m.et}</a></p>`;self.gtag?.('event','test_niveau',{niveau:m.t,note:t});vue('fin');$('niv').focus({preventScroll:true})}
+$('ct').textContent=m.ct;$('cp').textContent=m.cp;$('cl').href=m.u;$('f').hidden=false;$('merci').hidden=true;self.gtag?.('event','test_niveau',{niveau:m.t,note:t});vue('fin');$('niv').focus({preventScroll:true})}
 $('go').onclick=$('re').onclick=()=>{i=0;R=[];fin=Date.now()+300000;vue('quest');pose();lance()};
 $('passe').onclick=()=>rep(null);
+// adresses des formulaires Brevo : débutant, entretien, expert, puis conseils (seulement si la case est cochée)
+const F=['MUIFAEngfUiDf3tvNq-NnIJdfJgJ_Pbq8ein5jhbbf_16oVuGxJMMiIHaaFvg_Z4n7CQMpTz-zDiFBPegJXxXT8bZz0SLQY_niH6fyqJTJYkhMrv_tTxsPcvziLXDS8krkVKciE0Mj44n5neZrAI87LLTqMqUnoYRz4FDnagceIDKfDC6vhLsX2BhUxxx_fwKcOwEuc-JvbD0wpwXg==','MUIFAPOXcj3A4EJNF6DgDjZkdYYZITNDXisd-rH6gxg4SlChiqQWGpu_oxu9ZnTNSojgG-QFR4D-dFS5fCB0H7URIdhkvfqBdD51j1n7GoLYUzWBj8DQhG1n-1wh6LpqBmDIKwUBce4Wsqj7n1ZBD4ViwT_2dHB9pm4pTE6-7FcJaUF4RpRoLvtwTZmBsws0YbMLZ0KJbyTurl29rQ==','MUIFAOxjz3rdMnNVvx7scPTfmdzVU5pon98yuMe4bpAdHZyx6quAkOexqeqjS5Nn-WFbkpHwfZYZLpiwNWfvkg7-rayZ5-KKiWjJO7ER1qZNtzf1AI4XZJNSaYFJCE30nVoCdW2NdvK8pz-Qjz3z_qnWu6A58F7ABzb6wVIXtsA83RKuD4i8Dc3WsiI57O6d7twzGn0lubvYK2UcJQ==','MUIFAFNLOI_RphxoY0oWi-gSiwTOKnXO6TLjBurXJrFsEcYnCZ8UdzvmZtETheflc0qMi6QoLSGt9IhqWG0-mLYej8FfWVqVgVa9Ft0nRkyO76pJhB2W6hiLmlTAqy6k_mrmeYMI279Twz_Uhg0WRXrCJShdPOufdF8c7WrMFprtYDjhXxvL2gyxywAih2As0yBhMfS3MSMfmGToMw=='].map(x=>'https://db1bef06.sibforms.com/serve/'+x);
+const poste=async k=>{const d=new FormData();d.append('EMAIL',$('mail').value.trim());d.append('email_address_check','');d.append('locale','fr');const r=await fetch(F[k]+'?isAjax=1',{method:'POST',body:d});if(!r.ok||!(await r.json()).success)throw 0};
+const cor=()=>{const m=N[calcul()[1]];$('cor').innerHTML=Q.map((q,k)=>`<details${juste(k)?'':' open'}><summary>${h(q.s)}</summary><pre>${h(q.r[q.b])}</pre><p>${h(q.x)}</p></details>`).join('')+`<p><a href="${m.e}">${m.et}</a></p>`};
+$('ici').onclick=()=>{cor();$('ici').hidden=true};
+$('f').onsubmit=async e=>{e.preventDefault();const n=calcul()[1];$('env').disabled=true;
+let ok=true;try{await poste(n)}catch{ok=false}
+if(ok&&$('ok').checked)await poste(3).catch(()=>{});
+$('env').disabled=false;$('cor').replaceChildren();$('ici').hidden=false;$('mt').textContent=ok?"C'est parti !":"Le mail n'est pas parti";$('mt').nextElementSibling.textContent=ok?"Ta correction arrive dans ta boîte mail d'ici quelques minutes. Si tu ne la vois pas, regarde dans les spams.":"Pas grave, voici ta correction.";
+$('f').hidden=true;$('merci').hidden=false;if(!ok)$('ici').click();else self.gtag?.('event','test_mail');$('mt').focus({preventScroll:true})};
 }</script></body></html>
