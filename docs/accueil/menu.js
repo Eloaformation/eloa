@@ -15,6 +15,7 @@ header>div>a[href='/p/join']:hover{background:#ffffff1c!important}
 @media(max-width:1250px){header nav a,header>div>a[href='/p/join']{font-size:17px!important}header>nav ul,header>div>nav ul{column-gap:20px!important}header>nav a[data-eloa=cours]{padding:0 16px!important}}`;document.head.append(s);
 const FR={'Cart':'Panier','Log in':'Se connecter','Login':'Se connecter','Sign in':'Se connecter','Get started':'Commencer','Join':'Commencer','Log out':'Se déconnecter'};
 const pose=()=>{/* pages de cours en couleur : bouton blanc, l'orange s'y perdrait */document.documentElement.classList.toggle('eloa-c',!!document.getElementById('eloa-cours'));document.documentElement.classList.toggle('eloa-l',!!document.getElementById('eloa-accueil'));
+for(const a of document.querySelectorAll('a[href]'))if(a.getAttribute('href')!==CX&&cx(a))a.href=CX;
 for(const h of document.querySelectorAll('header')){
 for(const a of h.querySelectorAll('nav a')){if(a.dataset.eloa||!/\/353465bd-[^/?]*$/.test(a.getAttribute('href')||''))continue;a.dataset.eloa='cours';
 const li=a.closest('li')||a;/* téléphone : liens sans <li> */if(li.parentElement.querySelector('[data-eloa=exos]'))continue;
@@ -22,5 +23,9 @@ const n=li.cloneNode(true),b=n.matches('a')?n:n.querySelector('a');b.dataset.elo
 // le rond de l'élève connecté mène à notre page « Mes cours », pas à l'espace blanc de Podia
 for(const a of h.querySelectorAll('a[href="/p/home"]')){a.href='/353465bd-7eff-4f7d-ad0d-9a6ea0e5d4aa?mes';a.title='Mes cours';a.setAttribute('aria-label','Mes cours')}
 const w=document.createTreeWalker(h,4);let t;while(t=w.nextNode()){const m=/^(\s*)([A-Za-z ]+?)(\s*(?:\(\d+\))?\s*)$/.exec(t.data);if(m&&FR[m[2]])t.data=m[1]+FR[m[2]]+m[3]}}};
+// « Se connecter » : après la connexion, l'élève arrive sur notre page « Mes cours », pas dans l'espace blanc de Podia (28/12)
+const CX='/account/sessions/new?redirect='+encodeURIComponent('/353465bd-7eff-4f7d-ad0d-9a6ea0e5d4aa?mes');
+const cx=a=>{const t=a.textContent.trim();let p='';try{p=new URL(a.getAttribute('href')||'',location.origin)}catch(e){}return p&&p.host===location.host&&/^\/(p\/)?(login|account\/sessions\/new)\/?$/.test(p.pathname)||(a.closest('header,nav')&&/^(Se connecter|Log ?in|Sign in)$/i.test(t))};
+addEventListener('click',e=>{if(e.button||e.metaKey||e.ctrlKey)return;const a=e.composedPath().find(x=>x.matches?.('a,button'));if(a&&!a.closest('form')&&cx(a)){e.preventDefault();e.stopImmediatePropagation();location.href=CX}},true);
 // Podia redessine le menu après le chargement : on repasse à chaque changement
 pose();let d;new MutationObserver(()=>{clearTimeout(d);d=setTimeout(pose,60)}).observe(document.body,{childList:true,subtree:true})})();

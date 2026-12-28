@@ -22,7 +22,7 @@ input{font:18px Jost,sans-serif;width:300px;max-width:100%;height:52px;border:2p
 .c h3{font-size:20px;line-height:1.25;font-weight:600;margin-top:14px;text-wrap:pretty}.c:hover h3{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}.c p{color:var(--gris);font-size:17px;margin-top:4px}.rien{color:var(--gris);padding-bottom:80px}
 @media(max-width:860px){.w{width:calc(100% - 32px)}.tete{gap:18px;padding:16px 0;font-size:17px}.logo{font-size:24px}.rep{grid-template-columns:minmax(0,1fr);gap:26px;padding-top:6px}.haut{padding-bottom:36px}.b{width:100%;justify-content:center}.barre{flex-direction:column;align-items:stretch;padding:34px 0 20px}input{width:100%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style><div class="p"><div class="haut"><div class="w tete"><a class="logo" href="/">ELOA<i>.</i></a><a id="ex" href="/p/products/exercices-sql-et-python">Exercices</a><a href="/p/home">Mon compte</a></div><div class="w rep"><h1>Vos cours arrivent…</h1></div></div><div class="w" id="bas"></div></div>`;
+</style><div class="p"><div class="haut"><div class="w tete"><a class="logo" href="/">ELOA<i>.</i></a><a id="ex" href="/p/products/exercices-sql-et-python">Exercices</a><a href="https://my.podia.com/account">Mon compte</a></div><div class="w rep"><h1>Vos cours arrivent…</h1></div></div><div class="w" id="bas"></div></div>`;
 document.body.append(h);
 // cours qui ont notre page de lecture ; les autres s'ouvrent dans Podia
 const LIRE=/^([0-9a-f]{8}-|oracle-21c|sql-server-2022-la-haute|50-(nouveaux-)?exercices-pour)/,CACHE=/^02e61694/; // 02e61694 : cours en anglais, encore vide
