@@ -65,3 +65,20 @@ for j,(dos,sl,suite) in enumerate([('entretien-python','50-exercices-pour-reussi
     os.makedirs(f'/home/claude/eloa10/docs/{dos}',exist_ok=True)
     open(f'/home/claude/eloa10/docs/{dos}/index.html','w').write(P.replace('@GA@',GA).replace('@HM@',open('/home/claude/cours/homme.js').read()).replace('@A@',json.dumps(A3,ensure_ascii=False)))
     json.dump([[x['t'],x['c'] or x['q'],f"python-{x['n']}",x['niv']] for x in PC[j]],open(f'/home/claude/eloa10/docs/{dos}/liste.json','w'),ensure_ascii=False)
+
+# cours Python et IA : deux fois 50 exercices (ia-51 à ia-100 Entretien, ia-101 à ia-150 Expert), 25 + 25 par cours
+PI=json.load(open('/home/claude/eloa10/refonte/pyia.json'));LB={x['k']:x for x in PI['ex']};PI={x['k']:{**LB.get(x['k'],{}),**x} for x in PI['pub']}
+for j,(dos,sl,suite) in enumerate([('entretien-python-ia','50-exercices-pour-reussir-votre-entretien-python-et-ia',''),('entretien-python-ia-2','50-nouveaux-exercices-pour-reussir-votre-entretien-python-et-ia',', la suite')]):
+    KS=[2000+n+25*j for n in [*range(51,76),*range(101,126)]]
+    A4=[dict(g=int(k in LB),i=k,n=i%25+1,t=esc(PI[k]['t']),q=esc(PI[k]['q']),c='',tb='',p=esc('\n'.join(PI[k]['tu'].split('\n')[:4])),l=f"ia-{k-2000}",v=1,k=PI[k]['niv']) for i,k in enumerate(KS)]
+    assert [a['k'] for a in A4]==[1]*25+[2]*25
+    P=rep(H,"setItem('eloa_cours','entretien')",f"setItem('eloa_cours','{dos}')")
+    P=rep(P,'Ton entretien SQL Server','Ton entretien Python et IA'+suite)
+    P=rep(P,'SQL Server, niveau','Python et IA, niveau');P=rep(P,'Chaque requête est corrigée tout de suite.','Ton code est corrigé tout de suite.')
+    P=rep(P,'p/products/eda0ae74-80f0-441c-b0d6-2c16261b0672','p/products/'+sl)
+    P=rep(P,'''${x.tb.split(';').slice(0,4).map(r=>'<div>'+r.split('|').map(c=>`<span>${c}</span>`).join('')+'</div>').join('')}''','<pre>${x.p}</pre>')
+    P=rep(P,'.bas{','.mt{background:#14172b;color:#e8ecff}.mt pre{margin:0;padding:12px 14px 14px;font:400 14px/22px JBM,monospace;height:112px;overflow:hidden}.bas{')
+    assert 'SQL' not in P.split('<body>')[1].split('<script>')[0],dos
+    os.makedirs(f'/home/claude/eloa10/docs/{dos}',exist_ok=True)
+    open(f'/home/claude/eloa10/docs/{dos}/index.html','w').write(P.replace('@GA@',GA).replace('@HM@',open('/home/claude/cours/homme.js').read()).replace('@A@',json.dumps(A4,ensure_ascii=False)))
+    json.dump([[PI[k]['t'],PI[k]['c'],f"ia-{k-2000}",PI[k]['niv']] for k in KS],open(f'/home/claude/eloa10/docs/{dos}/liste.json','w'),ensure_ascii=False)
