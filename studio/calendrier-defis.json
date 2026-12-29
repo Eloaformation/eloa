@@ -2,134 +2,64 @@
  {
   "n": 2,
   "date": "2026-12-31",
-  "fichier": "reel-02-penalty.mp4",
-  "titre_youtube": "Qui a raté son penalty ? Défi SQL n° 2 #Shorts",
-  "legende": "⚽ Qui a raté son penalty ?\n\nJe veux les buts de chaque joueur.\nSurprise : Paul a disparu du match. Deux penaltys, deux ballons dans le parking.\n\nTu mets quoi, toi, à la place ?\nA) SUM   B) MAX   C) COUNT\n\nDonne ta réponse en commentaire 👇\n✅ La réponse est gratuite, exercice n° 2 : https://exercices.eloaformation.com/defi/#2\n🎓 Des centaines d'exercices SQL et Python t'attendent. Lien en bio.\n📧 contact@eloaformation.com\n\n#SQL #SQLServer #ApprendreSQL #Data #Sport"
+  "fichier": "defi-02-penalty.mp4",
+  "titre_youtube": "L'IA t'a écrit cette requête. Elle est fausse. #Shorts",
+  "legende": "L'IA t'a écrit cette requête. Elle est fausse.\n\n⚽ Qui a raté son penalty ?\nPour garder les buts, elle a mis un WHERE. Résultat : Paul a disparu.\n\nTu réponds quoi au recruteur ?\nA) SUM   B) MAX   C) COUNT\n\nDonne ta réponse en commentaire 👇\n✅ La réponse est gratuite, exercice n° 2 : https://exercices.eloaformation.com/defi/#2\n🎓 Des centaines d'exercices SQL et Python t'attendent. Lien en bio.\n📧 contact@eloaformation.com\n\n#SQL #IA #IntelligenceArtificielle #Développeur #Data"
  },
  {
   "n": 3,
   "date": "2027-01-01",
-  "fichier": "reel-03-cafe.mp4",
-  "titre_youtube": "Qui abuse du café ? Défi SQL n° 3 #Shorts",
-  "legende": "☕ Qui abuse du café ?\n\nJe veux ceux qui ont bu plus de cinq cafés.\nSurprise : Une belle erreur. Paul, lui, tremble déjà. Neuf cafés !\n\nTu mets quoi, toi, à la place ?\nA) HAVING   B) ORDER BY   C) WHERE\n\nDonne ta réponse en commentaire 👇\n✅ La réponse est gratuite, exercice n° 3 : https://exercices.eloaformation.com/defi/#3\n🎓 Des centaines d'exercices SQL et Python t'attendent. Lien en bio.\n📧 contact@eloaformation.com\n\n#SQL #SQLServer #ApprendreSQL #Data #Formation"
+  "fichier": "defi-03-cafe.mp4",
+  "titre_youtube": "Ta requête tourne depuis 10 minutes… et tout le monde attend. #Shorts",
+  "legende": "Ta requête tourne depuis 10 minutes. Et tout le monde attend.\n\n☕ Qui abuse du café ?\nPour chaque ligne, elle relance un SELECT. Paul a eu le temps de boire ses neuf cafés.\n\nTu réponds quoi au recruteur ?\nA) HAVING   B) ORDER BY   C) WHERE\n\nDonne ta réponse en commentaire 👇\n✅ La réponse est gratuite, exercice n° 3 : https://exercices.eloaformation.com/defi/#3\n🎓 Des centaines d'exercices SQL et Python t'attendent. Lien en bio.\n📧 contact@eloaformation.com\n\n#SQL #SQLServer #DBA #Performance #Data"
  },
  {
   "n": 4,
   "date": "2027-01-02",
-  "fichier": "reel-04-rugby.mp4",
-  "titre_youtube": "Qui a pris un carton ? Défi SQL n° 4 #Shorts",
-  "legende": "🏉 Qui a pris un carton ?\n\nMatch de rugby. Je veux les joueurs sans carton.\nSurprise : Zéro joueur. Paul a plaqué l'arbitre, mais les autres n'ont rien fait.\n\nTu mets quoi, toi, à la place ?\nA) NOT EXISTS   B) EXISTS   C) NOT NULL\n\nDonne ta réponse en commentaire 👇\n✅ La réponse est gratuite, exercice n° 4 : https://exercices.eloaformation.com/defi/#4\n🎓 Des centaines d'exercices SQL et Python t'attendent. Lien en bio.\n📧 contact@eloaformation.com\n\n#SQL #SQLServer #ApprendreSQL #Data #Sport"
+  "fichier": "defi-04-rugby.mp4",
+  "titre_youtube": "Ta requête n'a aucune erreur… et pourtant, elle est fausse. #Shorts",
+  "legende": "Ta requête n'a aucune erreur. Et pourtant, elle est fausse.\n\n🏉 Qui a pris un carton ?\nAvec NOT IN, zéro joueur. Pourtant, seul Paul a pris un carton.\n\nTu réponds quoi au recruteur ?\nA) NOT EXISTS   B) EXISTS   C) NOT NULL\n\nDonne ta réponse en commentaire 👇\n✅ La réponse est gratuite, exercice n° 4 : https://exercices.eloaformation.com/defi/#4\n🎓 Des centaines d'exercices SQL et Python t'attendent. Lien en bio.\n📧 contact@eloaformation.com\n\n#SQL #SQLServer #EntretienTechnique #Développeur #Data"
  },
  {
   "n": 5,
   "date": "2027-01-03",
-  "fichier": "reel-05-invitation.mp4",
-  "titre_youtube": "Qui n'a pas répondu à l'invitation ? Défi SQL n° 5 #Shorts",
-  "legende": "🎉 Qui n'a pas répondu à l'invitation ?\n\nJe veux ceux qui n'ont pas répondu.\nSurprise : Zéro ligne. Paul a vu le message, mais il fait le mort.\n\nTu mets quoi, toi, à la place ?\nA) <>   B) LIKE   C) IS\n\nDonne ta réponse en commentaire 👇\n✅ La réponse est gratuite, exercice n° 5 : https://exercices.eloaformation.com/defi/#5\n🎓 Des centaines d'exercices SQL et Python t'attendent. Lien en bio.\n📧 contact@eloaformation.com\n\n#SQL #SQLServer #ApprendreSQL #Data #Formation"
+  "fichier": "defi-05-invitation.mp4",
+  "titre_youtube": "L'IA a répondu en 2 secondes… et elle s'est trompée. #Shorts",
+  "legende": "L'IA a répondu en 2 secondes. Et elle s'est trompée.\n\n🎉 Qui n'a pas répondu à l'invitation ?\nElle a écrit « = NULL ». Résultat : zéro ligne. Paul, lui, fait le mort.\n\nTu réponds quoi au recruteur ?\nA) <>   B) LIKE   C) IS\n\nDonne ta réponse en commentaire 👇\n✅ La réponse est gratuite, exercice n° 5 : https://exercices.eloaformation.com/defi/#5\n🎓 Des centaines d'exercices SQL et Python t'attendent. Lien en bio.\n📧 contact@eloaformation.com\n\n#SQL #IA #IntelligenceArtificielle #Développeur #Data"
  },
  {
   "n": 6,
   "date": "2027-01-04",
-  "fichier": "reel-06-moto.mp4",
-  "titre_youtube": "Qui est tombé en panne ? Défi SQL n° 6 #Shorts",
-  "legende": "🏍️ Qui est tombé en panne ?\n\nCourse de moto. Je veux l'essence brûlée, tour après tour.\nSurprise : Quinze litres dès le premier tour. Paul n'a pas vérifié. Il finit la course en poussant.\n\nTu mets quoi, toi, à la place ?\nA) ORDER BY   B) PARTITION BY   C) GROUP BY\n\nDonne ta réponse en commentaire 👇\n✅ La réponse est gratuite, exercice n° 6 : https://exercices.eloaformation.com/defi/#6\n🎓 Des centaines d'exercices SQL et Python t'attendent. Lien en bio.\n📧 contact@eloaformation.com\n\n#SQL #SQLServer #ApprendreSQL #Data #Sport"
+  "fichier": "defi-06-moto.mp4",
+  "titre_youtube": "Sur 10 lignes, c'est rapide. Sur 10 millions, ça ne finit jamais. #Shorts",
+  "legende": "Sur 10 lignes, c'est rapide. Sur 10 millions, ça ne finit jamais.\n\n🏍️ Qui est tombé en panne ?\nÀ chaque tour, elle relance un SELECT. Au dernier tour, elle relit toute la course.\n\nTu réponds quoi au recruteur ?\nA) ORDER BY   B) PARTITION BY   C) GROUP BY\n\nDonne ta réponse en commentaire 👇\n✅ La réponse est gratuite, exercice n° 6 : https://exercices.eloaformation.com/defi/#6\n🎓 Des centaines d'exercices SQL et Python t'attendent. Lien en bio.\n📧 contact@eloaformation.com\n\n#SQL #SQLServer #DBA #Performance #Data"
  },
  {
   "n": 7,
   "date": "2027-01-05",
-  "fichier": "reel-07-chaussettes.mp4",
-  "titre_youtube": "Où est passée ma chaussette ? Défi SQL n° 7 #Shorts",
-  "legende": "🧦 Où est passée ma chaussette ?\n\nJ'ai quatre chaussettes, dans deux tiroirs.\nSurprise : Il en manque une. Et non, ce n'est pas la machine à laver.\n\nTu mets quoi, toi, à la place ?\nA) UNION ALL   B) INTERSECT   C) EXCEPT\n\nDonne ta réponse en commentaire 👇\n✅ La réponse est gratuite, exercice n° 7 : https://exercices.eloaformation.com/defi/#7\n🎓 Des centaines d'exercices SQL et Python t'attendent. Lien en bio.\n📧 contact@eloaformation.com\n\n#SQL #SQLServer #ApprendreSQL #Data #Formation"
+  "fichier": "defi-07-chaussettes.mp4",
+  "titre_youtube": "4 chaussettes dans la base… et seulement 3 dans le résultat. #Shorts",
+  "legende": "4 chaussettes dans la base. Et seulement 3 dans le résultat.\n\n🧦 Où est passée ma chaussette ?\nAvec UNION, il en manque une. Et non, ce n'est pas la machine à laver.\n\nTu réponds quoi au recruteur ?\nA) UNION ALL   B) INTERSECT   C) EXCEPT\n\nDonne ta réponse en commentaire 👇\n✅ La réponse est gratuite, exercice n° 7 : https://exercices.eloaformation.com/defi/#7\n🎓 Des centaines d'exercices SQL et Python t'attendent. Lien en bio.\n📧 contact@eloaformation.com\n\n#SQL #SQLServer #EntretienTechnique #Développeur #Data"
  },
  {
   "n": 8,
   "date": "2027-01-06",
-  "fichier": "reel-08-formule1.mp4",
-  "titre_youtube": "Qui a fait le meilleur tour ? Défi SQL n° 8 #Shorts",
-  "legende": "🏎️ Qui a fait le meilleur tour ?\n\nFormule un. Je veux le meilleur temps de chaque pilote.\nSurprise : J'ai leur pire tour. Paul s'est arrêté au stand, pour un sandwich.\n\nTu mets quoi, toi, à la place ?\nA) SUM   B) MIN   C) AVG\n\nDonne ta réponse en commentaire 👇\n✅ La réponse est gratuite, exercice n° 8 : https://exercices.eloaformation.com/defi/#8\n🎓 Des centaines d'exercices SQL et Python t'attendent. Lien en bio.\n📧 contact@eloaformation.com\n\n#SQL #SQLServer #ApprendreSQL #Data #Sport"
+  "fichier": "defi-08-formule1.mp4",
+  "titre_youtube": "L'IA est sûre d'elle. Toi, vérifie. #Shorts",
+  "legende": "L'IA est sûre d'elle. Toi, vérifie.\n\n🏎️ Qui a fait le meilleur tour ?\nPour le meilleur temps, elle a pris MAX. Elle donne le pire tour.\n\nTu réponds quoi au recruteur ?\nA) SUM   B) MIN   C) AVG\n\nDonne ta réponse en commentaire 👇\n✅ La réponse est gratuite, exercice n° 8 : https://exercices.eloaformation.com/defi/#8\n🎓 Des centaines d'exercices SQL et Python t'attendent. Lien en bio.\n📧 contact@eloaformation.com\n\n#SQL #IA #IntelligenceArtificielle #Développeur #Data"
  },
  {
   "n": 9,
   "date": "2027-01-07",
-  "fichier": "reel-09-petanque.mp4",
-  "titre_youtube": "Qui a la médaille d'argent ? Défi SQL n° 9 #Shorts",
-  "legende": "🏅 Qui a la médaille d'argent ?\n\nConcours de pétanque. Léa et Paul sont premiers, à égalité.\nSurprise : Marie est troisième. Troisième sur trois, elle va me tirer dessus à la boule.\n\nTu mets quoi, toi, à la place ?\nA) ROW_NUMBER   B) DENSE_RANK   C) PERCENT_RANK\n\nDonne ta réponse en commentaire 👇\n✅ La réponse est gratuite, exercice n° 9 : https://exercices.eloaformation.com/defi/#9\n🎓 Des centaines d'exercices SQL et Python t'attendent. Lien en bio.\n📧 contact@eloaformation.com\n\n#SQL #SQLServer #ApprendreSQL #Data #Formation"
+  "fichier": "defi-09-petanque.mp4",
+  "titre_youtube": "17 h 55. Ton chef t'appelle : le classement ne s'affiche plus. #Shorts",
+  "legende": "17 h 55. Ton chef t'appelle : le classement ne s'affiche plus.\n\n🏅 Qui a la médaille d'argent ?\nPour chaque joueur, la requête relance un SELECT. Mille joueurs, mille lectures.\n\nTu réponds quoi au recruteur ?\nA) ROW_NUMBER   B) DENSE_RANK   C) PERCENT_RANK\n\nDonne ta réponse en commentaire 👇\n✅ La réponse est gratuite, exercice n° 9 : https://exercices.eloaformation.com/defi/#9\n🎓 Des centaines d'exercices SQL et Python t'attendent. Lien en bio.\n📧 contact@eloaformation.com\n\n#SQL #SQLServer #DBA #Performance #Data"
  },
  {
   "n": 10,
   "date": "2027-01-08",
-  "fichier": "reel-10-tennis.mp4",
-  "titre_youtube": "Qui a gagné au tennis ? Défi SQL n° 10 #Shorts",
-  "legende": "🎾 Qui a gagné au tennis ?\n\nJe veux le classement, du plus grand au plus petit.\nSurprise : Paul est dernier, avec dix jeux. Pour une fois qu'il gagnait quelque chose.\n\nTu mets quoi, toi, à la place ?\nA) ROUND   B) CAST   C) SUM\n\nDonne ta réponse en commentaire 👇\n✅ La réponse est gratuite, exercice n° 10 : https://exercices.eloaformation.com/defi/#10\n🎓 Des centaines d'exercices SQL et Python t'attendent. Lien en bio.\n📧 contact@eloaformation.com\n\n#SQL #SQLServer #ApprendreSQL #Data #Sport"
- },
- {
-  "n": 11,
-  "date": "2027-01-09",
-  "fichier": "reel-11-raclette.mp4",
-  "titre_youtube": "Qui a fini la raclette ? Défi SQL n° 11 #Shorts",
-  "legende": "🧀 Qui a fini la raclette ?\n\nJe veux comparer avec les kilos du mois d'avant.\nSurprise : Il me donne le mois d'après. Neuf kilos en mars. Ce n'est plus une soirée, c'est un élevage.\n\nTu mets quoi, toi, à la place ?\nA) FIRST_VALUE   B) MAX   C) LAG\n\nDonne ta réponse en commentaire 👇\n✅ La réponse est gratuite, exercice n° 11 : https://exercices.eloaformation.com/defi/#11\n🎓 Des centaines d'exercices SQL et Python t'attendent. Lien en bio.\n📧 contact@eloaformation.com\n\n#SQL #SQLServer #ApprendreSQL #Data #Formation"
- },
- {
-  "n": 12,
-  "date": "2027-01-10",
-  "fichier": "reel-12-velo.mp4",
-  "titre_youtube": "Qui a fini les deux étapes ? Défi SQL n° 12 #Shorts",
-  "legende": "🚴 Qui a fini les deux étapes ?\n\nÀ vélo, je veux ceux qui ont fini les deux étapes.\nSurprise : Paul est dans la liste. Il a fait la deuxième étape assis, dans la voiture-balai.\n\nTu mets quoi, toi, à la place ?\nA) UNION ALL   B) EXCEPT   C) INTERSECT\n\nDonne ta réponse en commentaire 👇\n✅ La réponse est gratuite, exercice n° 12 : https://exercices.eloaformation.com/defi/#12\n🎓 Des centaines d'exercices SQL et Python t'attendent. Lien en bio.\n📧 contact@eloaformation.com\n\n#SQL #SQLServer #ApprendreSQL #Data #Sport"
- },
- {
-  "n": 13,
-  "date": "2027-01-11",
-  "fichier": "reel-13-vaisselle.mp4",
-  "titre_youtube": "Qui a fait la vaisselle ? Défi SQL n° 13 #Shorts",
-  "legende": "🍽️ Qui a fait la vaisselle ?\n\nJe veux le nombre de gens qui ont fait la vaisselle.\nSurprise : Il m'en trouve trois. Alors que Paul n'a jamais touché une éponge de sa vie.\n\nTu mets quoi, toi, à la place ?\nA) COUNT(prenom)   B) MAX(jour)   C) COUNT(jour)\n\nDonne ta réponse en commentaire 👇\n✅ La réponse est gratuite, exercice n° 13 : https://exercices.eloaformation.com/defi/#13\n🎓 Des centaines d'exercices SQL et Python t'attendent. Lien en bio.\n📧 contact@eloaformation.com\n\n#SQL #SQLServer #ApprendreSQL #Data #Formation"
- },
- {
-  "n": 14,
-  "date": "2027-01-12",
-  "fichier": "reel-14-basket.mp4",
-  "titre_youtube": "Combien de points au basket ? Défi SQL n° 14 #Shorts",
-  "legende": "🏀 Combien de points au basket ?\n\nJe veux le total de points de chaque joueur.\nSurprise : Paul n'a plus de points. Il en avait quatre. Il demande à voir la vidéo.\n\nTu mets quoi, toi, à la place ?\nA) COALESCE   B) NULLIF   C) SUM\n\nDonne ta réponse en commentaire 👇\n✅ La réponse est gratuite, exercice n° 14 : https://exercices.eloaformation.com/defi/#14\n🎓 Des centaines d'exercices SQL et Python t'attendent. Lien en bio.\n📧 contact@eloaformation.com\n\n#SQL #SQLServer #ApprendreSQL #Data #Sport"
- },
- {
-  "n": 15,
-  "date": "2027-01-13",
-  "fichier": "reel-15-buffet.mp4",
-  "titre_youtube": "Combien d'invités au buffet ? Défi SQL n° 15 #Shorts",
-  "legende": "🍕 Combien d'invités au buffet ?\n\nJe veux la liste des invités.\nSurprise : Paul est venu trois fois. Non. Il s'est juste resservi trois fois.\n\nTu mets quoi, toi, à la place ?\nA) ALL   B) DISTINCT   C) UNIQUE\n\nDonne ta réponse en commentaire 👇\n✅ La réponse est gratuite, exercice n° 15 : https://exercices.eloaformation.com/defi/#15\n🎓 Des centaines d'exercices SQL et Python t'attendent. Lien en bio.\n📧 contact@eloaformation.com\n\n#SQL #SQLServer #ApprendreSQL #Data #Formation"
- },
- {
-  "n": 16,
-  "date": "2027-01-14",
-  "fichier": "reel-16-piscine.mp4",
-  "titre_youtube": "Qui est qualifié à la piscine ? Défi SQL n° 16 #Shorts",
-  "legende": "🏊 Qui est qualifié à la piscine ?\n\nJe veux les nageurs entre trente et quarante secondes.\nSurprise : Marie est éliminée, avec trente pile. Et Paul ? Il nage encore. On va fermer la piscine.\n\nTu mets quoi, toi, à la place ?\nA) IN   B) BETWEEN   C) LIKE\n\nDonne ta réponse en commentaire 👇\n✅ La réponse est gratuite, exercice n° 16 : https://exercices.eloaformation.com/defi/#16\n🎓 Des centaines d'exercices SQL et Python t'attendent. Lien en bio.\n📧 contact@eloaformation.com\n\n#SQL #SQLServer #ApprendreSQL #Data #Sport"
- },
- {
-  "n": 17,
-  "date": "2027-01-15",
-  "fichier": "reel-17-babyfoot.mp4",
-  "titre_youtube": "Qui est champion de baby-foot ? Défi SQL n° 17 #Shorts",
-  "legende": "⚽ Qui est champion de baby-foot ?\n\nJe veux un champion dans chaque équipe.\nSurprise : Un seul classement, pour tout le monde. Paul est dernier partout. Il dit que la table penche.\n\nTu mets quoi, toi, à la place ?\nA) PARTITION BY   B) GROUP BY   C) DISTINCT\n\nDonne ta réponse en commentaire 👇\n✅ La réponse est gratuite, exercice n° 17 : https://exercices.eloaformation.com/defi/#17\n🎓 Des centaines d'exercices SQL et Python t'attendent. Lien en bio.\n📧 contact@eloaformation.com\n\n#SQL #SQLServer #ApprendreSQL #Data #Formation"
- },
- {
-  "n": 18,
-  "date": "2027-01-16",
-  "fichier": "reel-18-ski.mp4",
-  "titre_youtube": "Qui a perdu son ski ? Défi SQL n° 18 #Shorts",
-  "legende": "🎿 Qui a perdu son ski ?\n\nJe veux tous les skieurs, et tous les skis.\nSurprise : Paul a disparu, et un ski aussi. On a retrouvé le ski. Pour Paul, on cherche encore.\n\nTu mets quoi, toi, à la place ?\nA) LEFT JOIN   B) RIGHT JOIN   C) FULL JOIN\n\nDonne ta réponse en commentaire 👇\n✅ La réponse est gratuite, exercice n° 18 : https://exercices.eloaformation.com/defi/#18\n🎓 Des centaines d'exercices SQL et Python t'attendent. Lien en bio.\n📧 contact@eloaformation.com\n\n#SQL #SQLServer #ApprendreSQL #Data #Sport"
- },
- {
-  "n": 19,
-  "date": "2027-01-17",
-  "fichier": "reel-19-table-videe.mp4",
-  "titre_youtube": "Qui a vidé la table ? Défi SQL n° 19 #Shorts",
-  "legende": "🔥 Qui a vidé la table ?\n\nJe veux retirer Paul de la liste.\nSurprise : Plus personne. Il est dix-sept heures, on est vendredi, et je transpire.\n\nTu mets quoi, toi, à la place ?\nA) HAVING   B) ORDER BY   C) WHERE\n\nDonne ta réponse en commentaire 👇\n✅ La réponse est gratuite, exercice n° 19 : https://exercices.eloaformation.com/defi/#19\n🎓 Des centaines d'exercices SQL et Python t'attendent. Lien en bio.\n📧 contact@eloaformation.com\n\n#SQL #SQLServer #ApprendreSQL #Data #Formation"
- },
- {
-  "n": 20,
-  "date": "2027-01-18",
-  "fichier": "reel-20-pingpong.mp4",
-  "titre_youtube": "Qui joue contre qui ? Défi SQL n° 20 #Shorts",
-  "legende": "🏓 Qui joue contre qui ?\n\nTournoi de ping-pong. Je veux tous les matchs possibles.\nSurprise : Chacun joue contre lui-même. Paul contre Paul. Et il a perdu.\n\nTu mets quoi, toi, à la place ?\nA) <>   B) <   C) >=\n\nDonne ta réponse en commentaire 👇\n✅ La réponse est gratuite, exercice n° 20 : https://exercices.eloaformation.com/defi/#20\n🎓 Des centaines d'exercices SQL et Python t'attendent. Lien en bio.\n📧 contact@eloaformation.com\n\n#SQL #SQLServer #ApprendreSQL #Data #Sport"
+  "fichier": "defi-10-tennis.mp4",
+  "titre_youtube": "10 est plus petit que 9. Selon ta base de données. #Shorts",
+  "legende": "10 est plus petit que 9. Selon ta base de données.\n\n🎾 Qui a gagné au tennis ?\nAvec un simple ORDER BY, Paul est dernier. Avec dix jeux.\n\nTu réponds quoi au recruteur ?\nA) ROUND   B) CAST   C) SUM\n\nDonne ta réponse en commentaire 👇\n✅ La réponse est gratuite, exercice n° 10 : https://exercices.eloaformation.com/defi/#10\n🎓 Des centaines d'exercices SQL et Python t'attendent. Lien en bio.\n📧 contact@eloaformation.com\n\n#SQL #SQLServer #EntretienTechnique #Développeur #Data"
  }
 ]
