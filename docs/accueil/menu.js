@@ -1,5 +1,5 @@
 // Menu du haut, sur toutes les pages publiques : plus gros, « Les cours » en bouton orange, « Exercices » ajouté, tout en français
-(()=>{if(document.getElementById('eloa-menu'))return;
+(()=>{if(document.getElementById('eloa-menu'))return;{const m=document.createElement('script');m.src=new URL('titres.js?v=1',document.currentScript.src).href;document.head.append(m)}
 const s=document.createElement('style');s.id='eloa-menu';s.textContent=`
 header nav a{font-size:19px!important;font-weight:600!important;line-height:1.3!important}
 header nav ul{align-items:center!important}

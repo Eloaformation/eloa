@@ -1,0 +1,283 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exercices Python corrigés : 60 exercices gratuits | ELOA</title><meta name="description" content="60 exercices Python corrigés et gratuits : calculs, texte, listes, dictionnaires, boucles, puis questions d'entretien. Solution expliquée, et tu codes en ligne."><link rel="canonical" href="https://exercices.eloaformation.com/exercices-python/">
+<meta property="og:title" content="Exercices Python corrigés : 60 exercices gratuits"><meta property="og:description" content="60 exercices Python corrigés et gratuits : calculs, texte, listes, dictionnaires, boucles, puis questions d'entretien. Solution expliquée, et tu codes en ligne."><meta property="og:image" content="https://exercices.eloaformation.com/defi/couv/large-01.jpg">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BNPSP28VW4"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-BNPSP28VW4')</script>
+<style>@font-face{font-family:Jost;src:url(../polices/jost.woff2) format("woff2");font-weight:100 900;font-display:swap}@font-face{font-family:JBM;src:url(../polices/mono.woff2) format("woff2");font-weight:100 800;font-display:swap}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:400 18px/1.55 Jost,"Century Gothic",system-ui,sans-serif;color:#1b2550;background:#fff}h1,h2,h3,p{margin:0}.l{width:min(860px,calc(100% - 36px));margin:auto}
+header{background:#0b0d12;color:#fff;padding:18px 0 56px}header nav{display:flex;gap:22px;align-items:center;flex-wrap:wrap}header a{color:#fff;text-decoration:none;font-weight:600}header nav a:first-child{font-size:24px;font-weight:700;margin-right:auto}
+h1{font-size:clamp(46px,8.4vw,92px);line-height:.93;letter-spacing:-.035em;font-weight:800;margin-top:52px;text-wrap:balance}header p{font-size:21px;margin-top:22px;max-width:34em;color:#d5d9e3}.go{display:inline-block;background:#d9481f;padding:14px 26px;border-radius:8px;margin-top:26px;font-size:19px}
+.som{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0 32px;padding:34px 0 0;margin:0 auto;list-style:none}.som a{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #dfe2ec;color:inherit;text-decoration:none;font-weight:600}.som a:hover{color:#d9481f}.som i{font-style:normal;color:#555d7c;font-weight:400}
+section{padding-top:64px}h2{font-size:clamp(32px,5vw,46px);line-height:1.05;letter-spacing:-.025em}.in{color:#555d7c;margin-top:10px;font-size:20px}article{padding:34px 0 30px;border-bottom:1px solid #dfe2ec;scroll-margin-top:12px}h3{font-size:25px;line-height:1.15;display:flex;gap:14px;margin-bottom:10px}h3 span{color:#d9481f;min-width:1.2em}
+.ac{margin-top:14px}.ac a{color:#b93a15;font-weight:600;text-underline-offset:5px}summary{cursor:pointer;font-weight:600;padding:10px 0;min-height:44px}pre{font:500 16px/1.6 JBM,ui-monospace,Consolas,monospace;font-variant-ligatures:none;background:#141a38;color:#fff;padding:18px 20px;border-radius:10px;overflow-x:auto;margin:6px 0 16px}
+.tbs{display:flex;flex-wrap:wrap;gap:14px 30px;margin:14px 0 6px}.tb{overflow-x:auto;max-width:100%}table{border-collapse:collapse;font-size:16px}caption{text-align:left;font-weight:600;padding-bottom:4px}td,th{text-align:left;padding:5px 18px 5px 0;border-bottom:1px solid #dfe2ec}th{color:#555d7c;font-weight:600}li{margin-top:6px}ul{padding-left:20px}.don{margin-top:14px}.cl{background:#f3f5fb;color:#1b2550}code{font:500 16px JBM,ui-monospace,monospace}
+.fin{background:#0b0d12;color:#fff;margin-top:72px;padding:56px 0 64px}.fin p{margin-top:14px;font-size:20px;color:#d5d9e3;max-width:34em}.fin a{color:#fff;font-weight:600}a.go{color:#fff;text-decoration:none}@media(max-width:560px){header nav{gap:6px 13px;font-size:16px}}:focus-visible{outline:3px solid #ff8a5c;outline-offset:3px}</style></head><body>
+<header><div class="l"><nav aria-label="Menu"><a href="/">ELOA.</a><a href="/defi/">Défis</a><a href="/exercices-sql/">SQL</a><a href="/exercices-python-ia/">Python IA</a><a href="https://cours.eloaformation.com/">Les cours</a></nav>
+<h1>Exercices Python corrigés</h1><p>60 exercices gratuits, de la première fonction aux questions d'entretien. Cherche d'abord, puis ouvre la solution. Tu peux aussi écrire ton code en ligne : il est testé tout de suite.</p><p>Écrits par Olivier Thuillier, DBA depuis 20 ans (Canal+, TF1).</p><a class="go" href="#ex1">Commencer l'exercice 1</a></div></header>
+<main class="l"><ul class="som"><li><a href="#calculer">Calculer<i>5</i></a></li><li><a href="#manier-le-texte">Manier le texte<i>5</i></a></li><li><a href="#decider">Décider<i>5</i></a></li><li><a href="#les-listes">Les listes<i>5</i></a></li><li><a href="#repeter">Répéter<i>5</i></a></li><li><a href="#les-dictionnaires">Les dictionnaires<i>5</i></a></li><li><a href="#filtrer-et-transformer">Filtrer et transformer<i>5</i></a></li><li><a href="#trier-et-dedoublonner">Trier et dédoublonner<i>5</i></a></li><li><a href="#decouper-du-texte">Découper du texte<i>5</i></a></li><li><a href="#eviter-les-pi-ges">Éviter les pièges<i>5</i></a></li><li><a href="#questions-entretien">Questions d&#x27;entretien<i>5</i></a></li><li><a href="#niveau-expert">Niveau expert<i>5</i></a></li></ul><section id="calculer"><h2>Calculer</h2><article id="ex1"><h3><span>1</span>Le total du panier</h3><p>Un client achète plusieurs fois le même article. <strong>Écris la fonction total(prix, quantite). Elle renvoie le prix à payer.</strong></p><pre class="cl">prix = 12
+quantite = 3</pre><p class="ac"><a href="/#python-6">Écrire mon code</a></p>
+<details><summary>Voir la solution</summary><pre>def total(prix, quantite):
+    return prix * quantite</pre><p>Le résultat : <code>36</code></p><ul><li><b>def</b> crée la fonction, avec ses deux entrées entre parenthèses.</li><li><b>return</b> renvoie le résultat à celui qui a appelé la fonction.</li></ul></details></article><article id="ex2"><h3><span>2</span>La durée du film</h3><p>Le cinéma affiche les durées en heures et minutes. Son logiciel veut seulement des minutes. <strong>Écris la fonction en_minutes(heures, minutes). Elle renvoie la durée totale en minutes.</strong></p><pre class="cl">heures = 2
+minutes = 15</pre><p class="ac"><a href="/#python-7">Écrire mon code</a></p>
+<details><summary>Voir la solution</summary><pre>def en_minutes(heures, minutes):
+    return heures * 60 + minutes</pre><p>Le résultat : <code>135</code></p><ul><li><b>La multiplication passe avant l'addition</b>, comme en maths. Pas besoin de parenthèses.</li></ul></details></article><article id="ex3"><h3><span>3</span>Les bonbons qui restent</h3><p>Tu partages des bonbons entre des enfants, à parts égales. <strong>Écris la fonction reste(bonbons, enfants). Elle renvoie le nombre de bonbons qui restent à la fin.</strong></p><pre class="cl">bonbons = 17
+enfants = 5</pre><p class="ac"><a href="/#python-8">Écrire mon code</a></p>
+<details><summary>Voir la solution</summary><pre>def reste(bonbons, enfants):
+    return bonbons % enfants</pre><p>Le résultat : <code>2</code></p><ul><li><b>%</b> s'appelle le modulo : c'est ce qui reste quand on a tout partagé.</li><li><b>//</b>, lui, donne la part de chacun, sans virgule.</li></ul></details></article><article id="ex4"><h3><span>4</span>Le prix en solde</h3><p>La boutique fait une remise en pourcentage. <strong>Écris la fonction prix_solde(prix, remise). Elle renvoie le prix après la remise, arrondi à deux chiffres après la virgule.</strong></p><pre class="cl">prix = 49.90
+remise = 20</pre><p class="ac"><a href="/#python-9">Écrire mon code</a></p>
+<details><summary>Voir la solution</summary><pre>def prix_solde(prix, remise):
+    return round(prix - prix * remise / 100, 2)</pre><p>Le résultat : <code>39.92</code></p><ul><li><b>prix * remise / 100</b>, c'est ce qu'on enlève.</li><li><b>round(…, 2)</b> garde deux chiffres après la virgule.</li></ul></details></article><article id="ex5"><h3><span>5</span>Le thermomètre américain</h3><p>Tu pars à New York. Là-bas, la température est en Fahrenheit. <strong>Écris la fonction fahrenheit(celsius). Le calcul : multiplie par 9, divise par 5, puis ajoute 32.</strong></p><pre class="cl">celsius = 20</pre><p class="ac"><a href="/#python-10">Écrire mon code</a></p>
+<details><summary>Voir la solution</summary><pre>def fahrenheit(celsius):
+    return celsius * 9 / 5 + 32</pre><p>Le résultat : <code>68.0</code></p><ul><li><b>/ donne toujours un nombre à virgule</b> en Python : 100 / 5 vaut 20.0.</li></ul></details></article></section><section id="manier-le-texte"><h2>Manier le texte</h2><article id="ex6"><h3><span>6</span>Le message d&#x27;accueil</h3><p>Ton site dit bonjour à chaque visiteur, par son prénom. <strong>Écris la fonction bonjour(prenom). Pour Léa, elle renvoie exactement : Bonjour Léa !</strong></p><pre class="cl">prenom = &quot;Léa&quot;</pre><p class="ac"><a href="/#python-11">Écrire mon code</a></p>
+<details><summary>Voir la solution</summary><pre>def bonjour(prenom):
+    return f&quot;Bonjour {prenom} !&quot;</pre><p>Le résultat : <code>&#x27;Bonjour Léa !&#x27;</code></p><ul><li><b>Le f devant les guillemets</b> permet de glisser une variable dans le texte.</li><li><b>Les accolades</b> sont remplacées par la valeur.</li></ul></details></article><article id="ex7"><h3><span>7</span>Tout en majuscules</h3><p>Une affiche doit se voir de loin. <strong>Écris la fonction crier(message). Elle renvoie le message en majuscules, suivi d&#x27;un point d&#x27;exclamation collé.</strong></p><pre class="cl">message = &quot;on ferme&quot;</pre><p class="ac"><a href="/#python-12">Écrire mon code</a></p>
+<details><summary>Voir la solution</summary><pre>def crier(message):
+    return message.upper() + &quot;!&quot;</pre><p>Le résultat : <code>&#x27;ON FERME!&#x27;</code></p><ul><li><b>.upper()</b> renvoie une copie en majuscules. Le texte de départ ne change pas.</li><li><b>+</b> colle deux textes.</li></ul></details></article><article id="ex8"><h3><span>8</span>Les initiales</h3><p>Sur les badges, on imprime seulement les initiales. <strong>Écris la fonction initiales(prenom, nom). Pour Léa Martin, elle renvoie LM.</strong></p><pre class="cl">prenom = &quot;Léa&quot;
+nom = &quot;Martin&quot;</pre><p class="ac"><a href="/#python-13">Écrire mon code</a></p>
+<details><summary>Voir la solution</summary><pre>def initiales(prenom, nom):
+    return prenom[0] + nom[0]</pre><p>Le résultat : <code>&#x27;LM&#x27;</code></p><ul><li><b>En Python, on compte à partir de zéro.</b> prenom[0], c'est la première lettre.</li><li><b>+</b> colle les deux lettres.</li></ul></details></article><article id="ex9"><h3><span>9</span>Le mail mal tapé</h3><p>Les clients tapent leur mail avec des espaces et des majuscules. <strong>Écris la fonction nettoyer(mail). Elle enlève les espaces autour, et met tout en minuscules.</strong></p><pre class="cl">mail = &quot;  Lea@Mail.fr &quot;</pre><p class="ac"><a href="/#python-14">Écrire mon code</a></p>
+<details><summary>Voir la solution</summary><pre>def nettoyer(mail):
+    return mail.strip().lower()</pre><p>Le résultat : <code>&#x27;lea@mail.fr&#x27;</code></p><ul><li><b>.strip()</b> enlève les espaces au début et à la fin, pas ceux du milieu.</li><li><b>On enchaîne les deux</b> avec un point : chacun travaille sur le résultat du précédent.</li></ul></details></article><article id="ex10"><h3><span>10</span>Le numéro de téléphone</h3><p>Un numéro arrive avec des espaces. La base de données les refuse. <strong>Écris la fonction sans_espaces(numero). Elle renvoie le numéro sans aucun espace.</strong></p><pre class="cl">numero = &quot;06 11 22 33 44&quot;</pre><p class="ac"><a href="/#python-15">Écrire mon code</a></p>
+<details><summary>Voir la solution</summary><pre>def sans_espaces(numero):
+    return numero.replace(&quot; &quot;, &quot;&quot;)</pre><p>Le résultat : <code>&#x27;0611223344&#x27;</code></p><ul><li><b>.replace(ancien, nouveau)</b> remplace tous les morceaux trouvés, pas seulement le premier.</li><li><b>Le numéro reste un texte.</b> En nombre, il perdrait son zéro du début.</li></ul></details></article></section><section id="decider"><h2>Décider</h2><article id="ex11"><h3><span>11</span>Majeur ou pas ?</h3><p>Le videur vérifie l'âge à l'entrée. <strong>Écris la fonction est_majeur(age). Elle renvoie True à partir de 18 ans, sinon False.</strong></p><pre class="cl">age = 18</pre><p class="ac"><a href="/#python-16">Écrire mon code</a></p>
+<details><summary>Voir la solution</summary><pre>def est_majeur(age):
+    return age &gt;= 18</pre><p>Le résultat : <code>True</code></p><ul><li><b>>=</b> veut dire « plus grand ou égal ». Celui qui a 18 ans pile peut entrer.</li><li><b>Une comparaison donne True ou False.</b> Pas besoin de if.</li></ul></details></article><article id="ex12"><h3><span>12</span>La mention au bac</h3><p>À partir de 16, c'est Très bien. 14, Bien. 12, Assez bien. 10, Admis. En dessous, Raté. <strong>Écris la fonction mention(note). Elle renvoie la bonne mention, écrite comme au-dessus.</strong></p><pre class="cl">note = 14.5</pre><p class="ac"><a href="/#python-17">Écrire mon code</a></p>
+<details><summary>Voir la solution</summary><pre>def mention(note):
+    if note &gt;= 16:
+        return &quot;Très bien&quot;
+    if note &gt;= 14:
+        return &quot;Bien&quot;
+    if note &gt;= 12:
+        return &quot;Assez bien&quot;
+    if note &gt;= 10:
+        return &quot;Admis&quot;
+    return &quot;Raté&quot;</pre><p>Le résultat : <code>&#x27;Bien&#x27;</code></p><ul><li><b>L'ordre compte.</b> On part du plus haut : un 17 ne doit pas s'arrêter à « Admis ».</li><li><b>return arrête la fonction.</b> Les lignes d'après ne sont pas lues.</li></ul></details></article><article id="ex13"><h3><span>13</span>Pair ou impair</h3><p>Les numéros pairs sont du côté droit de la rue. <strong>Écris la fonction cote(numero). Elle renvoie droite si le numéro est pair, gauche sinon.</strong></p><pre class="cl">numero = 42</pre><p class="ac"><a href="/#python-18">Écrire mon code</a></p>
+<details><summary>Voir la solution</summary><pre>def cote(numero):
+    if numero % 2 == 0:
+        return &quot;droite&quot;
+    return &quot;gauche&quot;</pre><p>Le résultat : <code>&#x27;droite&#x27;</code></p><ul><li><b>numero % 2</b> vaut 0 pour un pair, 1 pour un impair.</li><li><b>== compare</b>, alors que = range une valeur dans une variable.</li></ul></details></article><article id="ex14"><h3><span>14</span>Le plus cher des deux</h3><p>Deux devis arrivent sur ton bureau. <strong>Écris la fonction plus_cher(a, b). Elle renvoie le plus grand des deux prix. Essaie sans la fonction max.</strong></p><pre class="cl">a = 120
+b = 95</pre><p class="ac"><a href="/#python-19">Écrire mon code</a></p>
+<details><summary>Voir la solution</summary><pre>def plus_cher(a, b):
+    if a &gt; b:
+        return a
+    return b</pre><p>Le résultat : <code>120</code></p><ul><li><b>Si a n'est pas plus grand</b>, c'est b qu'on renvoie. Le cas « égaux » marche aussi.</li><li><b>max(a, b)</b> fait la même chose en un mot.</li></ul></details></article><article id="ex15"><h3><span>15</span>Le prix du ticket</h3><p>Au musée, c'est gratuit avant 12 ans. De 12 à 25 ans, et à partir de 65 ans, c'est 5 euros. Pour les autres, 9 euros. <strong>Écris la fonction ticket(age). Elle renvoie le prix du billet.</strong></p><pre class="cl">age = 30</pre><p class="ac"><a href="/#python-20">Écrire mon code</a></p>
+<details><summary>Voir la solution</summary><pre>def ticket(age):
+    if age &lt; 12:
+        return 0
+    if age &lt;= 25 or age &gt;= 65:
+        return 5
+    return 9</pre><p>Le résultat : <code>9</code></p><ul><li><b>or</b> : une seule des deux conditions suffit.</li><li><b>On a déjà traité les moins de 12 ans.</b> Pas besoin de le répéter à la deuxième question.</li></ul></details></article></section><section id="les-listes"><h2>Les listes</h2><article id="ex16"><h3><span>16</span>Le premier et le dernier</h3><p>Les coureurs sont rangés dans l'ordre d'arrivée. <strong>Écris la fonction extremes(arrivee). Elle renvoie une liste de deux prénoms : le premier arrivé et le dernier.</strong></p><pre class="cl">arrivee = [&quot;Inès&quot;, &quot;Hugo&quot;, &quot;Léa&quot;, &quot;Karim&quot;]</pre><p class="ac"><a href="/#python-21">Écrire mon code</a></p>
+<details><summary>Voir la solution</summary><pre>def extremes(arrivee):
+    return [arrivee[0], arrivee[-1]]</pre><p>Le résultat : <code>[&#x27;Inès&#x27;, &#x27;Karim&#x27;]</code></p><ul><li><b>[0]</b>, c'est le premier. <b>[-1]</b>, c'est le dernier, même si on ne connaît pas la longueur.</li></ul></details></article><article id="ex17"><h3><span>17</span>La liste de courses</h3><p>Tu veux une nouvelle liste avec un article en plus, sans toucher à l'ancienne. <strong>Écris la fonction ajouter(courses, article). Elle renvoie une nouvelle liste. Celle de départ ne doit pas changer.</strong></p><pre class="cl">courses = [&quot;pain&quot;, &quot;lait&quot;]
+article = &quot;café&quot;</pre><p class="ac"><a href="/#python-22">Écrire mon code</a></p>
+<details><summary>Voir la solution</summary><pre>def ajouter(courses, article):
+    return courses + [article]</pre><p>Le résultat : <code>[&#x27;pain&#x27;, &#x27;lait&#x27;, &#x27;café&#x27;]</code></p><ul><li><b>+ crée une nouvelle liste.</b> L'ancienne ne bouge pas.</li><li><b>courses.append(article)</b> modifierait la liste de celui qui t'a appelé. C'est souvent une mauvaise surprise.</li></ul></details></article><article id="ex18"><h3><span>18</span>Est-il sur la liste ?</h3><p>À l'entrée de la soirée, on cherche un prénom sur la liste. <strong>Écris la fonction est_invite(prenom, invites). Elle renvoie True si le prénom est dans la liste.</strong></p><pre class="cl">prenom = &quot;Karim&quot;
+invites = [&quot;Léa&quot;, &quot;Karim&quot;, &quot;Inès&quot;]</pre><p class="ac"><a href="/#python-23">Écrire mon code</a></p>
+<details><summary>Voir la solution</summary><pre>def est_invite(prenom, invites):
+    return prenom in invites</pre><p>Le résultat : <code>True</code></p><ul><li><b>in</b> cherche dans la liste, et répond True ou False.</li><li><b>La casse compte</b> : karim et Karim sont deux textes différents.</li></ul></details></article><article id="ex19"><h3><span>19</span>Le podium</h3><p>Tu as les scores de tous les joueurs, en vrac. <strong>Écris la fonction podium(scores). Elle renvoie les trois meilleurs scores, du plus grand au plus petit.</strong></p><pre class="cl">scores = [40, 95, 60, 88, 72]</pre><p class="ac"><a href="/#python-24">Écrire mon code</a></p>
+<details><summary>Voir la solution</summary><pre>def podium(scores):
+    return sorted(scores, reverse=True)[:3]</pre><p>Le résultat : <code>[95, 88, 72]</code></p><ul><li><b>sorted</b> renvoie une nouvelle liste triée, sans toucher à l'ancienne.</li><li><b>[:3]</b> prend les trois premiers. S'il n'y en a que deux, il prend les deux, sans erreur.</li></ul></details></article><article id="ex20"><h3><span>20</span>Combien de zéros ?</h3><p>Le professeur veut savoir combien d'élèves ont eu zéro. <strong>Écris la fonction combien(notes, cherchee). Elle compte combien de fois la note est dans la liste.</strong></p><pre class="cl">notes = [12, 0, 15, 0, 8, 0]
+cherchee = 0</pre><p class="ac"><a href="/#python-25">Écrire mon code</a></p>
+<details><summary>Voir la solution</summary><pre>def combien(notes, cherchee):
+    return notes.count(cherchee)</pre><p>Le résultat : <code>3</code></p><ul><li><b>.count(valeur)</b> parcourt la liste et compte. Il renvoie 0 si la valeur n'y est pas.</li></ul></details></article></section><section id="repeter"><h2>Répéter</h2><article id="ex21"><h3><span>21</span>Additionner à la main</h3><p>Tu veux comprendre comment marche sum. <strong>Écris la fonction somme(nombres). Elle additionne tous les nombres, avec une boucle for.</strong></p><pre class="cl">nombres = [10, 5, 20]</pre><p class="ac"><a href="/#python-26">Écrire mon code</a></p>
+<details><summary>Voir la solution</summary><pre>def somme(nombres):
+    total = 0
+    for n in nombres:
+        total = total + n
+    return total</pre><p>Le résultat : <code>35</code></p><ul><li><b>total = 0</b> se met avant la boucle, sinon on repart de zéro à chaque tour.</li><li><b>return est aligné sur for</b>, pas dedans. Sinon la fonction s'arrête au premier nombre.</li></ul></details></article><article id="ex22"><h3><span>22</span>Compter les voyelles</h3><p>Un jeu de lettres donne un point par voyelle. <strong>Écris la fonction voyelles(mot). Elle compte les lettres a, e, i, o, u et y. Le mot est en minuscules, sans accent.</strong></p><pre class="cl">mot = &quot;ordinateur&quot;</pre><p class="ac"><a href="/#python-27">Écrire mon code</a></p>
+<details><summary>Voir la solution</summary><pre>def voyelles(mot):
+    points = 0
+    for lettre in mot:
+        if lettre in &quot;aeiouy&quot;:
+            points = points + 1
+    return points</pre><p>Le résultat : <code>5</code></p><ul><li><b>for lettre in mot</b> prend les lettres une par une.</li><li><b>in</b> marche aussi dans un texte.</li></ul></details></article><article id="ex23"><h3><span>23</span>Le compte à rebours</h3><p>La fusée va partir. <strong>Écris la fonction rebours(n). Elle renvoie la liste des nombres de n à 1. Pour 5 : 5, 4, 3, 2, 1.</strong></p><pre class="cl">n = 5</pre><p class="ac"><a href="/#python-28">Écrire mon code</a></p>
+<details><summary>Voir la solution</summary><pre>def rebours(n):
+    return list(range(n, 0, -1))</pre><p>Le résultat : <code>[5, 4, 3, 2, 1]</code></p><ul><li><b>range(départ, arrêt, pas)</b> : l'arrêt n'est jamais compris. Pour finir à 1, on s'arrête à 0.</li><li><b>list(…)</b> transforme le range en vraie liste.</li></ul></details></article><article id="ex24"><h3><span>24</span>La table de multiplication</h3><p>Ta nièce révise ses tables. <strong>Écris la fonction table(n). Elle renvoie les dix résultats, de n fois 1 à n fois 10.</strong></p><pre class="cl">n = 7</pre><p class="ac"><a href="/#python-29">Écrire mon code</a></p>
+<details><summary>Voir la solution</summary><pre>def table(n):
+    resultats = []
+    for i in range(1, 11):
+        resultats.append(n * i)
+    return resultats</pre><p>Le résultat : <code>[7, 14, 21, 28, 35, 42, 49, 56, 63, 70]</code></p><ul><li><b>range(1, 11)</b> s'arrête à 10 : la fin n'est pas comprise.</li><li><b>append</b> ajoute un résultat à la fin de la liste, à chaque tour.</li></ul></details></article><article id="ex25"><h3><span>25</span>Où sont les pannes ?</h3><p>Une machine envoie OK ou KO, une fois par heure. <strong>Écris la fonction pannes(etats). Elle renvoie les numéros des heures en panne. La première heure porte le numéro 0.</strong></p><pre class="cl">etats = [&quot;OK&quot;, &quot;KO&quot;, &quot;OK&quot;, &quot;OK&quot;, &quot;KO&quot;]</pre><p class="ac"><a href="/#python-30">Écrire mon code</a></p>
+<details><summary>Voir la solution</summary><pre>def pannes(etats):
+    heures = []
+    for heure, etat in enumerate(etats):
+        if etat == &quot;KO&quot;:
+            heures.append(heure)
+    return heures</pre><p>Le résultat : <code>[1, 4]</code></p><ul><li><b>enumerate</b> donne deux choses à chaque tour : la position, puis la valeur.</li><li><b>Il compte à partir de zéro</b>, comme les listes.</li></ul></details></article></section><section id="les-dictionnaires"><h2>Les dictionnaires</h2><article id="ex26"><h3><span>26</span>Le prix à la carte</h3><p>La carte du restaurant associe chaque plat à son prix. <strong>Écris la fonction prix_de(carte, plat). Elle renvoie le prix, ou 0 si le plat n&#x27;est pas à la carte.</strong></p><pre class="cl">carte = {&quot;pizza&quot;: 12, &quot;salade&quot;: 9}
+plat = &quot;pizza&quot;</pre><p class="ac"><a href="/#python-31">Écrire mon code</a></p>
+<details><summary>Voir la solution</summary><pre>def prix_de(carte, plat):
+    return carte.get(plat, 0)</pre><p>Le résultat : <code>12</code></p><ul><li><b>carte[plat]</b> plante si le plat n'existe pas.</li><li><b>.get(clé, valeur de secours)</b> ne plante jamais.</li></ul></details></article><article id="ex27"><h3><span>27</span>Compter les votes</h3><p>La classe vote pour la sortie de fin d'année. <strong>Écris la fonction compter(votes). Elle renvoie un dictionnaire : chaque choix, avec son nombre de voix.</strong></p><pre class="cl">votes = [&quot;mer&quot;, &quot;parc&quot;, &quot;mer&quot;, &quot;mer&quot;, &quot;zoo&quot;]</pre><p class="ac"><a href="/#python-32">Écrire mon code</a></p>
+<details><summary>Voir la solution</summary><pre>def compter(votes):
+    compte = {}
+    for vote in votes:
+        compte[vote] = compte.get(vote, 0) + 1
+    return compte</pre><p>Le résultat : <code>{&#x27;mer&#x27;: 3, &#x27;parc&#x27;: 1, &#x27;zoo&#x27;: 1}</code></p><ul><li><b>{}</b> crée un dictionnaire vide.</li><li><b>get(vote, 0)</b> évite l'erreur la première fois qu'on voit un choix.</li></ul></details></article><article id="ex28"><h3><span>28</span>Tout le stock</h3><p>Le magasin veut savoir combien d'articles il a en tout. <strong>Écris la fonction total_stock(stock). Elle additionne toutes les quantités.</strong></p><pre class="cl">stock = {&quot;stylo&quot;: 40, &quot;cahier&quot;: 25, &quot;gomme&quot;: 10}</pre><p class="ac"><a href="/#python-33">Écrire mon code</a></p>
+<details><summary>Voir la solution</summary><pre>def total_stock(stock):
+    return sum(stock.values())</pre><p>Le résultat : <code>75</code></p><ul><li><b>.values()</b> donne les valeurs, <b>.keys()</b> les clés, et <b>.items()</b> les deux.</li><li><b>sum(stock)</b> tout seul essaierait d'additionner les noms.</li></ul></details></article><article id="ex29"><h3><span>29</span>Un contact de plus</h3><p>Ton répertoire associe un nom à un numéro. <strong>Écris la fonction ajouter_contact(repertoire, nom, tel). Elle renvoie un nouveau répertoire, sans modifier celui de départ.</strong></p><pre class="cl">repertoire = {&quot;Léa&quot;: &quot;0611&quot;}
+nom = &quot;Karim&quot;
+tel = &quot;0622&quot;</pre><p class="ac"><a href="/#python-34">Écrire mon code</a></p>
+<details><summary>Voir la solution</summary><pre>def ajouter_contact(repertoire, nom, tel):
+    return {**repertoire, nom: tel}</pre><p>Le résultat : <code>{&#x27;Léa&#x27;: &#x27;0611&#x27;, &#x27;Karim&#x27;: &#x27;0622&#x27;}</code></p><ul><li><b>**repertoire</b> recopie toutes les paires dans le nouveau dictionnaire.</li><li><b>Si le nom existe déjà</b>, c'est le dernier écrit qui gagne : le numéro est mis à jour.</li></ul></details></article><article id="ex30"><h3><span>30</span>Retrouver le pays</h3><p>Tu as le code de chaque pays. On te demande l'inverse. <strong>Écris la fonction inverser(codes). Les valeurs deviennent les clés, et les clés deviennent les valeurs.</strong></p><pre class="cl">codes = {&quot;France&quot;: &quot;FR&quot;, &quot;Italie&quot;: &quot;IT&quot;}</pre><p class="ac"><a href="/#python-35">Écrire mon code</a></p>
+<details><summary>Voir la solution</summary><pre>def inverser(codes):
+    resultat = {}
+    for pays, code in codes.items():
+        resultat[code] = pays
+    return resultat</pre><p>Le résultat : <code>{&#x27;FR&#x27;: &#x27;France&#x27;, &#x27;IT&#x27;: &#x27;Italie&#x27;}</code></p><ul><li><b>.items()</b> donne la clé et la valeur ensemble.</li><li><b>Attention aux doublons</b> : si deux pays avaient le même code, il n'en resterait qu'un.</li></ul></details></article></section><section id="filtrer-et-transformer"><h2>Filtrer et transformer</h2><article id="ex31"><h3><span>31</span>Les élèves admis</h3><p>On affiche seulement ceux qui ont la moyenne. <strong>Écris la fonction admis(notes). Elle renvoie la liste des prénoms qui ont 10 ou plus.</strong></p><pre class="cl">notes = {&quot;Léa&quot;: 15, &quot;Karim&quot;: 9, &quot;Inès&quot;: 10}</pre><p class="ac"><a href="/#python-36">Écrire mon code</a></p>
+<details><summary>Voir la solution</summary><pre>def admis(notes):
+    return [nom for nom, note in notes.items() if note &gt;= 10]</pre><p>Le résultat : <code>[&#x27;Léa&#x27;, &#x27;Inès&#x27;]</code></p><ul><li><b>Une liste en compréhension</b> se lit comme une phrase : le nom, pour chaque nom et note, si la note vaut au moins 10.</li></ul></details></article><article id="ex32"><h3><span>32</span>Le carré de chacun</h3><p>Tu prépares un tableau pour un cours de maths. <strong>Écris la fonction carres(nombres). Elle renvoie chaque nombre multiplié par lui-même.</strong></p><pre class="cl">nombres = [1, 2, 3, 4]</pre><p class="ac"><a href="/#python-37">Écrire mon code</a></p>
+<details><summary>Voir la solution</summary><pre>def carres(nombres):
+    return [n * n for n in nombres]</pre><p>Le résultat : <code>[1, 4, 9, 16]</code></p><ul><li><b>Le calcul se met devant</b>, la boucle derrière.</li><li><b>n ** 2</b> marche aussi : ** veut dire puissance.</li></ul></details></article><article id="ex33"><h3><span>33</span>Les mots trop longs</h3><p>Un titre ne doit pas contenir de mots trop longs. <strong>Écris la fonction trop_longs(mots, limite). Elle renvoie les mots qui ont plus de lettres que la limite.</strong></p><pre class="cl">mots = [&quot;chat&quot;, &quot;ordinateur&quot;, &quot;mer&quot;, &quot;bibliothèque&quot;]
+limite = 8</pre><p class="ac"><a href="/#python-38">Écrire mon code</a></p>
+<details><summary>Voir la solution</summary><pre>def trop_longs(mots, limite):
+    return [mot for mot in mots if len(mot) &gt; limite]</pre><p>Le résultat : <code>[&#x27;ordinateur&#x27;, &#x27;bibliothèque&#x27;]</code></p><ul><li><b>len</b> compte les lettres d'un texte, ou les éléments d'une liste.</li><li><b>if à la fin</b> choisit ce qu'on garde.</li></ul></details></article><article id="ex34"><h3><span>34</span>Des centimes aux euros</h3><p>La banque envoie les montants en centimes. <strong>Écris la fonction en_euros(centimes). Elle renvoie chaque montant en euros.</strong></p><pre class="cl">centimes = [1250, 99, 300]</pre><p class="ac"><a href="/#python-39">Écrire mon code</a></p>
+<details><summary>Voir la solution</summary><pre>def en_euros(centimes):
+    return [c / 100 for c in centimes]</pre><p>Le résultat : <code>[12.5, 0.99, 3.0]</code></p><ul><li><b>/ garde les virgules.</b> // les couperait : 99 centimes deviendraient 0 euro.</li></ul></details></article><article id="ex35"><h3><span>35</span>Des prénoms propres</h3><p>Le fichier des inscriptions a été rempli à toute vitesse. <strong>Écris la fonction propres(prenoms). Chaque prénom perd ses espaces autour, et prend une majuscule au début, le reste en minuscules.</strong></p><pre class="cl">prenoms = [&quot; léa&quot;, &quot;KARIM&quot;, &quot;inès  &quot;]</pre><p class="ac"><a href="/#python-40">Écrire mon code</a></p>
+<details><summary>Voir la solution</summary><pre>def propres(prenoms):
+    return [p.strip().capitalize() for p in prenoms]</pre><p>Le résultat : <code>[&#x27;Léa&#x27;, &#x27;Karim&#x27;, &#x27;Inès&#x27;]</code></p><ul><li><b>.capitalize()</b> met la première lettre en majuscule et le reste en minuscules.</li><li><b>L'ordre compte</b> : avec un espace devant, la première lettre serait l'espace.</li></ul></details></article></section><section id="trier-et-dedoublonner"><h2>Trier et dédoublonner</h2><article id="ex36"><h3><span>36</span>Les villes sans doublon</h3><p>La même ville revient plusieurs fois dans le fichier. <strong>Écris la fonction villes_uniques(villes). Chaque ville une seule fois, dans l&#x27;ordre alphabétique.</strong></p><pre class="cl">villes = [&quot;Paris&quot;, &quot;Lyon&quot;, &quot;Paris&quot;, &quot;Nice&quot;, &quot;Lyon&quot;]</pre><p class="ac"><a href="/#python-41">Écrire mon code</a></p>
+<details><summary>Voir la solution</summary><pre>def villes_uniques(villes):
+    return sorted(set(villes))</pre><p>Le résultat : <code>[&#x27;Lyon&#x27;, &#x27;Nice&#x27;, &#x27;Paris&#x27;]</code></p><ul><li><b>set</b> est un ensemble : jamais deux fois la même valeur.</li><li><b>Un ensemble n'a pas d'ordre.</b> sorted renvoie une liste bien rangée.</li></ul></details></article><article id="ex37"><h3><span>37</span>Les amis en commun</h3><p>Léa et Karim comparent leurs amis. <strong>Écris la fonction en_commun(a, b). Elle renvoie les prénoms présents dans les deux listes, dans l&#x27;ordre alphabétique.</strong></p><pre class="cl">a = [&quot;Inès&quot;, &quot;Hugo&quot;, &quot;Nora&quot;]
+b = [&quot;Nora&quot;, &quot;Tom&quot;, &quot;Inès&quot;]</pre><p class="ac"><a href="/#python-42">Écrire mon code</a></p>
+<details><summary>Voir la solution</summary><pre>def en_commun(a, b):
+    return sorted(set(a) &amp; set(b))</pre><p>Le résultat : <code>[&#x27;Inès&#x27;, &#x27;Nora&#x27;]</code></p><ul><li><b>&</b> garde l'intersection, <b>|</b> réunit tout, et <b>-</b> enlève.</li></ul></details></article><article id="ex38"><h3><span>38</span>Du plus jeune au plus vieux</h3><p>Chaque personne est un couple : son prénom, puis son âge. <strong>Écris la fonction par_age(personnes). Elle renvoie la liste, triée du plus jeune au plus vieux.</strong></p><pre class="cl">personnes = [(&quot;Léa&quot;, 34), (&quot;Karim&quot;, 19), (&quot;Inès&quot;, 27)]</pre><p class="ac"><a href="/#python-43">Écrire mon code</a></p>
+<details><summary>Voir la solution</summary><pre>def par_age(personnes):
+    return sorted(personnes, key=lambda p: p[1])</pre><p>Le résultat : <code>[(&#x27;Karim&#x27;, 19), (&#x27;Inès&#x27;, 27), (&#x27;Léa&#x27;, 34)]</code></p><ul><li><b>key</b> dit sur quoi trier. Ici p[1], l'âge.</li><li><b>lambda</b> est une petite fonction sans nom, écrite sur place.</li></ul></details></article><article id="ex39"><h3><span>39</span>Le mot le plus long</h3><p>Un jeu récompense le mot le plus long. <strong>Écris la fonction plus_long(mots). En cas d&#x27;égalité, elle renvoie le premier de la liste.</strong></p><pre class="cl">mots = [&quot;mer&quot;, &quot;montagne&quot;, &quot;plage&quot;]</pre><p class="ac"><a href="/#python-44">Écrire mon code</a></p>
+<details><summary>Voir la solution</summary><pre>def plus_long(mots):
+    return max(mots, key=len)</pre><p>Le résultat : <code>&#x27;montagne&#x27;</code></p><ul><li><b>max(mots)</b> tout seul prendrait le dernier dans l'ordre alphabétique.</li><li><b>key=len</b> compare les longueurs. En cas d'égalité, max garde le premier.</li></ul></details></article><article id="ex40"><h3><span>40</span>Le classement</h3><p>Le tournoi est fini, il faut afficher le classement. <strong>Écris la fonction classement(points). Elle renvoie les prénoms, du meilleur au moins bon.</strong></p><pre class="cl">points = {&quot;Léa&quot;: 12, &quot;Karim&quot;: 20, &quot;Inès&quot;: 15}</pre><p class="ac"><a href="/#python-45">Écrire mon code</a></p>
+<details><summary>Voir la solution</summary><pre>def classement(points):
+    return sorted(points, key=points.get, reverse=True)</pre><p>Le résultat : <code>[&#x27;Karim&#x27;, &#x27;Inès&#x27;, &#x27;Léa&#x27;]</code></p><ul><li><b>Trier un dictionnaire, c'est trier ses clés</b>, donc les prénoms.</li><li><b>key=points.get</b> va chercher les points de chacun.</li></ul></details></article></section><section id="decouper-du-texte"><h2>Découper du texte</h2><article id="ex41"><h3><span>41</span>L&#x27;année de naissance</h3><p>La date arrive sous la forme 2026-12-24. <strong>Écris la fonction annee(date). Elle renvoie l&#x27;année, sous forme de nombre.</strong></p><pre class="cl">date = &quot;1998-04-17&quot;</pre><p class="ac"><a href="/#python-46">Écrire mon code</a></p>
+<details><summary>Voir la solution</summary><pre>def annee(date):
+    return int(date.split(&quot;-&quot;)[0])</pre><p>Le résultat : <code>1998</code></p><ul><li><b>split</b> renvoie une liste de morceaux de texte.</li><li><b>int(…)</b> est nécessaire : "1998" est un texte, pas un nombre.</li></ul></details></article><article id="ex42"><h3><span>42</span>La date à la française</h3><p>Le logiciel écrit 2026-12-24. Tes clients préfèrent 24/12/2026. <strong>Écris la fonction date_fr(date). Elle renvoie la date avec le jour en premier, et des barres.</strong></p><pre class="cl">date = &quot;2026-12-24&quot;</pre><p class="ac"><a href="/#python-47">Écrire mon code</a></p>
+<details><summary>Voir la solution</summary><pre>def date_fr(date):
+    a, m, j = date.split(&quot;-&quot;)
+    return f&quot;{j}/{m}/{a}&quot;</pre><p>Le résultat : <code>&#x27;24/12/2026&#x27;</code></p><ul><li><b>a, m, j = …</b> range trois morceaux dans trois variables, d'un seul coup.</li><li><b>On garde du texte</b> : le zéro de 05 ne disparaît pas.</li></ul></details></article><article id="ex43"><h3><span>43</span>Quel type de fichier ?</h3><p>Un dossier mélange des photos et des documents. <strong>Écris la fonction extension(fichier). Elle renvoie ce qui suit le dernier point, en minuscules.</strong></p><pre class="cl">fichier = &quot;Vacances.JPG&quot;</pre><p class="ac"><a href="/#python-48">Écrire mon code</a></p>
+<details><summary>Voir la solution</summary><pre>def extension(fichier):
+    return fichier.split(&quot;.&quot;)[-1].lower()</pre><p>Le résultat : <code>&#x27;jpg&#x27;</code></p><ul><li><b>[-1]</b> prend le dernier morceau, même si le nom contient plusieurs points.</li></ul></details></article><article id="ex44"><h3><span>44</span>Le mot de passe</h3><p>Un mot de passe correct a au moins 8 caractères, dont au moins un chiffre. <strong>Écris la fonction est_solide(mdp). Elle renvoie True ou False.</strong></p><pre class="cl">mdp = &quot;soleil2026&quot;</pre><p class="ac"><a href="/#python-49">Écrire mon code</a></p>
+<details><summary>Voir la solution</summary><pre>def est_solide(mdp):
+    return len(mdp) &gt;= 8 and any(c.isdigit() for c in mdp)</pre><p>Le résultat : <code>True</code></p><ul><li><b>and</b> : les deux conditions doivent être vraies.</li><li><b>any</b> s'arrête au premier chiffre trouvé.</li></ul></details></article><article id="ex45"><h3><span>45</span>Recoller la phrase</h3><p>Un jeu a mélangé des mots, tu les as remis dans l'ordre. <strong>Écris la fonction phrase(mots). Elle les réunit avec un espace entre chaque, et un point à la fin.</strong></p><pre class="cl">mots = [&quot;le&quot;, &quot;chat&quot;, &quot;dort&quot;]</pre><p class="ac"><a href="/#python-50">Écrire mon code</a></p>
+<details><summary>Voir la solution</summary><pre>def phrase(mots):
+    return &quot; &quot;.join(mots) + &quot;.&quot;</pre><p>Le résultat : <code>&#x27;le chat dort.&#x27;</code></p><ul><li><b>Le séparateur se met devant</b> : " ".join(liste).</li><li><b>join n'ajoute rien à la fin</b>, seulement entre les mots.</li></ul></details></article></section><section id="eviter-les-pi-ges"><h2>Éviter les pièges</h2><article id="ex46"><h3><span>46</span>La moyenne de personne</h3><p>Une classe n'a pas encore de notes. Ton programme ne doit pas planter. <strong>Écris la fonction moyenne(notes). Si la liste est vide, elle renvoie 0.</strong></p><pre class="cl">notes = [12, 8, 16]</pre><p class="ac"><a href="/#python-51">Écrire mon code</a></p>
+<details><summary>Voir la solution</summary><pre>def moyenne(notes):
+    if not notes:
+        return 0
+    return sum(notes) / len(notes)</pre><p>Le résultat : <code>12.0</code></p><ul><li><b>if not notes</b> est vrai quand la liste est vide.</li><li><b>Sans ce test</b>, on diviserait par zéro et tout s'arrêterait.</li></ul></details></article><article id="ex47"><h3><span>47</span>Un âge, pas une lettre</h3><p>Le formulaire renvoie du texte. Parfois, les gens écrivent n'importe quoi. <strong>Écris la fonction en_nombre(texte). Elle renvoie le nombre entier, ou -1 si ce n&#x27;en est pas un.</strong></p><pre class="cl">texte = &quot;42&quot;</pre><p class="ac"><a href="/#python-52">Écrire mon code</a></p>
+<details><summary>Voir la solution</summary><pre>def en_nombre(texte):
+    try:
+        return int(texte)
+    except ValueError:
+        return -1</pre><p>Le résultat : <code>42</code></p><ul><li><b>try</b> essaie. Si ça plante, Python saute à <b>except</b>.</li><li><b>int accepte les espaces autour</b>, mais pas les lettres ni les virgules.</li></ul></details></article><article id="ex48"><h3><span>48</span>Partager l&#x27;addition</h3><p>On divise l'addition, mais il arrive que la table soit vide. <strong>Écris la fonction part(addition, personnes). Elle renvoie la part de chacun, arrondie à deux chiffres. S&#x27;il n&#x27;y a personne, elle renvoie None.</strong></p><pre class="cl">addition = 100
+personnes = 3</pre><p class="ac"><a href="/#python-53">Écrire mon code</a></p>
+<details><summary>Voir la solution</summary><pre>def part(addition, personnes):
+    if personnes == 0:
+        return None
+    return round(addition / personnes, 2)</pre><p>Le résultat : <code>33.33</code></p><ul><li><b>None</b> veut dire « rien », « pas de réponse ». Ce n'est pas zéro.</li><li><b>On écarte le cas gênant d'abord</b>, puis on calcule tranquillement.</li></ul></details></article><article id="ex49"><h3><span>49</span>L&#x27;année bissextile</h3><p>Une année est bissextile si elle se divise par 4. Sauf si elle se divise par 100. Mais si elle se divise par 400, elle l'est quand même. <strong>Écris la fonction bissextile(annee). Elle renvoie True ou False.</strong></p><pre class="cl">annee = 2028</pre><p class="ac"><a href="/#python-54">Écrire mon code</a></p>
+<details><summary>Voir la solution</summary><pre>def bissextile(annee):
+    return (annee % 4 == 0 and annee % 100 != 0) or annee % 400 == 0</pre><p>Le résultat : <code>True</code></p><ul><li><b>!=</b> veut dire « différent de ».</li><li><b>1900 ne l'était pas</b>, 2000 l'était. C'est là que se trompent les programmes trop simples.</li></ul></details></article><article id="ex50"><h3><span>50</span>Le palindrome</h3><p>Kayak se lit dans les deux sens. Radar aussi. <strong>Écris la fonction palindrome(mot). Elle renvoie True si le mot se lit pareil à l&#x27;envers, sans tenir compte des majuscules.</strong></p><pre class="cl">mot = &quot;Kayak&quot;</pre><p class="ac"><a href="/#python-55">Écrire mon code</a></p>
+<details><summary>Voir la solution</summary><pre>def palindrome(mot):
+    mot = mot.lower()
+    return mot == mot[::-1]</pre><p>Le résultat : <code>True</code></p><ul><li><b>[::-1]</b> parcourt le texte à l'envers.</li><li><b>lower() d'abord</b> : sinon le K majuscule ne vaut pas le k minuscule.</li></ul></details></article></section><section id="questions-entretien"><h2>Questions d&#x27;entretien</h2><article id="ex51"><h3><span>51</span>Le total par client</h3><p>Une boutique te donne la liste de ses ventes. Elle veut savoir combien chaque client a dépensé. <strong>Écris la fonction total_par_client(ventes). Elle renvoie une liste de couples (client, total), du plus gros total au plus petit. À égalité, range par ordre alphabétique.</strong></p><pre class="cl">ventes = [
+    {&quot;client&quot;: &quot;Léa&quot;, &quot;montant&quot;: 200},
+    {&quot;client&quot;: &quot;Karim&quot;, &quot;montant&quot;: 20},
+    {&quot;client&quot;: &quot;Léa&quot;, &quot;montant&quot;: 40},
+    {&quot;client&quot;: &quot;Inès&quot;, &quot;montant&quot;: 50},
+    {&quot;client&quot;: &quot;Karim&quot;, &quot;montant&quot;: 30},
+]</pre><p class="ac"><a href="/#python-1">Écrire mon code</a></p>
+<details><summary>Voir la solution</summary><pre>def total_par_client(ventes):
+    totaux = {}
+    for v in ventes:
+        client = v[&quot;client&quot;]
+        totaux[client] = totaux.get(client, 0) + v[&quot;montant&quot;]
+    return sorted(totaux.items(), key=lambda c: (-c[1], c[0]))</pre><p>Le résultat : <code>[(&quot;Léa&quot;,240),(&quot;Inès&quot;,50),(&quot;Karim&quot;,50)]</code></p><ul><li><b>Le dictionnaire totaux</b> garde un total par client.</li><li><b>totaux.get(client, 0)</b> renvoie 0 si le client n'est pas encore là. Avec totaux[client], tu aurais une erreur KeyError à la première vente.</li><li><b>totaux.items()</b> donne les couples (client, total).</li><li><b>Le tri se fait sur deux critères :</b> −total pour avoir le plus gros d'abord, puis le nom pour départager Inès et Karim.</li><li><b>Avec une liste vide,</b> la boucle ne tourne pas, et la fonction renvoie une liste vide. Rien à prévoir.</li></ul></details></article><article id="ex52"><h3><span>52</span>La moyenne qui glisse</h3><p>Les ventes changent beaucoup d'un jour à l'autre. Le gérant veut voir la tendance. <strong>Écris la fonction moyenne_glissante(ventes, taille). Pour chaque jour, elle calcule la moyenne du jour et des jours d&#x27;avant, sur taille jours au maximum. Elle renvoie une liste de moyennes.</strong></p><pre class="cl">ventes = [10, 40, 10, 70, 10, 40]
+taille = 3</pre><p class="ac"><a href="/#python-2">Écrire mon code</a></p>
+<details><summary>Voir la solution</summary><pre>def moyenne_glissante(ventes, taille):
+    resultat = []
+    for i in range(len(ventes)):
+        debut = max(0, i - taille + 1)
+        fenetre = ventes[debut:i + 1]
+        resultat.append(sum(fenetre) / len(fenetre))
+    return resultat</pre><p>Le résultat : <code>[10,25,20,40,30,40]</code></p><ul><li><b>i, c'est le jour en cours.</b> Il va de 0 jusqu'au dernier jour.</li><li><b>max(0, …)</b> empêche le début de la fenêtre de devenir négatif. En Python, un indice négatif repart de la fin de la liste.</li><li><b>ventes[debut:i + 1]</b> : la fin d'un slice n'est pas comprise, d'où le + 1.</li><li><b>On divise par len(fenetre)</b>, parce que les premiers jours, la fenêtre n'est pas encore pleine.</li><li><b>Pour une très longue liste</b> et une grande fenêtre, on garde une somme : on ajoute le jour qui entre, et on enlève celui qui sort.</li></ul></details></article><article id="ex53"><h3><span>53</span>Le fichier plein de doublons</h3><p>Tu prépares l'envoi d'une lettre d'information. Personne ne doit la recevoir deux fois. <strong>Écris la fonction sans_doublons(mails). Elle renvoie une nouvelle liste : adresses en minuscules, sans espaces autour, sans doublon, dans l&#x27;ordre de la première apparition.</strong></p><pre class="cl">mails = [
+    &quot;Lea@mail.fr&quot;,
+    &quot;karim@mail.fr&quot;,
+    &quot;  lea@mail.fr &quot;,
+    &quot;ines@mail.fr&quot;,
+    &quot;KARIM@mail.fr&quot;,
+]</pre><p class="ac"><a href="/#python-3">Écrire mon code</a></p>
+<details><summary>Voir la solution</summary><pre>def sans_doublons(mails):
+    deja_vus = set()
+    propres = []
+    for mail in mails:
+        mail = mail.strip().lower()
+        if mail not in deja_vus:
+            deja_vus.add(mail)
+            propres.append(mail)
+    return propres</pre><p>Le résultat : <code>[&quot;lea@mail.fr&quot;,&quot;karim@mail.fr&quot;,&quot;ines@mail.fr&quot;]</code></p><ul><li><b>strip() enlève les espaces</b> au début et à la fin, et lower() met tout en minuscules.</li><li><b>On nettoie avant de comparer.</b> Sinon « Lea@mail.fr » et « lea@mail.fr » sont deux adresses différentes.</li><li><b>L'ensemble deja_vus</b> sert à vérifier. Chercher dans un ensemble reste rapide, même avec un million d'adresses.</li><li><b>La liste propres</b> garde l'ordre d'arrivée. Un ensemble tout seul ne le garde pas.</li><li><b>La version courte :</b> list(dict.fromkeys(m.strip().lower() for m in mails)). Un dictionnaire garde l'ordre d'ajout.</li></ul></details></article><article id="ex54"><h3><span>54</span>Les parenthèses oubliées</h3><p>Un éditeur de code souligne les parenthèses mal fermées. <strong>Écris la fonction bien_ferme(texte). Elle renvoie True si chaque ( [ et { est refermé, dans le bon ordre.</strong></p><pre class="cl">texte = &quot;f(x[0], {y})&quot;</pre><p class="ac"><a href="/#python-56">Écrire mon code</a></p>
+<details><summary>Voir la solution</summary><pre>def bien_ferme(texte):
+    paires = {&quot;)&quot;: &quot;(&quot;, &quot;]&quot;: &quot;[&quot;, &quot;}&quot;: &quot;{&quot;}
+    pile = []
+    for c in texte:
+        if c in &quot;([{&quot;:
+            pile.append(c)
+        elif c in paires:
+            if not pile or pile.pop() != paires[c]:
+                return False
+    return not pile</pre><p>Le résultat : <code>True</code></p><ul><li><b>Une pile</b> : le dernier rangé est le premier sorti. C'est append et pop.</li><li><b>not pile</b> à la fin : s'il reste une ouverture, elle n'a jamais été fermée.</li><li><b>Compter ne suffit pas</b> : dans « ( [ ) ] », les comptes sont bons, mais l'ordre est faux.</li></ul></details></article><article id="ex55"><h3><span>55</span>Le panier qui se souvient</h3><p>Le premier client ajoute du pain. Le deuxième ajoute du lait… et trouve du pain dans son panier. <strong>Écris la fonction panier(article, contenu=None). Elle renvoie le panier avec l&#x27;article en plus. Sans contenu, on part d&#x27;un panier vide, à chaque fois.</strong></p><pre class="cl">article = &quot;pain&quot;</pre><p class="ac"><a href="/#python-57">Écrire mon code</a></p>
+<details><summary>Voir la solution</summary><pre>def panier(article, contenu=None):
+    if contenu is None:
+        contenu = []
+    return contenu + [article]</pre><p>Le résultat : <code>[&#x27;pain&#x27;]</code></p><ul><li><b>Une valeur par défaut est créée une seule fois</b>, quand Python lit la ligne def.</li><li><b>contenu=[]</b> donnerait donc la même liste à tous les clients.</li><li><b>None puis if</b>, c'est la façon correcte de le faire. Question d'entretien très classique.</li></ul></details></article></section><section id="niveau-expert"><h2>Niveau expert</h2><article id="ex56"><h3><span>56</span>Les poupées russes</h3><p>Un dossier contient des dossiers, qui contiennent des dossiers. À n'importe quelle profondeur. <strong>Écris la fonction tout_sortir(boite). Elle renvoie tous les objets dans une seule liste, dans l&#x27;ordre, quelle que soit la profondeur.</strong></p><pre class="cl">boite = [1, [2, [3, 4], []], [[[5]]]]</pre><p class="ac"><a href="/#python-103">Écrire mon code</a></p>
+<details><summary>Voir la solution</summary><pre>def tout_sortir(boite):
+    resultat = []
+    for x in boite:
+        if isinstance(x, list):
+            resultat.extend(tout_sortir(x))
+        else:
+            resultat.append(x)
+    return resultat</pre><p>Le résultat : <code>[1, 2, 3, 4, 5]</code></p><ul><li><b>La fonction s'appelle elle-même</b> sur chaque boîte trouvée. C'est la récursivité.</li><li><b>extend</b> ajoute tous les éléments, <b>append</b> ajouterait la liste entière d'un bloc.</li><li><b>Elle s'arrête toute seule</b> : une boîte vide ne contient plus rien à ouvrir.</li></ul></details></article><article id="ex57"><h3><span>57</span>La sortie du labyrinthe</h3><p>Tu es en haut à gauche. La sortie est en bas à droite. <strong>Écris la fonction sortie(plan). 0 est un passage, 1 un mur. Elle renvoie le plus petit nombre de pas, sans diagonale, ou -1 si c&#x27;est impossible. Le départ et la sortie sont toujours libres.</strong></p><pre class="cl">plan = [[0, 0, 1], [1, 0, 1], [1, 0, 0]]</pre><p class="ac"><a href="/#python-104">Écrire mon code</a></p>
+<details><summary>Voir la solution</summary><pre>from collections import deque
+
+def sortie(plan):
+    h, l = len(plan), len(plan[0])
+    file, vus = deque([(0, 0, 0)]), {(0, 0)}
+    while file:
+        y, x, pas = file.popleft()
+        if (y, x) == (h - 1, l - 1):
+            return pas
+        for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            a, b = y + dy, x + dx
+            if 0 &lt;= a &lt; h and 0 &lt;= b &lt; l and plan[a][b] == 0 and (a, b) not in vus:
+                vus.add((a, b))
+                file.append((a, b, pas + 1))
+    return -1</pre><p>Le résultat : <code>4</code></p><ul><li><b>Une file</b> : premier entré, premier sorti. On explore tout ce qui est à 1 pas, puis à 2 pas.</li><li><b>La première fois qu'on touche la sortie</b>, c'est donc forcément par le chemin le plus court.</li><li><b>vus</b> empêche de tourner en rond.</li><li><b>deque.popleft</b> est immédiat, alors que liste.pop(0) décale tout.</li></ul></details></article><article id="ex58"><h3><span>58</span>Rendre la monnaie</h3><p>La machine doit rendre le moins de pièces possible. <strong>Écris la fonction monnaie(pieces, somme). Elle renvoie le plus petit nombre de pièces pour faire la somme, ou -1 si c&#x27;est impossible. Chaque pièce existe en quantité illimitée.</strong></p><pre class="cl">pieces = [1, 3, 4]
+somme = 6</pre><p class="ac"><a href="/#python-105">Écrire mon code</a></p>
+<details><summary>Voir la solution</summary><pre>def monnaie(pieces, somme):
+    infini = float(&quot;inf&quot;)
+    mini = [0] + [infini] * somme
+    for s in range(1, somme + 1):
+        for p in pieces:
+            if p &lt;= s:
+                mini[s] = min(mini[s], mini[s - p] + 1)
+    return mini[somme] if mini[somme] &lt; infini else -1</pre><p>Le résultat : <code>2</code></p><ul><li><b>Pour 6 avec 1, 3 et 4</b>, la plus grosse d'abord donne 4 + 1 + 1. Mais 3 + 3 est meilleur.</li><li><b>mini[s - p] + 1</b> : la meilleure réponse pour ce qui reste, plus la pièce qu'on pose.</li><li><b>C'est la programmation dynamique</b> : on résout les petits cas une fois, et on s'en sert pour les grands.</li></ul></details></article><article id="ex59"><h3><span>59</span>Compter les îles</h3><p>Une photo satellite : 1 pour la terre, 0 pour l'eau. <strong>Écris la fonction iles(carte). Elle renvoie le nombre d&#x27;îles. Deux terres se touchent par un côté, pas en diagonale.</strong></p><pre class="cl">carte = [[1, 1, 0, 0], [0, 1, 0, 1], [0, 0, 0, 1], [1, 0, 0, 0]]</pre><p class="ac"><a href="/#python-106">Écrire mon code</a></p>
+<details><summary>Voir la solution</summary><pre>def iles(carte):
+    terres = {(y, x) for y, l in enumerate(carte) for x, v in enumerate(l) if v == 1}
+    nombre = 0
+    while terres:
+        nombre += 1
+        pile = [terres.pop()]
+        while pile:
+            y, x = pile.pop()
+            for voisin in ((y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)):
+                if voisin in terres:
+                    terres.remove(voisin)
+                    pile.append(voisin)
+    return nombre</pre><p>Le résultat : <code>3</code></p><ul><li><b>Un ensemble de terres</b> : plus besoin de vérifier les bords de la carte.</li><li><b>Chaque terre visitée est retirée.</b> Quand l'ensemble est vide, tout est compté.</li><li><b>Une pile</b> remplace la récursivité : sur une grande carte, Python refuserait trop d'appels.</li></ul></details></article><article id="ex60"><h3><span>60</span>Le jeu de la vie</h3><p>Chaque case vit ou meurt selon ses huit voisines. Le jeu date de 1970. <strong>Écris la fonction generation(vivantes). Une case vivante reste en vie avec 2 ou 3 voisines. Une case morte naît avec exactement 3. Elle renvoie les cases vivantes suivantes, triées.</strong></p><pre class="cl">vivantes = [(1, 0), (1, 1), (1, 2)]</pre><p class="ac"><a href="/#python-107">Écrire mon code</a></p>
+<details><summary>Voir la solution</summary><pre>from collections import Counter
+
+def generation(vivantes):
+    points = Counter(
+        (y + a, x + b)
+        for y, x in vivantes
+        for a in (-1, 0, 1)
+        for b in (-1, 0, 1)
+        if (a, b) != (0, 0)
+    )
+    actuelles = set(vivantes)
+    return sorted(c for c, n in points.items() if n == 3 or n == 2 and c in actuelles)</pre><p>Le résultat : <code>[(0, 1), (1, 1), (2, 1)]</code></p><ul><li><b>On part des vivantes</b>, pas du plateau. Il peut être infini.</li><li><b>Une case qui n'a aucun point</b> ne peut ni vivre ni naître. Inutile de la regarder.</li><li><b>Les deux règles tiennent en une ligne</b> : 3 points, ou 2 points et déjà en vie.</li></ul></details></article></section></main>
+<div class="fin"><div class="l"><h2>Tu veux aller plus loin ?</h2><p>150 exercices Python, dont 90 réservés aux membres, et les cours Python et SQL en vidéo.</p><p><a class="go" href="https://cours.eloaformation.com/p/join?essai=1">3 jours gratuits</a></p><p><a href="https://cours.eloaformation.com/498c47ab-6a5d-472c-ad5b-be6d53f80310">La formation Python pour débutants</a></p></div></div></body></html>
