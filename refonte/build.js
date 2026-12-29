@@ -3,7 +3,7 @@ const fs=require('fs');process.chdir(__dirname);const L=fs.readFileSync('base.ht
 const g=n=>L[n-1],deb=(n,s)=>{if(!g(n).startsWith(s))throw Error(n+' : '+g(n).slice(0,60));return g(n)};
 const a=x=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${x}"/></svg>`;
 let corps=fs.readFileSync('corps.html','utf8').replaceAll('%OK%',a('M9.2 16.6 4.9 12.3l-1.8 1.8 6.1 6.1L21.4 8 19.6 6.2z')).replace('%G%',a('M15.500 4 17 5.500 10.500 12 17 18.500 15.500 20l-8-8z')).replace('%D%',a('M8.500 4 7 5.500 13.500 12 7 18.500 8.500 20l8-8z')).replace('%P%',a('M7 4v16l13-8z'));
-const app=fs.readFileSync('app.js','utf8'),py=fs.readFileSync('py.js','utf8');
+const app=fs.readFileSync('app.js','utf8'),py=fs.readFileSync('py.js','utf8').replace('%DEFIS%',()=>JSON.stringify(new Function(fs.readFileSync('../docs/defi/donnees.js','utf8')+';return D.sql')().slice(0,10).map(({n,titre,q,t,code,o,ok,say,res})=>({n,titre,q,t,code,o,ok,say,res}))));
 const sql=L.slice(119,128).join('\n').match(/db\.run\(`([\s\S]*?)`\)/)[1].replace(/\b(nom|ville|matiere|titre|boutique)(?=[,)])/g,'$1 COLLATE NOCASE');
 const PYT=JSON.parse(fs.readFileSync('python.json','utf8')),PIA=JSON.parse(fs.readFileSync('pyia.json','utf8')),PUB=[...JSON.parse(fs.readFileSync('membres-public.json','utf8')),...PYT.pub,...PIA.pub],pubs=JSON.stringify(PUB);
 const data=[...L.slice(77,111)].join('\n').replace('const X4=0;',()=>'const X4='+fs.readFileSync('membres.json','utf8')+';')+'\n'+fs.readFileSync('ech.js','utf8')+'\nfor(const e of '+JSON.stringify(JSON.parse(fs.readFileSync('gratuits.json','utf8')))+')EX[e.k]=e;\nfor(const e of '+JSON.stringify([...PYT.ex,...PIA.ex])+')EX[e.k]=e;\nconst PTH='+JSON.stringify(PYT.th)+';\n';deb(99,'const X4=');deb(144,'const DESC=');
