@@ -70,5 +70,85 @@
   "titre_youtube": "10 est plus petit que 9. Selon ta base de données. #Shorts",
   "legende": "10 est plus petit que 9. Selon ta base de données.\n\n🎾 Qui a gagné au tennis ?\nAvec un simple ORDER BY, Paul est dernier. Avec dix jeux.\n\nTu réponds quoi au recruteur ?\nA) ROUND   B) CAST   C) SUM\n\nDonne ta réponse en commentaire 👇\n✅ La réponse est gratuite, exercice n° 10 : https://exercices.eloaformation.com/defi/#10\n🎓 Des centaines d'exercices SQL et Python t'attendent. Lien en bio.\n📧 contact@eloaformation.com\n\n#SQL #SQLServer #EntretienTechnique #Développeur #Data",
   "legende_instagram": "10 est plus petit que 9. Selon ta base de données.\n\n🎾 Qui a gagné au tennis ?\nAvec un simple ORDER BY, Paul est dernier. Avec dix jeux.\n\nTu réponds quoi au recruteur ?\nA) ROUND   B) CAST   C) SUM\n\nDonne ta réponse en commentaire 👇\n✅ La réponse est gratuite, exercice n° 10 : https://exercices.eloaformation.com/defi/#10\n🎓 Des centaines d'exercices SQL et Python t'attendent.\n👉 Touche formationeloa, puis le lien bleu : tu tombes sur le défi.\n📧 contact@eloaformation.com\n\n#SQL #SQLServer #EntretienTechnique #Développeur #Data"
+ },
+ {
+  "n": 11,
+  "date": "2027-01-08",
+  "fichier": "defi-11-raclette.mp4",
+  "titre_youtube": "L'IA a fini avant toi… et elle a tout décalé. #Shorts",
+  "legende": "L'IA a fini avant toi. Et elle a tout décalé.\n\n🧀 Qui a fini la raclette ?\nElle a écrit LEAD. Résultat : elle donne le mois d'après, pas le mois d'avant.\n\nTu réponds quoi au recruteur ?\nA) FIRST_VALUE   B) MAX   C) LAG\n\nDonne ta réponse en commentaire 👇\n✅ La réponse est gratuite, exercice n° 11 : https://exercices.eloaformation.com/defi/#11\n🎓 Des centaines d'exercices SQL et Python t'attendent. Lien en bio.\n📧 contact@eloaformation.com\n\n#SQL #IA #IntelligenceArtificielle #Développeur #Data",
+  "legende_instagram": "L'IA a fini avant toi. Et elle a tout décalé.\n\n🧀 Qui a fini la raclette ?\nElle a écrit LEAD. Résultat : elle donne le mois d'après, pas le mois d'avant.\n\nTu réponds quoi au recruteur ?\nA) FIRST_VALUE   B) MAX   C) LAG\n\nDonne ta réponse en commentaire 👇\n✅ La réponse est gratuite, exercice n° 11 : https://exercices.eloaformation.com/defi/#11\n🎓 Des centaines d'exercices SQL et Python t'attendent.\n👉 Touche formationeloa, puis le lien bleu : tu tombes sur le défi.\n📧 contact@eloaformation.com\n\n#SQL #IA #IntelligenceArtificielle #Développeur #Data"
+ },
+ {
+  "n": 12,
+  "date": "2027-01-09",
+  "fichier": "defi-12-velo.mp4",
+  "titre_youtube": "10 minutes que ta page charge… le client est déjà parti. #Shorts",
+  "legende": "10 minutes que ta page charge. Le client, lui, est déjà parti.\n\n🚴 Qui a fini les deux étapes ?\nPour chaque cycliste, elle relance un SELECT. Paul, lui, a fini dans la voiture-balai.\n\nTu réponds quoi au recruteur ?\nA) UNION ALL   B) EXCEPT   C) INTERSECT\n\nDonne ta réponse en commentaire 👇\n✅ La réponse est gratuite, exercice n° 12 : https://exercices.eloaformation.com/defi/#12\n🎓 Des centaines d'exercices SQL et Python t'attendent. Lien en bio.\n📧 contact@eloaformation.com\n\n#SQL #SQLServer #DBA #Performance #Data",
+  "legende_instagram": "10 minutes que ta page charge. Le client, lui, est déjà parti.\n\n🚴 Qui a fini les deux étapes ?\nPour chaque cycliste, elle relance un SELECT. Paul, lui, a fini dans la voiture-balai.\n\nTu réponds quoi au recruteur ?\nA) UNION ALL   B) EXCEPT   C) INTERSECT\n\nDonne ta réponse en commentaire 👇\n✅ La réponse est gratuite, exercice n° 12 : https://exercices.eloaformation.com/defi/#12\n🎓 Des centaines d'exercices SQL et Python t'attendent.\n👉 Touche formationeloa, puis le lien bleu : tu tombes sur le défi.\n📧 contact@eloaformation.com\n\n#SQL #SQLServer #DBA #Performance #Data"
+ },
+ {
+  "n": 13,
+  "date": "2027-01-10",
+  "fichier": "defi-13-vaisselle.mp4",
+  "titre_youtube": "3 personnes ont fait la vaisselle ? Ta requête se trompe. #Shorts",
+  "legende": "3 personnes ont fait la vaisselle. Ta requête se trompe.\n\n🍽️ Qui a fait la vaisselle ?\nAvec COUNT(*), elle en trouve trois. Pourtant, Paul n'a jamais touché une éponge.\n\nTu réponds quoi au recruteur ?\nA) COUNT(prenom)   B) MAX(jour)   C) COUNT(jour)\n\nDonne ta réponse en commentaire 👇\n✅ La réponse est gratuite, exercice n° 13 : https://exercices.eloaformation.com/defi/#13\n🎓 Des centaines d'exercices SQL et Python t'attendent. Lien en bio.\n📧 contact@eloaformation.com\n\n#SQL #SQLServer #EntretienTechnique #Développeur #Data",
+  "legende_instagram": "3 personnes ont fait la vaisselle. Ta requête se trompe.\n\n🍽️ Qui a fait la vaisselle ?\nAvec COUNT(*), elle en trouve trois. Pourtant, Paul n'a jamais touché une éponge.\n\nTu réponds quoi au recruteur ?\nA) COUNT(prenom)   B) MAX(jour)   C) COUNT(jour)\n\nDonne ta réponse en commentaire 👇\n✅ La réponse est gratuite, exercice n° 13 : https://exercices.eloaformation.com/defi/#13\n🎓 Des centaines d'exercices SQL et Python t'attendent.\n👉 Touche formationeloa, puis le lien bleu : tu tombes sur le défi.\n📧 contact@eloaformation.com\n\n#SQL #SQLServer #EntretienTechnique #Développeur #Data"
+ },
+ {
+  "n": 14,
+  "date": "2027-01-11",
+  "fichier": "defi-14-basket.mp4",
+  "titre_youtube": "L'IA a compté les points… un joueur a tout perdu. #Shorts",
+  "legende": "L'IA a compté les points. Et un joueur a tout perdu.\n\n🏀 Combien de points au basket ?\nElle a mis un simple +. Résultat : Paul n'a plus aucun point. Il en avait quatre.\n\nTu réponds quoi au recruteur ?\nA) COALESCE   B) NULLIF   C) SUM\n\nDonne ta réponse en commentaire 👇\n✅ La réponse est gratuite, exercice n° 14 : https://exercices.eloaformation.com/defi/#14\n🎓 Des centaines d'exercices SQL et Python t'attendent. Lien en bio.\n📧 contact@eloaformation.com\n\n#SQL #IA #IntelligenceArtificielle #Développeur #Data",
+  "legende_instagram": "L'IA a compté les points. Et un joueur a tout perdu.\n\n🏀 Combien de points au basket ?\nElle a mis un simple +. Résultat : Paul n'a plus aucun point. Il en avait quatre.\n\nTu réponds quoi au recruteur ?\nA) COALESCE   B) NULLIF   C) SUM\n\nDonne ta réponse en commentaire 👇\n✅ La réponse est gratuite, exercice n° 14 : https://exercices.eloaformation.com/defi/#14\n🎓 Des centaines d'exercices SQL et Python t'attendent.\n👉 Touche formationeloa, puis le lien bleu : tu tombes sur le défi.\n📧 contact@eloaformation.com\n\n#SQL #IA #IntelligenceArtificielle #Développeur #Data"
+ },
+ {
+  "n": 15,
+  "date": "2027-01-12",
+  "fichier": "defi-15-buffet.mp4",
+  "titre_youtube": "10 minutes d'attente, pour une liste d'invités. #Shorts",
+  "legende": "10 minutes d'attente. Pour une liste d'invités.\n\n🍕 Combien d'invités au buffet ?\nPour chaque plat, elle relance un SELECT. Paul en a profité pour se resservir trois fois.\n\nTu réponds quoi au recruteur ?\nA) ALL   B) DISTINCT   C) UNIQUE\n\nDonne ta réponse en commentaire 👇\n✅ La réponse est gratuite, exercice n° 15 : https://exercices.eloaformation.com/defi/#15\n🎓 Des centaines d'exercices SQL et Python t'attendent. Lien en bio.\n📧 contact@eloaformation.com\n\n#SQL #SQLServer #DBA #Performance #Data",
+  "legende_instagram": "10 minutes d'attente. Pour une liste d'invités.\n\n🍕 Combien d'invités au buffet ?\nPour chaque plat, elle relance un SELECT. Paul en a profité pour se resservir trois fois.\n\nTu réponds quoi au recruteur ?\nA) ALL   B) DISTINCT   C) UNIQUE\n\nDonne ta réponse en commentaire 👇\n✅ La réponse est gratuite, exercice n° 15 : https://exercices.eloaformation.com/defi/#15\n🎓 Des centaines d'exercices SQL et Python t'attendent.\n👉 Touche formationeloa, puis le lien bleu : tu tombes sur le défi.\n📧 contact@eloaformation.com\n\n#SQL #SQLServer #DBA #Performance #Data"
+ },
+ {
+  "n": 16,
+  "date": "2027-01-13",
+  "fichier": "defi-16-piscine.mp4",
+  "titre_youtube": "30 secondes pile… et ta requête l'a oubliée. #Shorts",
+  "legende": "Marie nage en 30 secondes pile. Et ta requête l'a oubliée.\n\n🏊 Qui est qualifié à la piscine ?\nTu écris « > 30 ». Résultat : Marie est éliminée, alors que 30 compte.\n\nTu réponds quoi au recruteur ?\nA) IN   B) BETWEEN   C) LIKE\n\nDonne ta réponse en commentaire 👇\n✅ La réponse est gratuite, exercice n° 16 : https://exercices.eloaformation.com/defi/#16\n🎓 Des centaines d'exercices SQL et Python t'attendent. Lien en bio.\n📧 contact@eloaformation.com\n\n#SQL #SQLServer #EntretienTechnique #Développeur #Data",
+  "legende_instagram": "Marie nage en 30 secondes pile. Et ta requête l'a oubliée.\n\n🏊 Qui est qualifié à la piscine ?\nTu écris « > 30 ». Résultat : Marie est éliminée, alors que 30 compte.\n\nTu réponds quoi au recruteur ?\nA) IN   B) BETWEEN   C) LIKE\n\nDonne ta réponse en commentaire 👇\n✅ La réponse est gratuite, exercice n° 16 : https://exercices.eloaformation.com/defi/#16\n🎓 Des centaines d'exercices SQL et Python t'attendent.\n👉 Touche formationeloa, puis le lien bleu : tu tombes sur le défi.\n📧 contact@eloaformation.com\n\n#SQL #SQLServer #EntretienTechnique #Développeur #Data"
+ },
+ {
+  "n": 17,
+  "date": "2027-01-14",
+  "fichier": "defi-17-babyfoot.mp4",
+  "titre_youtube": "L'IA a fait le classement… une équipe n'a plus de champion. #Shorts",
+  "legende": "L'IA a fait le classement. Une équipe n'a plus de champion.\n\n⚽ Qui est champion de baby-foot ?\nElle classe tout le monde avec ORDER BY. Résultat : un seul classement pour deux équipes.\n\nTu réponds quoi au recruteur ?\nA) PARTITION BY   B) GROUP BY   C) DISTINCT\n\nDonne ta réponse en commentaire 👇\n✅ La réponse est gratuite, exercice n° 17 : https://exercices.eloaformation.com/defi/#17\n🎓 Des centaines d'exercices SQL et Python t'attendent. Lien en bio.\n📧 contact@eloaformation.com\n\n#SQL #IA #IntelligenceArtificielle #Développeur #Data",
+  "legende_instagram": "L'IA a fait le classement. Une équipe n'a plus de champion.\n\n⚽ Qui est champion de baby-foot ?\nElle classe tout le monde avec ORDER BY. Résultat : un seul classement pour deux équipes.\n\nTu réponds quoi au recruteur ?\nA) PARTITION BY   B) GROUP BY   C) DISTINCT\n\nDonne ta réponse en commentaire 👇\n✅ La réponse est gratuite, exercice n° 17 : https://exercices.eloaformation.com/defi/#17\n🎓 Des centaines d'exercices SQL et Python t'attendent.\n👉 Touche formationeloa, puis le lien bleu : tu tombes sur le défi.\n📧 contact@eloaformation.com\n\n#SQL #IA #IntelligenceArtificielle #Développeur #Data"
+ },
+ {
+  "n": 18,
+  "date": "2027-01-15",
+  "fichier": "defi-18-ski.mp4",
+  "titre_youtube": "Le magasin ouvre dans 5 minutes… la liste ne sort pas. #Shorts",
+  "legende": "Le magasin ouvre dans 5 minutes. Et la liste des skis ne sort pas.\n\n🎿 Qui a perdu son ski ?\nElle fait deux jointures, puis un UNION. Résultat : elle lit chaque table deux fois.\n\nTu réponds quoi au recruteur ?\nA) LEFT JOIN   B) RIGHT JOIN   C) FULL JOIN\n\nDonne ta réponse en commentaire 👇\n✅ La réponse est gratuite, exercice n° 18 : https://exercices.eloaformation.com/defi/#18\n🎓 Des centaines d'exercices SQL et Python t'attendent. Lien en bio.\n📧 contact@eloaformation.com\n\n#SQL #SQLServer #DBA #Performance #Data",
+  "legende_instagram": "Le magasin ouvre dans 5 minutes. Et la liste des skis ne sort pas.\n\n🎿 Qui a perdu son ski ?\nElle fait deux jointures, puis un UNION. Résultat : elle lit chaque table deux fois.\n\nTu réponds quoi au recruteur ?\nA) LEFT JOIN   B) RIGHT JOIN   C) FULL JOIN\n\nDonne ta réponse en commentaire 👇\n✅ La réponse est gratuite, exercice n° 18 : https://exercices.eloaformation.com/defi/#18\n🎓 Des centaines d'exercices SQL et Python t'attendent.\n👉 Touche formationeloa, puis le lien bleu : tu tombes sur le défi.\n📧 contact@eloaformation.com\n\n#SQL #SQLServer #DBA #Performance #Data"
+ },
+ {
+  "n": 19,
+  "date": "2027-01-16",
+  "fichier": "defi-19-table-videe.mp4",
+  "titre_youtube": "Vendredi, 17 h : tu effaces une ligne, la table est vide. #Shorts",
+  "legende": "Vendredi, 17 h. Tu effaces une ligne. Et la table est vide.\n\n🔥 Qui a vidé la table ?\nTu lances un DELETE. Paul est bien parti, mais avec tout le monde.\n\nTu réponds quoi au recruteur ?\nA) HAVING   B) ORDER BY   C) WHERE\n\nDonne ta réponse en commentaire 👇\n✅ La réponse est gratuite, exercice n° 19 : https://exercices.eloaformation.com/defi/#19\n🎓 Des centaines d'exercices SQL et Python t'attendent. Lien en bio.\n📧 contact@eloaformation.com\n\n#SQL #SQLServer #EntretienTechnique #Développeur #Data",
+  "legende_instagram": "Vendredi, 17 h. Tu effaces une ligne. Et la table est vide.\n\n🔥 Qui a vidé la table ?\nTu lances un DELETE. Paul est bien parti, mais avec tout le monde.\n\nTu réponds quoi au recruteur ?\nA) HAVING   B) ORDER BY   C) WHERE\n\nDonne ta réponse en commentaire 👇\n✅ La réponse est gratuite, exercice n° 19 : https://exercices.eloaformation.com/defi/#19\n🎓 Des centaines d'exercices SQL et Python t'attendent.\n👉 Touche formationeloa, puis le lien bleu : tu tombes sur le défi.\n📧 contact@eloaformation.com\n\n#SQL #SQLServer #EntretienTechnique #Développeur #Data"
+ },
+ {
+  "n": 20,
+  "date": "2027-01-17",
+  "fichier": "defi-20-pingpong.mp4",
+  "titre_youtube": "L'IA organise le tournoi… chacun joue contre lui-même. #Shorts",
+  "legende": "L'IA organise le tournoi. Et chacun joue contre lui-même.\n\n🏓 Qui joue contre qui ?\nDans la jointure, elle a mis un égal. Résultat : Paul joue contre Paul. Et il a perdu.\n\nTu réponds quoi au recruteur ?\nA) <>   B) <   C) >=\n\nDonne ta réponse en commentaire 👇\n✅ La réponse est gratuite, exercice n° 20 : https://exercices.eloaformation.com/defi/#20\n🎓 Des centaines d'exercices SQL et Python t'attendent. Lien en bio.\n📧 contact@eloaformation.com\n\n#SQL #IA #IntelligenceArtificielle #Développeur #Data",
+  "legende_instagram": "L'IA organise le tournoi. Et chacun joue contre lui-même.\n\n🏓 Qui joue contre qui ?\nDans la jointure, elle a mis un égal. Résultat : Paul joue contre Paul. Et il a perdu.\n\nTu réponds quoi au recruteur ?\nA) <>   B) <   C) >=\n\nDonne ta réponse en commentaire 👇\n✅ La réponse est gratuite, exercice n° 20 : https://exercices.eloaformation.com/defi/#20\n🎓 Des centaines d'exercices SQL et Python t'attendent.\n👉 Touche formationeloa, puis le lien bleu : tu tombes sur le défi.\n📧 contact@eloaformation.com\n\n#SQL #IA #IntelligenceArtificielle #Développeur #Data"
  }
 ]

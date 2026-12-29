@@ -13,12 +13,12 @@ q.addEventListener('keydown',ev=>{if(ev.key=='F5'||(ev.ctrlKey||ev.metaKey)&&ev.
 addEventListener('hashchange',()=>{if(isPy(i)&&!pay&&!$('vex').hidden)pyOn()});
 
 /* haut de l'accueil : exercice des croissants, et Management Studio dessiné derrière (à l'arrêt hors de l'écran) */
-{const DF=%DEFIS%,e=DF[Math.min(9,Math.max(0,Math.floor((Date.now()-Date.parse('2026-12-29T18:00+01:00'))/864e5)))],
+{const DF=%DEFIS%,e=DF[Math.min(DF.length-1,Math.max(0,Math.floor((Date.now()-Date.parse('2026-12-29T18:00+01:00'))/864e5)))],
 tb=(t,n)=>`<table>${n?`<caption>${n}</caption>`:''}<tr>${t.c.map(c=>'<th>'+c).join('')}${t.r.map(r=>'<tr>'+r.map(v=>'<td>'+(v===null?'NULL':H(v))).join('')).join('')}</table>`,
 code=(m,k)=>$('cq').innerHTML=H(e.code).replace(/\b(SELECT|FROM|WHERE|GROUP BY|ORDER BY|HAVING|OVER|CASE|WHEN|THEN|END|AS|AND|ON|DESC|NULL)\b/g,'<b>$1</b>').replace('___',`<u class="${k}">${m}</u>`);
 $('ch').textContent=e.titre;$('cp').textContent=e.q;code('?','');$('ct').innerHTML=e.t.map(t=>tb(t,t.n)).join('');$('cv').textContent='Alors, tu choisis quoi ?';$('rp').innerHTML=e.o.map(o=>`<button type="button">${H(o)}</button>`).join('');
 const B=[...$('rp').children];B.forEach((b,i)=>b.onclick=()=>{const o=e.o[i],r=e.res[o],ok=o==e.ok;B.forEach(c=>c.className='');b.className=ok?'ok':'ko';code(H(o),ok?'ok':'');$('ct').innerHTML=typeof r=='string'?'<p>'+H(r)+'</p>':r.r.length?tb(r,ok?'Résultat':'Ton résultat'):'<p>0 ligne</p>';
-$('cv').innerHTML=ok?'Juste. '+H(e.say)+(e.n<10?` <a href="defi/#${e.n+1}">Défi suivant</a>`:' <a href="#exos">Tous les exercices</a>'):'Pas tout à fait. Regarde le résultat, et essaie encore.'})}
+$('cv').innerHTML=ok?'Juste. '+H(e.say)+(e.n<DF.length?` <a href="defi/#${e.n+1}">Défi suivant</a>`:' <a href="#exos">Tous les exercices</a>'):'Pas tout à fait. Regarde le résultat, et essaie encore.'})}
 {const cv=$('fd'),x=cv.getContext('2d'),Z=.7;let W,H;
 const RQ=[["SELECT c.nom, SUM(v.montant) AS total","FROM ventes v","INNER JOIN clients c ON c.id = v.client_id","WHERE v.jour >= '2026-01-01'","GROUP BY c.nom","ORDER BY total DESC"],["SELECT ville, COUNT(*) AS nb","FROM clients","GROUP BY ville","HAVING COUNT(*) > 10"],["WITH mois AS (","  SELECT MONTH(jour) AS m, SUM(montant) AS ca","  FROM ventes GROUP BY MONTH(jour))","SELECT m, ca, LAG(ca) OVER (ORDER BY m) AS avant","FROM mois"]],
  NB=RQ.map(q=>q.join('').length),MC=/(SELECT|FROM|INNER JOIN|ON|WHERE|GROUP BY|ORDER BY|DESC|AS|HAVING|COUNT|SUM|WITH|OVER|LAG|MONTH)(?![a-z_])|('[^']*'|\d+)/g,ARB=['▾ SRV-PROD','  ▾ Bases de données','    ▸ master','    ▾ eloa','      ▾ Tables','        dbo.clients','        dbo.ventes','        dbo.produits','        dbo.stock','      ▸ Vues','      ▸ Procédures','  ▸ Sécurité','  ▸ Agent SQL Server'];
