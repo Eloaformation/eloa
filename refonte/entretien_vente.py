@@ -31,7 +31,7 @@ table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.3;font-va
 @media(max-width:860px){.mec{height:250px}.mec canvas{width:330px;height:237px;left:-34px}.bul{left:236px;top:34px;font-size:17px;max-width:150px;padding:10px 13px}.lab{margin-bottom:0}.une .w,.duo{grid-template-columns:1fr}.une .w{padding-block:34px 44px;gap:0}.duo{gap:32px}}
 @media(max-width:640px){.niv ul{grid-template-columns:1fr}.niv li{height:auto}.niv .mt{margin-top:4px}.prof{grid-template-columns:1fr;gap:20px}.lab .q,.ret{padding-inline:18px}.ed textarea{padding-inline:18px;font-size:16px}.ed .bas{padding-inline:18px}.cor{padding:22px 18px}.b{width:100%}.ed .b{width:auto}}'''
 JS=r'''
-const ID='eda0ae74-80f0-441c-b0d6-2c16261b0672',BUY='https://cours.eloaformation.com/'+ID+'/buy';
+const ID='entretien-sql-server',BUY='https://cours.eloaformation.com/'+ID+'/buy';
 const monte=()=>{const sec=document.querySelector('.page-sections');if(!sec)return false;const h=document.createElement('div');h.id='eloa-cours';const R=h.attachShadow({mode:'open'}),$=q=>R.querySelector(q);
 const tuile=(x,i)=>i>9?`<li class="c"><h4>${x[0]}</h4><p>${x[1]}</p></li>`:`<li><h4>${x[0]}</h4><p>${x[1]}</p><div class="pi"><code>${x[2]}</code>${x[3]?`<a href="https://exercices.eloaformation.com/#${x[3]}" target="_blank" rel="noopener">Essayer</a>`:''}</div><div class="mt" aria-hidden="true">${x[4].split(';').slice(0,4).map(r=>`<p>${r.split('|').map(c=>`<span>${c}</span>`).join('')}</p>`).join('')}</div></li>`;
 const tab=(c,v)=>`<table><thead><tr>${c.map(x=>`<th>${H(x)}</th>`).join('')}</tr></thead><tbody>${v.map(r=>`<tr>${r.map(x=>x===null?'<td class="nul">NULL</td>':`<td>${H(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>`,H=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;');

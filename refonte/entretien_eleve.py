@@ -24,8 +24,8 @@ ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.t{positi
 .bas{margin-top:72px;border-top:1px solid #ffffff2e;padding-block:28px 40px;color:#cdd4ee}
 #u1,#u2{grid-template-columns:repeat(5,minmax(0,1fr))}#u1 .t,#u2 .t{padding-inline:18px 0}#u1 .t>:not(.mt),#u2 .t>:not(.mt){margin-right:14px}@media(max-width:1000px){ul,#u1,#u2{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:760px){.une{grid-template-columns:1fr;gap:0}.une>div:first-child{padding-bottom:26px}canvas{max-width:300px;margin:auto}ul,#u1,#u2{grid-template-columns:repeat(2,minmax(0,1fr))}.cases{gap:1px}.cases i:nth-child(25){margin-right:5px}}@media(max-width:520px){ul,#u1,#u2{grid-template-columns:1fr}.t{height:auto}.mt{margin-top:16px}.b{width:100%;justify-content:center}.logo{font-size:21px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style></head><body><header class="haut"><div class="w"><div class="bar"><span class="logo">ELOA.</span><a href="https://cours.eloaformation.com/353465bd-7eff-4f7d-ad0d-9a6ea0e5d4aa">Mes autres cours</a></div>
-<div class="une"><div><h1>Ton entretien SQL Server</h1><p class="so">Fais les exercices dans l’ordre, ou choisis celui qui te fait peur. Chaque requête est corrigée tout de suite.</p><div class="av"><p id="nb"></p><div class="cases" id="cs" aria-hidden="true"></div><div class="lg" aria-hidden="true"><span>Entretien</span><span>Expert</span></div></div><a class="b" id="go"></a><p class="ouv" id="ouv" hidden>Certains exercices sont fermés. Pour tout ouvrir, passe par le bouton « Commencer » de <a href="https://cours.eloaformation.com/p/products/eda0ae74-80f0-441c-b0d6-2c16261b0672">ton cours</a>.</p></div><canvas id="hm" width="880" height="760" aria-hidden="true"></canvas></div></div></header>
+</style></head><body><header class="haut"><div class="w"><div class="bar"><span class="logo">ELOA.</span><a href="https://cours.eloaformation.com/toutes-les-formations">Mes autres cours</a></div>
+<div class="une"><div><h1>Ton entretien SQL Server</h1><p class="so">Fais les exercices dans l’ordre, ou choisis celui qui te fait peur. Chaque requête est corrigée tout de suite.</p><div class="av"><p id="nb"></p><div class="cases" id="cs" aria-hidden="true"></div><div class="lg" aria-hidden="true"><span>Entretien</span><span>Expert</span></div></div><a class="b" id="go"></a><p class="ouv" id="ouv" hidden>Certains exercices sont fermés. Pour tout ouvrir, passe par le bouton « Commencer » de <a href="https://cours.eloaformation.com/p/products/entretien-sql-server">ton cours</a>.</p></div><canvas id="hm" width="880" height="760" aria-hidden="true"></canvas></div></div></header>
 <main class="w"><section><div class="tt"><h2>SQL Server, niveau Entretien</h2><p>25 exercices. Les classiques, avec leurs pièges.</p></div><ul id="u1"></ul></section><section><div class="tt"><h2>SQL Server, niveau Expert</h2><p>25 exercices. Ceux qui font la différence.</p></div><ul id="u2"></ul></section></main><footer class="bas"><div class="w">Une question ? <a href="mailto:contact@eloaformation.com">contact@eloaformation.com</a></div></footer>
 <script>@HM@
 const A=@A@,F=new Set,lire=x=>{try{return localStorage.getItem(x)}catch(e){return null}},CODE=self.MB||lire('eloa_code'),$=x=>document.getElementById(x),S=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`,OK=S('M9.2 16.6 4.900 12.300l-1.800 1.800 6.100 6.100L21.400 8 19.600 6.200z'),PL=S('M7 4v16l13-8z'),CA=S('M17 9V7A5 5 0 0 0 7 7v2H5v12h14V9zm-8 0V7a3 3 0 0 1 6 0v2z');
@@ -42,7 +42,7 @@ open('/home/claude/eloa10/docs/entretien/index.html','w').write(H.replace('@GA@'
 # deuxième cours : les 50 nouveaux (exercice-48 à exercice-97)
 P2=[p for p in json.load(open('/home/claude/eloa10/refonte/membres-public.json')) if 238<=p['k']<=287];P2.sort(key=lambda p:(p['niv'],p['k']));assert len(P2)==50
 A2=[dict(g=0,i=p['k'],n=i%25+1,t=p['t'].replace("'",'’'),q=p['q'].replace("'",'’'),c='',tb=p['tu'],l=f"exercice-{p['k']-190}",v=int('v' in p),k=p['niv']) for i,p in enumerate(P2)]
-H2=H.replace("setItem('eloa_cours','entretien')","setItem('eloa_cours','entretien-2')").replace('<h1>Ton entretien SQL Server</h1><p class="so">','<h1>Ton entretien SQL Server, la suite</h1><p class="so">50 nouveaux exercices. ').replace('p/products/eda0ae74-80f0-441c-b0d6-2c16261b0672','p/products/50-nouveaux-exercices-pour-reussir-votre-entretien-sql-server')
+H2=H.replace("setItem('eloa_cours','entretien')","setItem('eloa_cours','entretien-2')").replace('<h1>Ton entretien SQL Server</h1><p class="so">','<h1>Ton entretien SQL Server, la suite</h1><p class="so">50 nouveaux exercices. ').replace('p/products/entretien-sql-server','p/products/50-nouveaux-exercices-pour-reussir-votre-entretien-sql-server')
 assert H2.count('entretien-2')==1 and 'la suite' in H2
 os.makedirs('/home/claude/eloa10/docs/entretien-2',exist_ok=True)
 open('/home/claude/eloa10/docs/entretien-2/index.html','w').write(H2.replace('@GA@',GA).replace('@HM@',open('/home/claude/cours/homme.js').read()).replace('@A@',json.dumps(A2,ensure_ascii=False)))
@@ -58,7 +58,7 @@ for j,(dos,sl,suite) in enumerate([('entretien-python','50-exercices-pour-reussi
     P=rep(H,"setItem('eloa_cours','entretien')",f"setItem('eloa_cours','{dos}')")
     P=rep(P,'Ton entretien SQL Server','Ton entretien Python'+suite)
     P=rep(P,'SQL Server, niveau','Python, niveau');P=rep(P,'Chaque requête est corrigée tout de suite.','Ton code est corrigé tout de suite.')
-    P=rep(P,'p/products/eda0ae74-80f0-441c-b0d6-2c16261b0672','p/products/'+sl)
+    P=rep(P,'p/products/entretien-sql-server','p/products/'+sl)
     P=rep(P,'''${x.tb.split(';').slice(0,4).map(r=>'<div>'+r.split('|').map(c=>`<span>${c}</span>`).join('')+'</div>').join('')}''','<pre>${x.p}</pre>')
     P=rep(P,'.bas{','.mt{background:#14172b;color:#e8ecff}.mt pre{margin:0;padding:12px 14px 14px;font:400 14px/22px JBM,monospace;height:112px;overflow:hidden}.bas{')
     assert 'SQL' not in P.split('<body>')[1].split('<script>')[0],dos
@@ -75,7 +75,7 @@ for j,(dos,sl,suite) in enumerate([('entretien-python-ia','50-exercices-pour-reu
     P=rep(H,"setItem('eloa_cours','entretien')",f"setItem('eloa_cours','{dos}')")
     P=rep(P,'Ton entretien SQL Server','Ton entretien Python et IA'+suite)
     P=rep(P,'SQL Server, niveau','Python et IA, niveau');P=rep(P,'Chaque requête est corrigée tout de suite.','Ton code est corrigé tout de suite.')
-    P=rep(P,'p/products/eda0ae74-80f0-441c-b0d6-2c16261b0672','p/products/'+sl)
+    P=rep(P,'p/products/entretien-sql-server','p/products/'+sl)
     P=rep(P,'''${x.tb.split(';').slice(0,4).map(r=>'<div>'+r.split('|').map(c=>`<span>${c}</span>`).join('')+'</div>').join('')}''','<pre>${x.p}</pre>')
     P=rep(P,'.bas{','.mt{background:#14172b;color:#e8ecff}.mt pre{margin:0;padding:12px 14px 14px;font:400 14px/22px JBM,monospace;height:112px;overflow:hidden}.bas{')
     assert 'SQL' not in P.split('<body>')[1].split('<script>')[0],dos

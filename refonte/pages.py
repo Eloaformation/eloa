@@ -49,7 +49,7 @@ section{{padding-top:64px}}h2{{font-size:clamp(32px,5vw,46px);line-height:1.05;l
 .ac{{margin-top:14px}}.ac a{{color:#b93a15;font-weight:600;text-underline-offset:5px}}summary{{cursor:pointer;font-weight:600;padding:10px 0;min-height:44px}}pre{{font:500 16px/1.6 JBM,ui-monospace,Consolas,monospace;font-variant-ligatures:none;background:#141a38;color:#fff;padding:18px 20px;border-radius:10px;overflow-x:auto;margin:6px 0 16px}}
 .tbs{{display:flex;flex-wrap:wrap;gap:14px 30px;margin:14px 0 6px}}.tb{{overflow-x:auto;max-width:100%}}table{{border-collapse:collapse;font-size:16px}}caption{{text-align:left;font-weight:600;padding-bottom:4px}}td,th{{text-align:left;padding:5px 18px 5px 0;border-bottom:1px solid #dfe2ec}}th{{color:#555d7c;font-weight:600}}li{{margin-top:6px}}ul{{padding-left:20px}}.don{{margin-top:14px}}.cl{{background:#f3f5fb;color:#1b2550}}code{{font:500 16px JBM,ui-monospace,monospace}}
 .fin{{background:#0b0d12;color:#fff;margin-top:72px;padding:56px 0 64px}}.fin p{{margin-top:14px;font-size:20px;color:#d5d9e3;max-width:34em}}.fin a{{color:#fff;font-weight:600}}a.go{{color:#fff;text-decoration:none}}@media(max-width:560px){{header nav{{gap:6px 13px;font-size:16px}}}}:focus-visible{{outline:3px solid #ff8a5c;outline-offset:3px}}</style></head><body>
-<header><div class="l"><nav aria-label="Menu"><a href="/">ELOA.</a><a href="/defi/">Défis</a>{NAV}<a href="https://cours.eloaformation.com/">Les cours</a></nav>
+<header><div class="l"><nav aria-label="Menu"><a href="/">ELOA.</a><a href="/defi/">Défis</a>{NAV}<a href="https://blog.eloaformation.com/">Blog</a><a href="https://cours.eloaformation.com/">Les cours</a></nav>
 <h1>{H1}</h1><p>{INTRO1}</p><p>Écrits par Olivier Thuillier, DBA depuis 20 ans (Canal+, TF1).</p><a class="go" href="#ex1">Commencer l'exercice 1</a></div></header>
 <main class="l"><ul class="som">{''.join(f'<li><a href="#{ID(t)}">{h(t)}<i>{len(l)}</i></a></li>' for t,l in D)}</ul>{corps}</main>
 <div class="fin"><div class="l"><h2>Tu veux aller plus loin ?</h2>{FIN}</div></div></body></html>'''
@@ -57,7 +57,7 @@ section{{padding-top:64px}}h2{{font-size:clamp(32px,5vw,46px);line-height:1.05;l
 ESSAI='<p><a class="go" href="https://cours.eloaformation.com/p/join?essai=1">3 jours gratuits</a></p>';C='https://cours.eloaformation.com/'
 nav=lambda *l:''.join(f'<a href="/{d}/">{t}</a>' for d,t in l);SQL,PYT,IA=('exercices-sql','SQL'),('exercices-python','Python'),('exercices-python-ia','Python IA')
 ecrit('exercices-sql','Exercices SQL corrigés : 60 requêtes gratuites en ligne',"60 exercices SQL corrigés et gratuits, du premier SELECT aux fonctions de fenêtre. Énoncé, solution expliquée, et tu tapes ta requête en ligne, sans rien installer.",'Exercices SQL corrigés',"60 exercices gratuits, du premier SELECT aux fonctions de fenêtre. Cherche d'abord, puis ouvre la solution. Tu peux aussi taper ta requête en ligne : elle est corrigée tout de suite.",D,corps,
- f'<p>150 exercices SQL, dont 90 réservés aux membres, et les cours SQL Server, PostgreSQL, MySQL, Oracle et Python en vidéo.</p>{ESSAI}<p><a href="{C}7b4e4f66-24c2-4b7c-93da-18dff662b4c4">La formation SQL Server de 30 heures</a></p>',nav(PYT))
+ f'<p>150 exercices SQL, dont 90 réservés aux membres, et les cours SQL Server, PostgreSQL, MySQL, Oracle et Python en vidéo.</p>{ESSAI}<p><a href="{C}formation-sql-server">La formation SQL Server de 30 heures</a></p>',nav(PYT))
 def corps_py(D):
  c='';n=0
  for t,l in D:
@@ -69,6 +69,6 @@ def corps_py(D):
  return c
 assert [sum(len(l) for _,l in P[k]) for k in('py','ia')]==[60,10]
 ecrit('exercices-python','Exercices Python corrigés : 60 exercices gratuits',"60 exercices Python corrigés et gratuits : calculs, texte, listes, dictionnaires, boucles, puis questions d'entretien. Solution expliquée, et tu codes en ligne.",'Exercices Python corrigés',"60 exercices gratuits, de la première fonction aux questions d'entretien. Cherche d'abord, puis ouvre la solution. Tu peux aussi écrire ton code en ligne : il est testé tout de suite.",P['py'],corps_py(P['py']),
- f'<p>150 exercices Python, dont 90 réservés aux membres, et les cours Python et SQL en vidéo.</p>{ESSAI}<p><a href="{C}498c47ab-6a5d-472c-ad5b-be6d53f80310">La formation Python pour débutants</a></p>',nav(SQL))
+ f'<p>150 exercices Python, dont 90 réservés aux membres, et les cours Python et SQL en vidéo.</p>{ESSAI}<p><a href="{C}python-debutant">La formation Python pour débutants</a></p>',nav(SQL))
 if os.environ.get('IA'):ecrit('exercices-python-ia','Exercices Python IA corrigés : RAG, agents, softmax',"10 exercices Python et IA corrigés et gratuits : recherche de textes, agents, consigne cachée, softmax, température. Solution expliquée, et tu codes en ligne.",'Exercices Python IA corrigés',"10 exercices gratuits pour comprendre ce qui se passe dans une IA, en écrivant le code toi-même. Cherche d'abord, puis ouvre la solution. Ton code est testé en ligne, tout de suite.",P['ia'],corps_py(P['ia']),
  f'<p>100 exercices Python et IA, dont 90 réservés aux membres : RAG, agents, évaluation, modèles.</p>{ESSAI}',nav(SQL,PYT))
