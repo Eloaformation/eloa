@@ -1,0 +1,38 @@
+<!--{
+ "date": "2026-12-30",
+ "titre": "Supprimer une base SQL Server « en cours d’utilisation »",
+ "desc": "Erreur 3702 : SQL Server refuse ton DROP DATABASE car la base est en cours d’utilisation. Voir qui est connecté, sauvegarder, puis la supprimer. Script à copier.",
+ "intro": "SQL Server refuse ton DROP DATABASE ? Quelqu’un est encore connecté. Voici comment voir qui, et comment supprimer la base proprement.",
+ "code": "<i class=\"k\">DROP DATABASE</i> Ventes;",
+ "msg": "Msg 3702<br>Impossible de supprimer la base de données \"Ventes\", car elle est en cours d’utilisation.",
+ "video": [
+  "_9tc7KyO3wg",
+  "La vidéo : supprimer une base, pas à pas"
+ ],
+ "cours": [
+  "Supprimer, c’est facile. Et récupérer ?",
+  "Le cours BACKUP et RESTORE : 22 leçons, 20 $, accès à vie.",
+  "3d78fad3-31f1-42b2-a09a-cc7e8274cf9a"
+ ]
+}-->
+<h2>Le script qui marche</h2><p>Remplace <code>Ventes</code> par le nom de ta base, puis lance tout d’un coup, dans la même fenêtre.</p>
+<div class="cd"><button type="button">Copier</button><pre><i class="k">USE</i> Ventes;
+<i class="k">ALTER DATABASE</i> Ventes
+  <i class="k">SET SINGLE_USER WITH ROLLBACK IMMEDIATE</i>;
+<i class="k">USE</i> master;
+<i class="k">DROP DATABASE</i> Ventes;</pre></div>
+<p class="st"><b>Attention :</b> ce script coupe tout le monde et annule ce qui était en train de s’écrire. Une base supprimée ne revient pas, sauf depuis une sauvegarde. Fais donc les deux étapes suivantes avant.</p>
+<h2>Regarde d’abord qui est connecté</h2><p>Souvent, c’est toi : un autre onglet de Management Studio est resté ouvert sur la base.</p>
+<div class="cd"><button type="button">Copier</button><pre><i class="k">SELECT</i> session_id, login_name, host_name, program_name
+<i class="k">FROM</i> sys.dm_exec_sessions
+<i class="k">WHERE</i> database_id = <i class="v">DB_ID('Ventes')</i>;</pre></div>
+<table><caption>Exemple de résultat</caption><tr><th>session_id<th>login_name<th>program_name<tr><td>54<td>olivier<td>Management Studio<tr><td>61<td>appli_web<td>Le site de vente</table>
+<p>Ici, le site de vente utilise encore la base. On ne supprime rien, on va d’abord voir l’équipe.</p>
+<h2>Fais une sauvegarde, même si « personne ne s’en sert »</h2>
+<div class="cd"><button type="button">Copier</button><pre><i class="k">BACKUP DATABASE</i> Ventes
+<i class="k">TO DISK</i> = <i class="v">'D:\Backup\Ventes_avant_suppression.bak'</i>
+<i class="k">WITH CHECKSUM</i>;</pre></div>
+<p>Vérifie que le fichier est bien là, et garde-le quelques semaines.</p>
+<h2>Ce que fait le script</h2><ul><li><code>SINGLE_USER</code> : une seule connexion autorisée, la tienne.</li><li><code>ROLLBACK IMMEDIATE</code> : les autres sont déconnectés tout de suite, sans attendre la fin de leur travail.</li><li><code>USE master</code> : tu sors de la base. Sinon, c’est toi qui la bloques.</li><li><code>DROP DATABASE</code> : la base et ses fichiers sont effacés du disque.</li></ul>
+<h2>Et si ça bloque encore ?</h2><ul><li>La base a un instantané (snapshot) : supprime-le d’abord.</li><li>Elle est répliquée, ou en log shipping : retire-la de là avant.</li><li>Elle était hors ligne : la base disparaît, mais les fichiers .mdf et .ldf restent sur le disque. À toi de les effacer.</li></ul>
+<p>Source : <a href="https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-database-transact-sql">la documentation Microsoft de DROP DATABASE</a>.</p>
