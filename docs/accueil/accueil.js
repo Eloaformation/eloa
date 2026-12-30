@@ -219,7 +219,7 @@ bg.style.clipPath=`polygon(0 0,${g+k}% 0,${g-k}% 100%,0 100%)`;bd.style.clipPath
 $('bp').textContent=(L+'\n'+L+'\n').slice(0,Math.floor(s*26)%(L.length*2)+L.length).split('\n').slice(-9).join('\n');
 let p='';for(let i=0;i<=60;i++){const u=i*.42+s*3.2;p+=(i?'L':'M')+i*10+' '+(190-70*Math.abs(Math.sin(u*.31))-60*Math.max(0,Math.sin(u*1.7))*Math.max(0,Math.sin(u*.23))+14*Math.sin(u*3.1)).toFixed(1)}$('cpu').setAttribute('d',p);
 M.forEach((x,i)=>x.style.transform=`scale(${Math.max(0,po((t-5.5-i*.14)/.4))*(1+(i?.04:.012)*Math.sin(s*5+i*1.6))})`)};h.bandeau=ba;
-if(matchMedia('(prefers-reduced-motion:reduce)').matches)ba(8);else{let on=false,d=0,t0=performance.now();ba(0);const b=t=>{if(!on)return;if(t-d>30){d=t;ba((t-t0)/1000)}requestAnimationFrame(b)};new IntersectionObserver(x=>{const v=x[x.length-1].isIntersecting;if(v&&!on){on=true;requestAnimationFrame(b)}else on=v}).observe(bg)}}
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)ba(8);else{let on=false,d=0,t0=performance.now();ba(0);const b=t=>{if(!on)return;if(t-d>30){d=t;ba((t-t0)/1000)}requestAnimationFrame(b)};new IntersectionObserver(x=>{const v=x[x.length-1].isIntersecting;if(v&&!on){on=true;requestAnimationFrame(b)}else on=v}).observe(bg.parentElement)/* pas bg : quand il est découpé, le navigateur le croit hors écran et tout se figeait (30/12) */}}
 
 return true};
 if(!monte()){let n=0;const t=setInterval(()=>{if(monte()||++n>40)clearInterval(t)},100)}
