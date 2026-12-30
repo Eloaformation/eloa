@@ -19,7 +19,7 @@ for(const a of document.querySelectorAll('a[href]'))if(a.getAttribute('href')!==
 for(const h of document.querySelectorAll('header')){
 for(const a of h.querySelectorAll('nav a')){if(a.dataset.eloa||!/\/(353465bd-[^/?]*|toutes-les-formations)$/.test(a.getAttribute('href')||''))continue;a.dataset.eloa='cours';
 const li=a.closest('li')||a;/* téléphone : liens sans <li> */if(li.parentElement.querySelector('[data-eloa=exos]'))continue;
-const n=li.cloneNode(true),b=n.matches('a')?n:n.querySelector('a');b.dataset.eloa='exos';b.href='https://exercices.eloaformation.com/';b.textContent='Exercices';li.after(n);const g=li.cloneNode(true),y=g.matches('a')?g:g.querySelector('a');y.dataset.eloa='blog';y.href='https://blog.eloaformation.com/';y.textContent='Blog';n.after(g)}
+const n=li.cloneNode(true),b=n.matches('a')?n:n.querySelector('a');b.dataset.eloa='exos';b.href='https://exercices.eloaformation.com/';b.textContent='Exercices';li.after(n);const g=li.cloneNode(true),y=g.matches('a')?g:g.querySelector('a');y.dataset.eloa='blog';y.href='https://exercices.eloaformation.com/blog/';y.textContent='Blog';n.after(g)}
 // le rond de l'élève connecté mène à notre page « Mes cours », pas à l'espace blanc de Podia
 for(const a of h.querySelectorAll('a[href="/p/home"]')){a.href='/toutes-les-formations?mes';a.title='Mes cours';a.setAttribute('aria-label','Mes cours')}
 const w=document.createTreeWalker(h,4);let t;while(t=w.nextNode()){const m=/^(\s*)([A-Za-z ]+?)(\s*(?:\(\d+\))?\s*)$/.exec(t.data);if(m&&FR[m[2]])t.data=m[1]+FR[m[2]]+m[3]}}};
