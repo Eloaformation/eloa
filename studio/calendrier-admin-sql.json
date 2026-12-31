@@ -1,0 +1,56 @@
+[
+ {
+  "n": 1,
+  "date": "2027-01-01",
+  "fichier": "admin-sql-01-sauvegarder.mp4",
+  "titre_youtube": "Sauvegarder une base SQL Server en 50 secondes #Shorts",
+  "legende": "Comment backuper une base de données SQL Server ? 💾\n\nBACKUP DATABASE Ventes\nTO DISK = 'D:\\Backup\\Ventes.bak'\nWITH COMPRESSION, CHECKSUM, STATS = 10;\n\nDernier réflexe : RESTORE VERIFYONLY, pour vérifier le fichier.\n\n📌 Administration SQL Server, partie 1. Enregistre la vidéo pour la retrouver.\nTu sauvegardes tes bases tous les combien ? Dis-le en commentaire 👇\n\n🎓 120 exercices gratuits, formation et conseils : cours.eloaformation.com\n👉 https://cours.eloaformation.com\n\n#SQLServer #SQL #DBA #BaseDeDonnées #Informatique",
+  "legende_instagram": "Comment backuper une base de données SQL Server ? 💾\n\nBACKUP DATABASE Ventes\nTO DISK = 'D:\\Backup\\Ventes.bak'\nWITH COMPRESSION, CHECKSUM, STATS = 10;\n\nDernier réflexe : RESTORE VERIFYONLY, pour vérifier le fichier.\n\n📌 Administration SQL Server, partie 1. Enregistre la vidéo pour la retrouver.\nTu sauvegardes tes bases tous les combien ? Dis-le en commentaire 👇\n\n🎓 120 exercices gratuits, formation et conseils : cours.eloaformation.com\n👉 Touche formationeloa, puis le lien bleu.\n\n#SQLServer #SQL #DBA #BaseDeDonnées #Informatique",
+  "legende_tiktok": "Comment backuper une base de données SQL Server ? 💾\n\nBACKUP DATABASE Ventes\nTO DISK = 'D:\\Backup\\Ventes.bak'\nWITH COMPRESSION, CHECKSUM, STATS = 10;\n\nDernier réflexe : RESTORE VERIFYONLY, pour vérifier le fichier.\n\n📌 Administration SQL Server, partie 1. Enregistre la vidéo pour la retrouver.\nTu sauvegardes tes bases tous les combien ? Dis-le en commentaire 👇\n\n🎓 120 exercices gratuits, formation et conseils : cours.eloaformation.com\n\n#SQLServer #SQL #DBA #BaseDeDonnées #Informatique"
+ },
+ {
+  "n": 2,
+  "date": "2027-01-02",
+  "fichier": "admin-sql-02-restaurer-une-base.mp4",
+  "titre_youtube": "Restaurer une base SQL Server en 50 secondes #Shorts",
+  "legende": "Comment restaurer une base de données SQL Server ? ♻️\n\nRESTORE DATABASE Ventes\nFROM DISK = 'D:\\Backup\\Ventes.bak'\nWITH REPLACE, RECOVERY, STATS = 10;\n\nAttention : REPLACE écrase la base existante.\n\n📌 Administration SQL Server, partie 2. Enregistre la vidéo pour la retrouver.\nTu as déjà testé la restauration de tes sauvegardes ? Dis-le en commentaire 👇\n\n🎓 120 exercices gratuits, formation et conseils : cours.eloaformation.com\n👉 https://cours.eloaformation.com\n\n#SQLServer #SQL #DBA #BaseDeDonnées #Informatique",
+  "legende_instagram": "Comment restaurer une base de données SQL Server ? ♻️\n\nRESTORE DATABASE Ventes\nFROM DISK = 'D:\\Backup\\Ventes.bak'\nWITH REPLACE, RECOVERY, STATS = 10;\n\nAttention : REPLACE écrase la base existante.\n\n📌 Administration SQL Server, partie 2. Enregistre la vidéo pour la retrouver.\nTu as déjà testé la restauration de tes sauvegardes ? Dis-le en commentaire 👇\n\n🎓 120 exercices gratuits, formation et conseils : cours.eloaformation.com\n👉 Touche formationeloa, puis le lien bleu.\n\n#SQLServer #SQL #DBA #BaseDeDonnées #Informatique",
+  "legende_tiktok": "Comment restaurer une base de données SQL Server ? ♻️\n\nRESTORE DATABASE Ventes\nFROM DISK = 'D:\\Backup\\Ventes.bak'\nWITH REPLACE, RECOVERY, STATS = 10;\n\nAttention : REPLACE écrase la base existante.\n\n📌 Administration SQL Server, partie 2. Enregistre la vidéo pour la retrouver.\nTu as déjà testé la restauration de tes sauvegardes ? Dis-le en commentaire 👇\n\n🎓 120 exercices gratuits, formation et conseils : cours.eloaformation.com\n\n#SQLServer #SQL #DBA #BaseDeDonnées #Informatique"
+ },
+ {
+  "n": 3,
+  "date": "2027-01-03",
+  "fichier": "admin-sql-03-sauvegarder-le-journal.mp4",
+  "titre_youtube": "Ton journal SQL Server grossit ? BACKUP LOG #Shorts",
+  "legende": "Ton journal de transactions grossit sans arrêt ? 📈\n\nBACKUP LOG Ventes\nTO DISK = 'D:\\Backup\\Ventes.trn'\nWITH COMPRESSION, CHECKSUM;\n\nIl faut d'abord une sauvegarde complète de la base.\n\n📌 Administration SQL Server, partie 3. Enregistre la vidéo pour la retrouver.\nTu sauvegardes ton journal tous les combien ? Dis-le en commentaire 👇\n\n🎓 120 exercices gratuits, formation et conseils : cours.eloaformation.com\n👉 https://cours.eloaformation.com\n\n#SQLServer #SQL #DBA #BaseDeDonnées #Informatique",
+  "legende_instagram": "Ton journal de transactions grossit sans arrêt ? 📈\n\nBACKUP LOG Ventes\nTO DISK = 'D:\\Backup\\Ventes.trn'\nWITH COMPRESSION, CHECKSUM;\n\nIl faut d'abord une sauvegarde complète de la base.\n\n📌 Administration SQL Server, partie 3. Enregistre la vidéo pour la retrouver.\nTu sauvegardes ton journal tous les combien ? Dis-le en commentaire 👇\n\n🎓 120 exercices gratuits, formation et conseils : cours.eloaformation.com\n👉 Touche formationeloa, puis le lien bleu.\n\n#SQLServer #SQL #DBA #BaseDeDonnées #Informatique",
+  "legende_tiktok": "Ton journal de transactions grossit sans arrêt ? 📈\n\nBACKUP LOG Ventes\nTO DISK = 'D:\\Backup\\Ventes.trn'\nWITH COMPRESSION, CHECKSUM;\n\nIl faut d'abord une sauvegarde complète de la base.\n\n📌 Administration SQL Server, partie 3. Enregistre la vidéo pour la retrouver.\nTu sauvegardes ton journal tous les combien ? Dis-le en commentaire 👇\n\n🎓 120 exercices gratuits, formation et conseils : cours.eloaformation.com\n\n#SQLServer #SQL #DBA #BaseDeDonnées #Informatique"
+ },
+ {
+  "n": 4,
+  "date": "2027-01-04",
+  "fichier": "admin-sql-04-verifier-integrite.mp4",
+  "titre_youtube": "DBCC CHECKDB : ta base est-elle saine ? #Shorts",
+  "legende": "Ta base est peut-être abîmée, et tu ne le sais pas. 🩺\n\nDBCC CHECKDB ('Ventes')\nWITH NO_INFOMSGS, ALL_ERRORMSGS;\n\nLance-le la nuit, car il consomme beaucoup.\n\n📌 Administration SQL Server, partie 4. Enregistre la vidéo pour la retrouver.\nTon dernier CHECKDB date de quand ? Dis-le en commentaire 👇\n\n🎓 120 exercices gratuits, formation et conseils : cours.eloaformation.com\n👉 https://cours.eloaformation.com\n\n#SQLServer #SQL #DBA #BaseDeDonnées #Informatique",
+  "legende_instagram": "Ta base est peut-être abîmée, et tu ne le sais pas. 🩺\n\nDBCC CHECKDB ('Ventes')\nWITH NO_INFOMSGS, ALL_ERRORMSGS;\n\nLance-le la nuit, car il consomme beaucoup.\n\n📌 Administration SQL Server, partie 4. Enregistre la vidéo pour la retrouver.\nTon dernier CHECKDB date de quand ? Dis-le en commentaire 👇\n\n🎓 120 exercices gratuits, formation et conseils : cours.eloaformation.com\n👉 Touche formationeloa, puis le lien bleu.\n\n#SQLServer #SQL #DBA #BaseDeDonnées #Informatique",
+  "legende_tiktok": "Ta base est peut-être abîmée, et tu ne le sais pas. 🩺\n\nDBCC CHECKDB ('Ventes')\nWITH NO_INFOMSGS, ALL_ERRORMSGS;\n\nLance-le la nuit, car il consomme beaucoup.\n\n📌 Administration SQL Server, partie 4. Enregistre la vidéo pour la retrouver.\nTon dernier CHECKDB date de quand ? Dis-le en commentaire 👇\n\n🎓 120 exercices gratuits, formation et conseils : cours.eloaformation.com\n\n#SQLServer #SQL #DBA #BaseDeDonnées #Informatique"
+ },
+ {
+  "n": 5,
+  "date": "2027-01-05",
+  "fichier": "admin-sql-05-trouver-un-blocage.mp4",
+  "titre_youtube": "Qui bloque ta base SQL Server ? #Shorts",
+  "legende": "Tout le monde attend, et ta base ne répond plus ? 🚦\n\nLa vue sys.dm_exec_requests te dit qui bloque qui.\nEt DBCC INPUTBUFFER te montre sa dernière requête.\n\n📌 Administration SQL Server, partie 5. Enregistre la vidéo pour la retrouver.\nTon pire blocage, il a duré combien de temps ? Dis-le en commentaire 👇\n\n🎓 120 exercices gratuits, formation et conseils : cours.eloaformation.com\n👉 https://cours.eloaformation.com\n\n#SQLServer #SQL #DBA #BaseDeDonnées #Informatique",
+  "legende_instagram": "Tout le monde attend, et ta base ne répond plus ? 🚦\n\nLa vue sys.dm_exec_requests te dit qui bloque qui.\nEt DBCC INPUTBUFFER te montre sa dernière requête.\n\n📌 Administration SQL Server, partie 5. Enregistre la vidéo pour la retrouver.\nTon pire blocage, il a duré combien de temps ? Dis-le en commentaire 👇\n\n🎓 120 exercices gratuits, formation et conseils : cours.eloaformation.com\n👉 Touche formationeloa, puis le lien bleu.\n\n#SQLServer #SQL #DBA #BaseDeDonnées #Informatique",
+  "legende_tiktok": "Tout le monde attend, et ta base ne répond plus ? 🚦\n\nLa vue sys.dm_exec_requests te dit qui bloque qui.\nEt DBCC INPUTBUFFER te montre sa dernière requête.\n\n📌 Administration SQL Server, partie 5. Enregistre la vidéo pour la retrouver.\nTon pire blocage, il a duré combien de temps ? Dis-le en commentaire 👇\n\n🎓 120 exercices gratuits, formation et conseils : cours.eloaformation.com\n\n#SQLServer #SQL #DBA #BaseDeDonnées #Informatique"
+ },
+ {
+  "n": 6,
+  "date": "2027-01-06",
+  "fichier": "admin-sql-06-utilisateur-lecture-seule.mp4",
+  "titre_youtube": "Un utilisateur en lecture seule sur SQL Server #Shorts",
+  "legende": "Comment donner un accès en lecture seule ? 🔐\n\nCREATE LOGIN, CREATE USER, puis le rôle db_datareader.\nEt on teste les droits avec EXECUTE AS USER.\n\n📌 Administration SQL Server, partie 6. Enregistre la vidéo pour la retrouver.\nChez toi, qui a trop de droits sur la base ? Dis-le en commentaire 👇\n\n🎓 120 exercices gratuits, formation et conseils : cours.eloaformation.com\n👉 https://cours.eloaformation.com\n\n#SQLServer #SQL #DBA #BaseDeDonnées #Informatique",
+  "legende_instagram": "Comment donner un accès en lecture seule ? 🔐\n\nCREATE LOGIN, CREATE USER, puis le rôle db_datareader.\nEt on teste les droits avec EXECUTE AS USER.\n\n📌 Administration SQL Server, partie 6. Enregistre la vidéo pour la retrouver.\nChez toi, qui a trop de droits sur la base ? Dis-le en commentaire 👇\n\n🎓 120 exercices gratuits, formation et conseils : cours.eloaformation.com\n👉 Touche formationeloa, puis le lien bleu.\n\n#SQLServer #SQL #DBA #BaseDeDonnées #Informatique",
+  "legende_tiktok": "Comment donner un accès en lecture seule ? 🔐\n\nCREATE LOGIN, CREATE USER, puis le rôle db_datareader.\nEt on teste les droits avec EXECUTE AS USER.\n\n📌 Administration SQL Server, partie 6. Enregistre la vidéo pour la retrouver.\nChez toi, qui a trop de droits sur la base ? Dis-le en commentaire 👇\n\n🎓 120 exercices gratuits, formation et conseils : cours.eloaformation.com\n\n#SQLServer #SQL #DBA #BaseDeDonnées #Informatique"
+ }
+]
